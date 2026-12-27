@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Face from '../components/Face.astro';
+import OrgChart from '../components/OrgChart.astro';
 import Shoebox from '../components/Shoebox.astro';
 import { team, type Member } from '../data/team';
 import { rm } from '../data/finance';
@@ -34,6 +35,13 @@ const relay = [
     <div class="burst" aria-hidden="true"></div>
   </section>
 
+  <section class="band stars" id="structure">
+    <div class="wrap">
+      <div class="intro"><h2>Our organisation chart</h2><p class="lead">Kezia leads, Ashton is second in command, and the other five each run one part of the business.</p></div>
+      <OrgChart />
+    </div>
+  </section>
+
   <section class="band relay">
     <div class="wrap">
       <div class="intro"><h2>Seven people, one order</h2><p class="lead">This is how a job moves through the group, from the first poster to the last receipt.</p></div>
@@ -42,7 +50,7 @@ const relay = [
           <li><a href={`#${s}`}><Face slug={s} /><b>{by(s).name}</b></a><div><h3>{t}</h3><p>{d}</p></div></li>
         ))}
       </ol>
-      <div class="acts"><a class="btn" href="/achievements">See what we achieved</a><a class="btn line" href="/about#structure">See who leads what</a></div>
+      <div class="acts"><a class="btn" href="/achievements">See what we achieved</a></div>
     </div>
   </section>
 

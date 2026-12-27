@@ -2,12 +2,9 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import Face from '../components/Face.astro';
-import { team } from '../data/team';
 import { site } from '../data/site';
 import { img } from '../data/gallery';
 
-const by = (s: string) => team.find((m) => m.slug === s)!;
 const phases = [
   ['October', 'The idea', 'photos/supplies-shopping', 'We split the roles, found suppliers and set our prices.'],
   ['November', 'The brand', 'posters/teaser-wrench', 'We drew the logo, opened our social accounts and put the packages together.'],
@@ -75,21 +72,6 @@ const risks = [
     </div>
   </section>
 
-  <section class="band pale" id="structure">
-    <div class="wrap">
-      <div class="intro"><h2>Who does what</h2><p>Kezia leads with Ashton as second in command, and the other five each run one part of the business. <a href="/team">Meet the team</a>.</p></div>
-      <div class="chart">
-        {[['kezia'], ['ashton'], ['bradley', 'caleb', 'ian', 'elbner', 'shanice']].map((row) => (
-          <ul>
-            {row.map((s) => { const m = by(s); return (
-              <li><a href={`/team#${s}`}><Face slug={s} /><b>{m.name}</b><span>{m.role}</span></a></li>
-            ); })}
-          </ul>
-        ))}
-      </div>
-    </div>
-  </section>
-
   <section class="band" id="model">
     <div class="wrap">
       <div class="intro"><h2>How the business works</h2><p>A technology and digital services business, run as our student practicum for {site.course} at {site.campus}. This is our Business Model Canvas.</p></div>
@@ -121,15 +103,6 @@ const risks = [
   .mark { background: var(--maroon); color: #fff; }
   .mark h2 { color: #fff; }
   .logo-box { background: #fff; padding: clamp(28px, 5vw, 64px); border-radius: 5px; }
-  .chart { display: grid; gap: 30px; }
-  .chart ul { list-style: none; display: flex; justify-content: center; gap: 18px; padding: 0; margin: 0; max-width: none; position: relative; }
-  .chart ul + ul::before { content: ''; position: absolute; left: 50%; top: -30px; height: 30px; border-left: 2px solid var(--blue); }
-  .chart ul:last-child { border-top: 2px solid var(--blue); padding-top: 18px; }
-  .chart li { margin: 0; flex: 0 1 210px; min-width: 0; }
-  .chart a { display: block; height: 100%; background: #fff; padding: 0 16px 18px; color: var(--soft); text-decoration: none; line-height: 1.35; border-radius: 5px; overflow: hidden; }
-  .chart a:hover b { text-decoration: underline; }
-  .chart :global(.face) { margin: 0 -16px 14px; }
-  .chart b { display: block; color: var(--maroon); font-size: 1.15rem; }
   .canvas { display: grid; gap: 8px; grid-template-columns: repeat(10, 1fr); grid-template-areas: 'kp kp ka ka vp vp cr cr cs cs' 'kp kp kr kr vp vp ch ch cs cs' 'co co co co co rs rs rs rs rs'; }
   .canvas > div { background: var(--pale); padding: 20px; border-radius: 4px; }
   .canvas h3 { font-size: 1.25rem; margin-bottom: 10px; }
@@ -146,7 +119,5 @@ const risks = [
     .stick { position: static; }
     .vals div { grid-template-columns: 1fr; }
     .path { grid-template-columns: 1fr 1fr; }
-    .chart ul:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-    .chart ul:not(:last-child) li { flex-basis: 170px; }
   }
 </style>
