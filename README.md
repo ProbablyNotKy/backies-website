@@ -15,6 +15,7 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 | Videos | `public/video` (an `.mp4` and a `.webp` still with the same name), shown with `src/components/Film.astro` |
 | Who gets orders on WhatsApp | `chats` in `src/data/site.ts` |
 | Pictures in the sideways strips | put a `.webp` in `src/assets`, then list it in `src/data/gallery.ts` |
+| Prizes on the wheel | `src/components/PrizeWheel.astro` |
 | What is still missing | `src/data/needed.ts` |
 | Weekly promotion schedule | `weeks` in `src/data/social.ts` |
 | Text of a page | the matching file in `src/pages` |

@@ -1,0 +1,83 @@
+---
+/** The prize wheel from the expo booth, slice for slice. Spinning it here is only for fun. */
+const slices: [string, string, boolean][] = [
+  ['10% off', 'any drink', true],
+  ['10% off', 'photoshoot', true],
+  ['Free extra', 'photostrip', true],
+  ['Better luck', 'next time', false],
+  ['10% off laptop', 'cleaning', true],
+  ['5% off next', 'purchase', true],
+  ['10% off', 'any service', true],
+  ['Better luck', 'next time', false],
+];
+const step = 360 / slices.length;
+const at = (deg: number, r: number) => [Math.sin((deg * Math.PI) / 180) * r, -Math.cos((deg * Math.PI) / 180) * r].map((n) => n.toFixed(2)).join(' ');
+const fills = ['#4f0a17', '#facb46', '#55bfe6', '#fff', '#4f0a17', '#facb46', '#55bfe6', '#fff'];
+---
+<div class="spin" data-wheel>
+  <div class="disc">
+    <svg viewBox="-104 -104 208 208" role="img" aria-label="Prize wheel with eight slices">
+      <g data-turn>
+        <circle r="102" fill="#fff"></circle>
+        {slices.map(([a, b], i) => {
+          const mid = i * step + step / 2;
+          const left = mid > 180;
+          return (
+            <g>
+              <path d={`M0 0L${at(i * step, 98)}A98 98 0 0 1 ${at((i + 1) * step, 98)}Z`} fill={fills[i]} stroke="#fff" stroke-width="1.4"></path>
+              <g transform={`rotate(${left ? mid + 90 : mid - 90}) translate(${left ? -60 : 60} 0)`} fill={fills[i] === '#4f0a17' ? '#fff' : '#4f0a17'}>
+                <text y="-1.6">{a}</text><text y="8.4">{b}</text>
+              </g>
+            </g>
+          );
+        })}
+      </g>
+    </svg>
+    <span class="pin" aria-hidden="true"></span>
+    <button type="button" data-spin>Spin</button>
+  </div>
+  <div class="say">
+    <h2>Go on, give it a spin</h2>
+    <p class="lead">This is the wheel from our expo booth, with the same eight slices. Six of them win something.</p>
+    <p class="got" role="status" data-got data-prizes={JSON.stringify(slices.map(([a, b, win]) => ({ text: `${a} ${b}`, win })))}>Press Spin and see what you would have won.</p>
+    <p>The expo is over, so this one is just for fun. It doesn't give a real discount.</p>
+  </div>
+</div>
+<style>
+  .spin { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 88px); align-items: center; }
+  .disc { position: relative; width: min(100%, 560px); margin-inline: auto; aspect-ratio: 1; }
+  svg { display: block; width: 100%; height: 100%; filter: drop-shadow(0 20px 26px #0a1d3d88); }
+  [data-turn] { transform-origin: 0 0; transform: rotate(var(--turn, 0deg)); transition: transform 4.6s cubic-bezier(0.12, 0.7, 0.1, 1); }
+  text { font: 720 8.6px var(--font); font-stretch: 100%; text-anchor: middle; }
+  .pin { position: absolute; left: 50%; top: -3%; width: 9%; aspect-ratio: 0.85; translate: -50% 0; background: var(--gold); clip-path: polygon(0 0, 100% 0, 50% 100%); }
+  .pin::before { content: ''; position: absolute; inset: 0; background: var(--maroon); clip-path: polygon(0 0, 100% 0, 50% 100%, 50% 84%, 86% 9%, 14% 9%, 50% 84%, 50% 100%); }
+  button { position: absolute; inset: 0; margin: auto; width: 21%; aspect-ratio: 1; height: auto; border-radius: 50%; border: 5px solid #fff; background: var(--navy); color: #fff; font: 780 clamp(1.05rem, 2vw, 1.5rem)/1 var(--font); font-stretch: 112%; cursor: pointer; }
+  button:hover { background: var(--maroon); }
+  button:disabled { cursor: default; }
+  .say h2 { margin-bottom: 18px; }
+  .got { font-size: clamp(1.4rem, 2.6vw, 2.1rem); font-weight: 760; font-stretch: 112%; line-height: 1.2; color: var(--gold); min-height: 2.4em; margin: 24px 0 16px; }
+  @media (max-width: 860px) { .spin { grid-template-columns: minmax(0, 1fr); } .got { min-height: 0; } }
+</style>
+<script>
+  const box = document.querySelector<HTMLElement>('[data-wheel]')!;
+  const turn = box.querySelector<SVGGElement>('[data-turn]')!;
+  const go = box.querySelector<HTMLButtonElement>('[data-spin]')!;
+  const got = box.querySelector<HTMLElement>('[data-got]')!;
+  const prizes: { text: string; win: boolean }[] = JSON.parse(got.dataset.prizes!);
+  const quick = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const step = 360 / prizes.length;
+  let angle = 0;
+  go.addEventListener('click', () => {
+    const i = Math.floor(Math.random() * prizes.length);
+    // Stop somewhere inside the slice, away from its edges.
+    const stop = 360 - (i + 0.2 + Math.random() * 0.6) * step;
+    angle = (Math.floor(angle / 360) + 6) * 360 + stop;
+    go.disabled = true;
+    got.textContent = 'Round it goes...';
+    turn.style.setProperty('--turn', `${angle}deg`);
+    setTimeout(() => {
+      got.textContent = prizes[i].win ? `${prizes[i].text}!` : 'Better luck next time. Spin again?';
+      go.disabled = false;
+    }, quick ? 50 : 4600);
+  });
+</script>

@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Needed from '../components/Needed.astro';
 import { showUnfinished } from '../data/needed';
+import PrizeWheel from '../components/PrizeWheel.astro';
 import Weeks from '../components/Weeks.astro';
 import Pic from '../components/Pic.astro';
 import Reel from '../components/Reel.astro';
@@ -71,12 +72,14 @@ const kinds = [
     <Reel shots={of('posters')} label="Posters" />
   </section>
 
+  <section class="band navy" id="wheel"><div class="wrap"><PrizeWheel /></div></section>
+
   <section class="band pale" id="promotions">
     <div class="wrap duo mid">
       <Pic src="photos/team-booth-wheel" caption="Booth D20 and the prize wheel" sizes="(max-width: 860px) 92vw, 600px" />
       <div>
         <h2>Off the screen, too</h2>
-        <p class="lead">A prize wheel at the front of the booth gave people a reason to stop.</p>
+        <p class="lead">The wheel sat at the front of the booth and gave people a reason to stop.</p>
         <p>We also ran a lucky draw and handed out a loyalty coupon at launch, and gave expo discounts after a minimum spend.</p>
       </div>
     </div>
