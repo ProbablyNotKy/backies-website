@@ -11,16 +11,17 @@ const phases = [
   ['Late November', 'The launch', 'posters/price-list', 'Services opened on campus, with a lucky draw and a loyalty coupon.'],
   ['8 December', 'The expo', 'photos/team-booth-sign', 'One day at booth D20 with coffee, photos and clean gadgets.'],
 ];
+// The group's own canvas, point for point. Facebook is left out of Channels at the group's request.
 const boxes = [
-  ['kp', 'Partners', ['UMS APK Expo organiser', 'Our course lecturer']],
-  ['ka', 'What we do', ['Laptop cleaning', 'Printing', 'Poster and slide editing', 'Photo and video editing', 'Selling coffee', 'Photo booth']],
-  ['kr', 'What we need', ['Cleaning, printing and photo booth equipment', 'Editing software', 'Coffee ingredients']],
-  ['vp', 'Why people buy', ['One central IT service for students, staff and the public', 'At the expo, a range of coffees and a photo booth']],
-  ['cr', 'How we treat customers', ['WhatsApp chats about what each person needs', 'Replies to comments and messages', 'Expo discounts after a minimum spend']],
-  ['ch', 'Where they find us', ['Instagram', 'TikTok', 'WhatsApp', 'APK Expo booth']],
-  ['cs', 'Who we serve', ['UMS students', 'UMS staff', 'The public']],
-  ['co', 'What it costs', ['Monthly: cleaning supplies, printing supplies and car fuel', 'Expo: photo booth equipment and coffee ingredients']],
-  ['rs', 'How we earn', ['IT service sales', 'Expo sales', 'Delivery fees']],
+  ['kp', 'Key partners', ['UMS APK Expo organiser', 'APK course lecturer']],
+  ['ka', 'Key activities', ['Laptop cleaning', 'Printing services', 'Poster and slide editing services', 'Photo and video editing services', 'Coffee selling', 'Photo booth services']],
+  ['kr', 'Key resources', ['Laptop cleaning equipment', 'Printing equipment', 'Photo booth equipment', 'Video editing software', 'Photo editing software', 'Coffee ingredients']],
+  ['vp', 'Value propositions', ['Help students, staff and the public who are facing IT-related issues by providing centralised IT services.', 'During the APK Expo, sell different types of coffee and provide a photo booth service.']],
+  ['cr', 'Customer relationships', ['Keep in contact with customers through WhatsApp about their poster, video, printing or laptop needs.', 'Post promotional posters and videos about our services, as well as APK Expo moments, and reply to comments and DMs.', 'During the APK Expo, give discounts on any service after a minimum spend.']],
+  ['ch', 'Channels', ['Instagram', 'TikTok', 'WhatsApp', 'APK Expo booth']],
+  ['cs', 'Customer segments', ['UMS students', 'UMS staff', 'The public']],
+  ['co', 'Cost structure', ['Monthly operating expenses: laptop cleaning equipment, printing equipment and car fuel', 'APK Expo expenses: photo booth equipment and coffee ingredients']],
+  ['rs', 'Revenue streams', ['IT services sales', 'APK Expo sales', 'Delivery fee']],
 ] as const;
 const risks = [
   ['A camera or printer fails', 'We test equipment first and carry spares and a power bank. If it still fails, we use a phone camera and print later.'],
@@ -74,7 +75,7 @@ const risks = [
 
   <section class="band" id="model">
     <div class="wrap">
-      <div class="intro"><h2>How the business works</h2><p>A technology and digital services business, run as our student practicum for {site.course} at {site.campus}. This is our Business Model Canvas.</p></div>
+      <div class="intro"><h2>Our Business Model Canvas</h2><p>A technology and digital services business, run as our student practicum for {site.course} at {site.campus}. Here is the whole plan on one page.</p></div>
       <div class="canvas">
         {boxes.map(([k, t, items]) => <div style={{ gridArea: k }} class={k}><h3>{t}</h3><ul>{items.map((i) => <li>{i}</li>)}</ul></div>)}
       </div>
@@ -104,9 +105,13 @@ const risks = [
   .mark h2 { color: #fff; }
   .logo-box { background: #fff; padding: clamp(28px, 5vw, 64px); border-radius: 5px; }
   .canvas { display: grid; gap: 8px; grid-template-columns: repeat(10, 1fr); grid-template-areas: 'kp kp ka ka vp vp cr cr cs cs' 'kp kp kr kr vp vp ch ch cs cs' 'co co co co co rs rs rs rs rs'; }
-  .canvas > div { background: var(--pale); padding: 20px; border-radius: 4px; }
-  .canvas h3 { font-size: 1.25rem; margin-bottom: 10px; }
+  .canvas > div { background: var(--pale); padding: 22px 20px 26px; border-radius: 4px; }
+  .canvas h3 { font-size: 1.3rem; line-height: 1.15; margin-bottom: 14px; }
   .canvas ul { padding: 0; margin: 0; list-style: none; font-size: 1.05rem; line-height: 1.35; }
+  .canvas li { margin: 0; padding: 0 0 0 16px; position: relative; }
+  .canvas li + li { margin-top: 9px; }
+  .canvas li::before { content: ''; position: absolute; left: 0; top: 0.5em; width: 7px; height: 7px; background: var(--gold); outline: 1px solid var(--maroon); }
+  .canvas .vp ul { font-size: 1.2rem; }
   .canvas .vp { background: var(--blue); color: #fff; }
   .canvas .vp h3 { color: #fff; }
   .canvas .co, .canvas .rs { background: #d3e4f2; }
@@ -114,6 +119,9 @@ const risks = [
   .risk { padding: 22px 0; border-top: 2px dotted var(--blue); }
   .risk h3 { font-size: 1.7rem; margin-bottom: 8px; }
   .risk p { margin: 0; }
+  @media (max-width: 1100px) {
+    .canvas { grid-template-columns: 1fr 1fr; grid-template-areas: 'vp vp' 'cr cs' 'cr ch' 'ka kr' 'kp kp' 'co rs'; }
+  }
   @media (max-width: 860px) {
     .canvas { grid-template-columns: 1fr; grid-template-areas: 'vp' 'cs' 'cr' 'ch' 'ka' 'kr' 'kp' 'co' 'rs'; }
     .stick { position: static; }
