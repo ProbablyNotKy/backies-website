@@ -1,0 +1,69 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Bars from '../components/Bars.astro';
+import { team, salesTarget } from '../data/team';
+import { costs, income, netProfit, revenue, rm } from '../data/finance';
+const ranked = [...team].sort((a, b) => b.sales - a.sales);
+---
+<Base title="Results" heading="Seven targets. Seven hits." lead="We each aimed for at least RM200 in sales. Nobody missed.">
+  <section class="band">
+    <div class="wrap">
+      <Bars label="Sales by member against the RM200 target" goal={salesTarget} goalLabel="The gold line marks the RM200 target. Hover over a bar to see profit."
+        rows={ranked.map((m) => ({ label: m.name, value: m.sales, show: rm(m.sales), href: `/team/${m.slug}`, tip: `${m.name}: sales ${rm(m.sales)}, costs ${rm(m.expenses)}, profit ${rm(m.profit)}` }))} />
+    </div>
+  </section>
+  <section class="band pale">
+    <div class="wrap">
+      <div class="intro"><h2>{rm(revenue)}, earned two ways</h2><p class="lead">Two thirds came from everyday services. The rest came in one day at the expo.</p></div>
+      <div class="split">
+        <div style={{ flex: income.core }}><strong>{rm(income.core)}</strong><span>IT services</span></div>
+        <div style={{ flex: income.expo }}><strong>{rm(income.expo)}</strong><span>APK Expo</span></div>
+      </div>
+      <div class="duo under">
+        <p>After supplies and petrol, the services made {rm(income.core - costs.monthly)} in profit.</p>
+        <p>After coffee, cups, props and photo paper, the booth made {rm(income.expo - costs.expo)}.</p>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap duo">
+      <h2>What we set out to do, and what happened</h2>
+      <div class="goals">
+        <div><h3>Sell RM200 each</h3><p>We landed between RM202.72 and RM220.71.</p></div>
+        <div><h3>Keep it affordable</h3><p>Prints from RM0.15, slides from RM5, laptop cleaning from RM15.</p></div>
+        <div><h3>Make it convenient</h3><p>Free pickup at the UMS library, and delivery around campus for RM3.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band navy">
+    <div class="wrap duo">
+      <h2>The honest version</h2>
+      <div>
+        <p class="lead">It was close. About RM72.71 of everyone's total came from the expo, and without it nobody would have reached RM200.</p>
+        <p>We kept {rm(netProfit)}, or 79% of sales, but we never paid ourselves for our time. So the next goal is clear: more regular orders, all semester long.</p>
+        <div class="acts"><a class="btn" href="/journey#next">See what's next</a><a class="btn line" href="/finance">Read the finances</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="intro"><h2>The people who made it happen</h2><p class="lead">After the expo, our customers got thank-you posts of their own.</p></div>
+      <div class="row three"><Pic src="posters/thank-you-1" caption="Thanks for stopping by" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="posters/thank-you-2" caption="Coffee run, sorted" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Our kind of customer" sizes="(max-width: 860px) 45vw, 400px" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .band :global(.bars) { font-size: 1.12rem; gap: 14px 22px; }
+  .band :global(.fill) { height: 26px; }
+  .split { display: flex; gap: 3px; }
+  .split div { background: var(--navy); color: #fff; padding: 26px 24px; min-width: 0; }
+  .split div + div { background: var(--cyan); color: var(--maroon); }
+  .split strong { display: block; font-size: clamp(1.35rem, 3.6vw, 2.9rem); line-height: 1.1; font-stretch: 116%; letter-spacing: -0.03em; }
+  .under { margin-top: 24px; }
+  .goals > div { padding: 22px 0; border-top: 1px solid var(--line); }
+  .goals > div:first-child { border: 0; padding-top: 4px; }
+  .goals p { margin: 6px 0 0; }
+  .row :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (max-width: 860px) { .split div { padding: 18px 12px; } .split strong { font-size: 1.1rem; } }
+</style>

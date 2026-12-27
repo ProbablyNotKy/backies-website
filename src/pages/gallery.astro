@@ -1,0 +1,51 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import { groups, shots } from '../data/gallery';
+const refs = [
+  ['UMS, Centre for the Promotion of Knowledge and Language Learning (PPIB): compulsory university courses', 'https://ums.edu.my/ppib/index.php/what-we-offer/undergraduate/compulsory-university-cluster'],
+  ['Newswav, Daily Express: 6,171 new UMS students, 13 September 2026', 'https://newswav.com/article/6-171-new-ums-students-A2609_PVVico'],
+  ['Hootsuite: how to calculate engagement rate', 'https://blog.hootsuite.com/calculate-engagement-rate'],
+  ['Laptop repair photo by @revendo on Unsplash', 'https://unsplash.com/photos/7x0dGJqbfgk'],
+  ['Paper photo by @prolabprints on Unsplash', 'https://unsplash.com/photos/V29UWcALNko'],
+  ['Design photo by @themephotos on Unsplash', 'https://unsplash.com/photos/CGpifH3FjOA'],
+  ['Video editing photo by @mattykwong1 on Unsplash', 'https://unsplash.com/photos/qJgW5ewKCO8'],
+];
+---
+<Base title="Gallery" heading="Everything we made, all in one place." lead="Posters, photos, analytics and records. Tap any picture to see it up close.">
+  <section class="band">
+    <div class="wrap">
+      <div class="filter" role="group" aria-label="Show pictures from">
+        <button type="button" data-show="" aria-pressed="true">Everything</button>
+        {groups.map((g) => <button type="button" data-show={g.id} aria-pressed="false">{g.label}</button>)}
+      </div>
+      {groups.map((g) => (
+        <section class="grp" id={g.id}>
+          <h2>{g.label}</h2>
+          <div class="wall">{shots.filter((s) => s.group === g.id).map((s) => <Pic src={s.src} caption={s.caption} />)}</div>
+        </section>
+      ))}
+      <section id="sources"><h2>Sources and credits</h2><ul>{refs.map(([t, u]) => <li><a href={u}>{t}</a></li>)}</ul></section>
+    </div>
+  </section>
+</Base>
+<style>
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 48px; }
+  .filter button { font: 650 1rem/1 var(--font); color: var(--maroon); background: var(--pale); border: 0; border-radius: 5px; padding: 14px 18px; cursor: pointer; }
+  .filter button:hover { background: #d3e4f2; }
+  .filter button[aria-pressed='true'] { background: var(--maroon); color: #fff; }
+  .grp { margin-bottom: 72px; }
+  h2 { margin-bottom: 26px; }
+  .wall { columns: 4; column-gap: 22px; }
+  .wall :global(figure) { break-inside: avoid; margin-bottom: 26px; }
+  @media (max-width: 1000px) { .wall { columns: 3; } }
+  @media (max-width: 700px) { .wall { columns: 2; column-gap: 14px; } }
+</style>
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter button')];
+  const show = (id: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === id)));
+    document.querySelectorAll<HTMLElement>('.grp').forEach((g) => (g.hidden = !!id && g.id !== id));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.show!)));
+</script>

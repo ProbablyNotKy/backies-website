@@ -6,18 +6,29 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 
 | What | Where |
 |---|---|
-| Hide all yellow notes and "draft wording" labels before submitting | `showNotes` in `src/data/site.ts` |
-| Links and page tabs | `src/data/site.ts` |
+| Menu, footer and social links | `src/data/site.ts` |
 | Members, roles, sales, e-portfolio links | `src/data/team.ts` |
-| Prices | `src/data/services.ts` (and `src/components/Estimator.astro` for the calculator) |
+| Prices | `src/data/services.ts` (and `src/components/Calculator.astro` for the calculator) |
 | Costs, capital, income (totals work themselves out) | `src/data/finance.ts` |
-| Social media numbers and promotion dates | `src/data/social.ts` |
-| Appendix pictures | put a `.webp` in `src/assets`, then list it in `src/data/gallery.ts` |
-| Text of a report section | the matching file in `src/pages` |
+| Social media numbers | `src/data/social.ts` |
+| Gallery pictures | put a `.webp` in `src/assets`, then list it in `src/data/gallery.ts` |
+| Text of a page | the matching file in `src/pages` |
 
-A section marked `pending` in a page file is hidden when `showNotes` is off. Remove `pending` once it has real content.
+## Where the course outline lives
 
-## Still needed
+| Outline | Page |
+|---|---|
+| Business management | `/about`, `/team`, `/business-model` |
+| Product and service uniqueness | `/services` |
+| Marketing | `/marketing` |
+| Achievements | `/results`, `/team` |
+| Finance | `/finance` |
+| Problems, future plans, conclusion | `/journey` |
+| References and appendix | `/gallery` |
+
+## Not on the site yet
+
+Nobody has sent these, so the site leaves them out.
 
 - **Kezia:** duty roster, business track name, other objectives, campus visit photos, voucher and lucky draw details, permit, e-portfolio link
 - **Bradley:** job photos, feedback on services, view-only e-portfolio link
@@ -26,7 +37,7 @@ A section marked `pending` in a page file is hidden when `showNotes` is off. Rem
 - **Caleb:** profit split, proof of payment, view-only e-portfolio link
 - **Elbner:** outcomes of the solutions, section 8.1, own portal screenshot, operating hours, booking form link
 - **Ian:** confirm the future plans, e-portfolio link
-- **Everyone:** two or three sentences on what you learned
+- **Everyone:** check the wording of your own page
 - **To fix:** starting capital (RM350 or RM400) and total sales (RM1,477.00 or RM1,483.49)
 
 Never add pictures that show matric numbers, phone numbers, IC numbers or account numbers.

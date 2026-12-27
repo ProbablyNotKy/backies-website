@@ -1,154 +1,100 @@
 ---
-import { Image, getImage } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import { letters, wedoit } from '../data/logo';
-import { team, posterOf } from '../data/team';
+import Calculator from '../components/Calculator.astro';
+import Letters from '../components/Letters.astro';
 import { coreServices } from '../data/services';
+import { links } from '../data/site';
 import { img } from '../data/gallery';
-
-const stripes = await getImage({ src: img('theme/blue-stripes'), format: 'webp' });
-const sections = [
-  ['1.0', 'Business management', '/about', 'Kezia'],
-  ['2.0', 'Product and service uniqueness', '/services', 'Bradley'],
-  ['3.0', 'Marketing and promotional strategies', '/marketing', 'Shanice and Kezia'],
-  ['4.0', 'Entrepreneurial achievements', '/achievements', 'Ashton'],
-  ['5.0', 'Financial management', '/finance', 'Caleb'],
-  ['6.0', 'Problems and solutions', '/reflections#s-6', 'Elbner'],
-  ['7.0', 'Future business plans', '/reflections#s-7', 'Ian'],
-  ['8.0', 'Conclusion', '/reflections#s-8', 'Elbner and Bradley'],
-];
 ---
-<Base title="BACKiES" bare>
-  <div class="wrap sheet hero">
-    <div>
-      <h1 class="sr">BACKiES, We.Do.IT</h1>
-      <svg class="names" viewBox="38 0 336 194" role="group" aria-label="The BACKiES logo. Each letter is a founder.">
-        {team.map((m, i) => (
-          <a href={`/individual/${m.slug}`} data-i={i} aria-label={`${m.letter.toUpperCase()} for ${m.name}, ${m.role}`}>
-            <path fill={m.letter === 'i' ? '#55bfe6' : '#4f0a17'} fill-rule="evenodd" pointer-events="bounding-box" d={letters[m.letter]} />
-          </a>
-        ))}
-        <path fill="#55bfe6" fill-rule="evenodd" pointer-events="none" d={wedoit} />
-      </svg>
-      <p class="hint">Seven friends, one letter each. Pick a letter to meet them.</p>
-      <p class="big">Consider.I.T DONE</p>
-      <p>Laptop cleaning, printing, slides, posters, photos and videos for UMS students and staff, all from one team, delivered around campus.</p>
-      <p><a class="btn" href="/services">See services and prices</a></p>
+<Base title="BACKiES | Laptop cleaning, printing, design and editing at UMS">
+  <div class="hero">
+    <div class="wrap">
+      <Letters>
+        <h1>Consider it done.</h1>
+        <p class="lead">Laptop cleaning, printing, design and editing for UMS students and staff. One team, fair prices, delivered around campus.</p>
+        <div class="acts"><a class="btn" href={links.contact}>Message us on WhatsApp</a><a class="btn line" href="#prices">Check a price</a></div>
+      </Letters>
     </div>
-    <div class="box" aria-live="polite">
-      {team.map((m, i) => (
-        <a href={`/individual/${m.slug}`} class:list={['card', { on: i === 0 }]} data-i={i}>
-          <Image src={posterOf(m.slug)} alt={`${m.name}'s shoebox poster, ${m.role}`} widths={[400, 800]} sizes="(max-width: 820px) 80vw, 400px" loading={i === 0 ? 'eager' : 'lazy'} />
-          <span>{m.name}, {m.role}</span>
+    <div class="wrap strip">
+      {coreServices.map((s, i) => (
+        <a href={`/services#${s.id}`} class:list={[{ on: i === 0 }]}>
+          <Image src={img(`stock/${s.id}`)} alt="" widths={[640, 1100]} sizes="(max-width: 860px) 50vw, 620px" loading="eager" />
+          <span class="cap"><b>{s.name}</b><span>From {s.from}</span></span>
         </a>
       ))}
     </div>
   </div>
 
-  <div class="wrap sheet services">
-    <h2>What we do</h2>
-    <ul>
-      {coreServices.map((s) => (
-        <li>
-          <a href={`/services#${s.id}`}>
-            <Image src={img(`posters/${s.poster}`)} alt="" width={220} />
-            <span class="name">{s.name}</span>
-            <span class="from">{s.from.startsWith('RM0') ? s.from : `from ${s.from}`}</span>
-          </a>
-        </li>
-      ))}
-    </ul>
-  </div>
-
-  <div class="expo" style={{ backgroundImage: `url(${stripes.src})` }}>
-    <div class="wrap expo-in">
-      <Image src={img('photos/team-booth')} alt="The BACKiES team at their expo booth" widths={[560, 1080]} sizes="(max-width: 820px) 100vw, 620px" />
-      <div class="slip">
-        <h2>One day at the APK Expo</h2>
-        <p>On 8 December 2026 we ran booth D20 at PPIB, with iced drinks, a self photoshoot booth, gadget cleaning and a prize wheel. It brought in RM509.00.</p>
-        <a class="btn" href="/services#s-2-1-2">See the expo menu</a>
+  <section class="band steps">
+    <div class="wrap duo">
+      <h2>One message instead of three different shops.</h2>
+      <div>
+        <div><h3>Tell us the job</h3><p>Send your files, your deadline and where you are. We reply with a price.</p></div>
+        <div><h3>We get it done</h3><p>The right person on our team takes it on. Design and editing need at least 4 days.</p></div>
+        <div><h3>Get it back</h3><p>Pick it up at the UMS library for free, or have it delivered around campus for RM3. Pay by cash, DuitNow QR or bank transfer.</p></div>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="wrap sheet report">
-    <h2>Read the report</h2>
-    <ul>
-      {sections.map(([n, t, href, who]) => (
-        <li><a href={href}><span class="n">{n}</span><span class="t">{t}</span><span class="w">{who}</span></a></li>
-      ))}
-    </ul>
-    <p>See also the <a href="/bmc">Business Model Canvas</a>, <a href="/individual">each member's results</a> and the <a href="/appendix">appendix</a>.</p>
-  </div>
+  <section class="band pale" id="prices">
+    <div class="wrap">
+      <div class="intro"><h2>Know the price before you ask.</h2><p class="lead">Build your order, copy it, and paste it into WhatsApp.</p></div>
+      <Calculator />
+    </div>
+  </section>
+
+  <section class="expo">
+    <Image src={img('photos/team-booth')} alt="The BACKiES team behind their booth at the APK Expo" widths={[700, 1080]} sizes="(max-width: 860px) 100vw, 55vw" />
+    <div class="txt">
+      <h2>We took it to the APK Expo.</h2>
+      <p class="lead">For one day in December, booth D20 served iced coffee, ran a self photoshoot booth, cleaned gadgets and spun a prize wheel.</p>
+      <div class="acts"><a class="btn" href="/services#expo">See the expo menu</a></div>
+    </div>
+  </section>
+
+  <section class="band pale proof">
+    <div class="wrap">
+      <p>We spent RM306, sold RM1,477, and every one of us beat our sales target.</p>
+      <div class="links-row"><a href="/results">See our results</a><a href="/finance">Read the finances</a><a href="/marketing">How we marketed it</a></div>
+    </div>
+  </section>
 </Base>
-
 <style>
-  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 56px; align-items: center; }
-  .names { width: 100%; display: block; overflow: visible; }
-  .names a { outline-offset: 2px; }
-  .names a path { transition: translate 0.18s; }
-  .names a:hover path, .names a.on path { translate: 0 -5px; }
-  .names a:not([data-i='4']).on path { fill: var(--panel); }
-  .hint { color: var(--ink-soft); margin: 10px 0 26px; }
-  .hero .big { margin-bottom: 8px; }
-  .hero p:last-child { margin: 22px 0 0; }
-  .box { display: grid; max-width: 400px; width: 100%; justify-self: center; }
-  .card { grid-area: 1 / 1; color: var(--ink); text-decoration: none; visibility: hidden; }
-  .card.on { visibility: visible; }
-  .card img { border: 10px solid #fff; box-shadow: 0 8px 22px #1b3a5c59; rotate: 2deg; }
-  .card.on img { animation: drop 0.28s ease-out; }
-  .card span { display: block; font-weight: 700; padding: 16px 0 0; text-align: center; text-decoration: underline; }
-  @keyframes drop { from { rotate: -5deg; translate: 26px -18px; } }
+  .hero { background: linear-gradient(var(--blue) calc(100% - 150px), #fff 0); color: #fff; padding-top: clamp(32px, 4vw, 56px); }
+  .hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4.2rem); margin: clamp(26px, 3.4vw, 44px) 0 14px; }
+  .hero .lead { margin: 0; }
+  .strip { display: flex; gap: 10px; height: clamp(340px, 34vw, 440px); margin-top: clamp(44px, 6vw, 84px); }
+  .strip a { position: relative; flex: 1 1 0; min-width: 0; overflow: hidden; border-radius: 5px; color: #fff; transition: flex-grow 0.45s cubic-bezier(0.3, 0.8, 0.3, 1); background: var(--navy); }
+  .strip a.on { flex-grow: 2.5; }
+  .strip img { width: 100%; height: 100%; object-fit: cover; }
+  .cap { position: absolute; inset: auto 0 0; padding: 90px 22px 20px; background: linear-gradient(transparent, #0d2347e0 70%); }
+  .cap b { display: block; font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-stretch: 115%; line-height: 1.15; }
 
-  .hero, .services { box-shadow: none; }
-  .services { padding-top: 12px; }
-  .services ul { list-style: none; margin: 18px 0 0; padding: 0; max-width: none; }
-  .services li { margin: 0; border-top: 2px solid var(--line); }
-  .services a { display: grid; grid-template-columns: 110px 1fr auto; gap: 24px; align-items: center; padding: 10px 0; color: var(--maroon); text-decoration: none; }
-  .services a:hover { background: var(--tint); }
-  .services img { height: 84px; width: 110px; object-fit: cover; object-position: 50% 30%; }
-  .services .name { font: 400 clamp(1.7rem, 4.4vw, 3rem)/1 var(--display); }
-  .services .from { font-weight: 700; padding-right: 8px; }
+  .steps h2 { position: sticky; top: 120px; }
+  .steps .duo > div > div { padding: 24px 0; border-top: 1px solid var(--line); }
+  .steps .duo > div > div:first-child { border-top: 0; padding-top: 4px; }
+  .steps h3 { font-size: 1.55rem; margin-bottom: 8px; }
+  .steps p { margin: 0; }
 
-  .expo { background-size: 1000px auto; padding: 56px 0; }
-  .expo-in { display: grid; grid-template-columns: 1.35fr 1fr; align-items: center; }
-  .expo img { border: 10px solid #fff; box-shadow: 0 8px 22px #0d234466; rotate: -1.2deg; }
-  .slip { background: var(--sheet); padding: 30px 34px 34px; margin-left: -44px; z-index: 1; box-shadow: 0 6px 18px #0d234466; }
-  .slip p { margin: 12px 0 20px; }
+  .expo { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--navy); color: #fff; }
+  .expo img { width: 100%; height: 100%; min-height: 440px; max-height: 640px; object-fit: cover; }
+  .expo .txt { align-self: center; padding: 56px clamp(24px, 5vw, 84px); max-width: 640px; }
+  .expo h2 { color: #fff; margin-bottom: 18px; }
 
-  .report { margin-top: 0; box-shadow: none; padding-block: 48px; }
-  .expo + .report { margin-top: 56px; }
-  .report ul { list-style: none; padding: 0; margin: 18px 0 24px; max-width: none; columns: 2; column-gap: 48px; }
-  .report li { margin: 0; break-inside: avoid; border-bottom: 1px solid var(--line); }
-  .report li a { display: grid; grid-template-columns: 2.4rem 1fr; padding: 11px 0; text-decoration: none; color: var(--ink); }
-  .report li a:hover .t { text-decoration: underline; }
-  .report .n { color: var(--navy); }
-  .report .t { font-weight: 700; }
-  .report .w { grid-column: 2; color: var(--ink-soft); font-size: 0.95rem; }
-  @media (max-width: 820px) {
-    .hero, .expo-in { grid-template-columns: minmax(0, 1fr); gap: 30px; }
-    .box { max-width: 320px; }
-    .slip { margin: -60px 12px 0; padding: 24px; }
-    .report ul { columns: 1; }
-  }
-  @media (max-width: 560px) {
-    .services a { grid-template-columns: 72px 1fr; gap: 4px 16px; }
-    .services img { width: 72px; height: 72px; grid-row: span 2; }
-    .services .name { align-self: end; } .services .from { align-self: start; }
+  .proof p { font-size: clamp(1.7rem, 4vw, 3.3rem); font-weight: 760; font-stretch: 118%; letter-spacing: -0.025em; line-height: 1.12; color: var(--maroon); max-width: 24ch; margin: 0 0 32px; }
+  .links-row { display: flex; flex-wrap: wrap; gap: 10px 32px; font-weight: 650; }
+  @media (max-width: 860px) {
+    .strip { display: grid; grid-template-columns: 1fr 1fr; height: auto; }
+    .strip a { aspect-ratio: 4 / 5; }
+    .cap { padding: 60px 14px 14px; }
+    .steps h2 { position: static; }
+    .expo { grid-template-columns: 1fr; }
+    .expo img { min-height: 0; }
   }
 </style>
-
 <script>
-  const letters = [...document.querySelectorAll<SVGAElement>('.names a')];
-  const cards = [...document.querySelectorAll<HTMLElement>('.box .card')];
-  const show = (i: number) => {
-    letters.forEach((l, k) => l.classList.toggle('on', k === i));
-    cards.forEach((c, k) => c.classList.toggle('on', k === i));
-  };
-  letters.forEach((l, i) => {
-    l.addEventListener('click', (e) => { e.preventDefault(); show(i); });
-    l.addEventListener('focus', () => { if (l.matches(':focus-visible')) show(i); });
-  });
-  show(0);
+  const panels = [...document.querySelectorAll<HTMLElement>('.strip a')];
+  const open = (p: HTMLElement) => panels.forEach((x) => x.classList.toggle('on', x === p));
+  panels.forEach((p) => { p.addEventListener('pointerenter', () => open(p)); p.addEventListener('focus', () => open(p)); });
 </script>

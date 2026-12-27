@@ -1,14 +1,6 @@
-/**
- * Set showNotes to false before submitting. It hides every yellow
- * "still to add" note, every "draft wording" label, and any section
- * that has nothing in it yet.
- */
-export const showNotes = true;
-
 export const site = {
   name: 'BACKiES',
   service: 'Do.IT',
-  tagline: 'Consider.I.T DONE',
   course: 'UW00302 Fundamentals of Entrepreneurial Acculturation',
   group: 'Section 13, Group 9',
   campus: 'Universiti Malaysia Sabah',
@@ -21,15 +13,18 @@ export const links = {
   facebook: 'https://www.facebook.com/share/1EvY85vkHj/',
 };
 
-export const tabs = [
-  { href: '/', label: 'Home' },
-  { href: '/about', label: 'About us' },
-  { href: '/bmc', label: 'BMC' },
-  { href: '/services', label: 'Our services' },
+export const nav = [
+  { href: '/services', label: 'Services' },
+  { href: '/about', label: 'About' },
+  { href: '/team', label: 'Team' },
   { href: '/marketing', label: 'Marketing' },
-  { href: '/achievements', label: 'Achievements' },
-  { href: '/individual', label: 'Individual' },
+  { href: '/results', label: 'Results' },
   { href: '/finance', label: 'Finance' },
-  { href: '/reflections', label: 'Reflections' },
-  { href: '/appendix', label: 'Appendix' },
+  { href: '/journey', label: 'Journey' },
+];
+
+export const footer = [
+  { title: 'Services', items: [['Laptop cleaning', '/services#laptop'], ['Printing', '/services#printing'], ['Slides and posters', '/services#design'], ['Photo and video', '/services#media'], ['Price calculator', '/#prices'], ['APK Expo menu', '/services#expo']] },
+  { title: 'Company', items: [['About us', '/about'], ['The team', '/team'], ['Business model', '/business-model'], ['What we learned', '/journey'], ["What's next", '/journey#next']] },
+  { title: 'Performance', items: [['Marketing', '/marketing'], ['Results', '/results'], ['Finance', '/finance'], ['Gallery and records', '/gallery']] },
 ];

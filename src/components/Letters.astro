@@ -1,0 +1,63 @@
+---
+import { Image } from 'astro:assets';
+import { letters, wedoit } from '../data/logo';
+import { team, posterOf } from '../data/team';
+---
+<div class="letters">
+  <div class="side">
+    <svg viewBox="38 0 336 194" role="group" aria-label="The BACKiES logo. Each letter is a founder.">
+      {team.map((m, i) => (
+        <a href={`/team/${m.slug}`} data-i={i} aria-label={`${m.letter.toUpperCase()} for ${m.name}, ${m.role}`}>
+          <path fill-rule="evenodd" pointer-events="bounding-box" d={letters[m.letter]} />
+        </a>
+      ))}
+      <path class="tag" fill-rule="evenodd" pointer-events="none" d={wedoit} />
+    </svg>
+    <p class="tap">Tap a letter to meet the seven of us.</p>
+    <slot />
+  </div>
+  <div class="cards" aria-live="polite">
+    {team.map((m, i) => (
+      <a href={`/team/${m.slug}`} class:list={['card', { on: i === 0 }]}>
+        <Image src={posterOf(m.slug)} alt={`${m.name}'s shoebox poster`} widths={[400, 800]} sizes="(max-width: 860px) 86vw, 460px" />
+        <span><b>{m.name}</b>{m.role}</span>
+      </a>
+    ))}
+  </div>
+</div>
+<style>
+  .letters { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr); gap: clamp(32px, 6vw, 92px); align-items: center; }
+  svg { width: 100%; max-width: max(320px, 64vh); overflow: visible; display: block; }
+  svg path { fill: #fff; transition: translate 0.2s, fill 0.2s; }
+  svg .tag, a[data-i='4'] path { fill: #7fd4f3; }
+  svg a:hover path { translate: 0 -5px; }
+  svg a.on path { translate: 0 -5px; fill: var(--gold); }
+  .tap { margin: 14px 0 0; color: #d9ebf7; }
+  .cards { display: grid; justify-self: end; width: 100%; max-width: 430px; }
+  .card { grid-area: 1 / 1; visibility: hidden; color: var(--ink); text-decoration: none; background: #fff; padding: 12px 12px 0; box-shadow: 0 30px 60px -24px #0a1d3d; rotate: 2.2deg; }
+  .card.on { visibility: visible; animation: deal 0.35s cubic-bezier(0.2, 0.9, 0.3, 1.1); }
+  @keyframes deal { from { translate: 46px -26px; rotate: 9deg; opacity: 0; } }
+  .card img { width: 100%; }
+  .card > span { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 0 14px; padding: 13px 6px 15px; color: var(--soft); }
+  .card b { font-size: 1.4rem; font-stretch: 118%; line-height: 1.2; color: var(--maroon); }
+  @media (max-width: 860px) {
+    /* The card sits right under the letters, so a tap shows its result on screen. */
+    .letters { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .side { display: contents; }
+    .cards { order: 1; justify-self: center; max-width: 270px; margin-top: 26px; }
+    .side > :global(:not(svg, .tap)) { order: 2; }
+  }
+</style>
+<script>
+  const letters = [...document.querySelectorAll<SVGAElement>('.letters svg a')];
+  const cards = [...document.querySelectorAll<HTMLElement>('.letters .card')];
+  const show = (i: number) => {
+    letters.forEach((l, k) => l.classList.toggle('on', k === i));
+    cards.forEach((c, k) => c.classList.toggle('on', k === i));
+  };
+  letters.forEach((l, i) => {
+    l.addEventListener('click', (e) => { e.preventDefault(); show(i); });
+    l.addEventListener('focus', () => { if (l.matches(':focus-visible')) show(i); });
+  });
+  show(0);
+</script>

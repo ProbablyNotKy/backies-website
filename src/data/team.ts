@@ -24,9 +24,8 @@ export const team: Member[] = [
     problem: 'Meeting minutes, order logs and action items went missing.',
     solution: 'Use standard templates and write a short note after every meeting, all kept in one shared folder.',
     sections: [
-      { label: '2.0 Product and service uniqueness', href: '/services' },
-      { label: '8.2 Summary of performance', href: '/reflections#s-8-2' },
-      { label: '8.3 Knowledge and skills gained', href: '/reflections#s-8-3' },
+      { label: 'Services', href: '/services' },
+      { label: 'Conclusion', href: '/journey#conclusion' },
     ],
   },
   {
@@ -36,7 +35,7 @@ export const team: Member[] = [
     sales: 207.72, expenses: 43.76, profit: 163.96,
     problem: 'Nobody was overseeing the work when the Manager was tied up with coursework.',
     solution: 'Track every task, and step in through meetings to keep the work moving.',
-    sections: [{ label: '4.0 Entrepreneurial achievements', href: '/achievements' }],
+    sections: [{ label: 'Results', href: '/results' }],
     portfolio: 'https://canva.link/1r69hs5zrbmnnjo',
   },
   {
@@ -46,7 +45,7 @@ export const team: Member[] = [
     sales: 217.71, expenses: 43.76, profit: 173.95,
     problem: 'Jobs were at risk of being underpriced because consumables and petrol were not tracked.',
     solution: 'Log every transaction and receipt straight away, then reconcile the records every week.',
-    sections: [{ label: '5.0 Financial management', href: '/finance' }],
+    sections: [{ label: 'Finance', href: '/finance' }],
   },
   {
     slug: 'kezia', name: 'Kezia', full: 'Kezia Amenda Kelly Bajarai', letter: 'K',
@@ -56,8 +55,8 @@ export const team: Member[] = [
     problem: 'Communication was scattered across chats, so handoffs between members were missed.',
     solution: 'Keep orders, deadlines and progress together in one shared workspace.',
     sections: [
-      { label: '1.0 Business management', href: '/about' },
-      { label: '3.1 Promotional tools and strategies', href: '/marketing#s-3-1' },
+      { label: 'About', href: '/about' },
+      { label: 'Promotions', href: '/marketing#promotions' },
     ],
   },
   {
@@ -67,7 +66,7 @@ export const team: Member[] = [
     sales: 204.71, expenses: 43.75, profit: 160.96,
     problem: 'A camera could fail at the expo, or ink, paper and cleaning stock could run low.',
     solution: 'Check equipment before each event, carry spares and a power bank, keep an offline fallback, and set reorder levels.',
-    sections: [{ label: '7.0 Future business plans', href: '/reflections#s-7' }],
+    sections: [{ label: "What's next", href: '/journey#next' }],
   },
   {
     slug: 'elbner', name: 'Elbner', full: 'Elbner Mark Maluda', letter: 'E',
@@ -77,8 +76,7 @@ export const team: Member[] = [
     problem: 'Customers sent incomplete briefs or added details at the last minute, which meant doing work twice.',
     solution: 'Use a set of common questions and reply templates to collect the full brief before starting.',
     sections: [
-      { label: '6.0 Problems and solutions', href: '/reflections#s-6' },
-      { label: '8.1 Overall practicum experience', href: '/reflections#s-8-1' },
+      { label: 'Problems and fixes', href: '/journey' },
     ],
     portfolio: 'https://canva.link/mh5kj5zhfiwq5k4',
   },
@@ -89,7 +87,7 @@ export const team: Member[] = [
     sales: 220.71, expenses: 43.74, profit: 176.97,
     problem: 'Instructions for posters were unclear, so designs had to be redone.',
     solution: 'Agree on one fixed set of instructions before starting a design.',
-    sections: [{ label: '3.2 to 3.5 Social media marketing', href: '/marketing#s-3-2' }],
+    sections: [{ label: 'Social media', href: '/marketing#social' }],
     portfolio: 'https://canva.link/vsghtccximvyncu',
   },
 ];

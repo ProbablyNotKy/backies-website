@@ -1,0 +1,70 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import { team } from '../data/team';
+import { expenses, revenue, rm } from '../data/finance';
+import { img } from '../data/gallery';
+const plans = [
+  ['Stay open all semester', 'Keep the four services running and open a booth only for events. We hold little stock, so we can pause for exams at no cost.'],
+  ['A proper order form', 'Files, size, colour, deadline and delivery place in one form, so nobody has to go back and forth.'],
+  ['Show finished work', 'More of what people liked on Instagram and TikTok: real customers, real jobs and real reviews.'],
+  ['Say hi to new students', 'UMS took in 5,251 new undergraduates for 2026/2027. Many will need prints, slides and laptop care.'],
+  ['Photo booth for hire', 'The booth and same-day prints, packaged for faculty dinners, club events and orientation week.'],
+  ['Pass it on', 'Set aside part of the profit for stock, and train new members so Do.IT carries on after we graduate.'],
+];
+---
+<Base title="Journey" heading="What went wrong, and what we did about it." lead="Running a business with your best friends is fun. Keeping track of it all is the hard part." pics={["photos/supplies-shopping", "photos/prep-newspaper", "photos/photobooth-shot"]}>
+  <section class="band">
+    <div class="wrap">
+      <div class="cols"><h2>The hiccup</h2><h2>The fix</h2></div>
+      {team.map((m) => (
+        <div class="pair"><div><b>{m.name}</b><p>{m.problem}</p></div><p>{m.solution}</p></div>
+      ))}
+    </div>
+  </section>
+  <section class="band pale">
+    <div class="wrap">
+      <h2>Three things we'd tell our October selves</h2>
+      <div class="trio">
+        <div><h3>Ask everything first</h3><p>Getting the full brief is quicker than doing the job twice.</p></div>
+        <div><h3>Write it down once</h3><p>Keep orders, money and minutes in one shared place, not in somebody's memory.</p></div>
+        <div><h3>Cost it, then price it</h3><p>Ink, thermal paste and petrol all count. Work them out before you name a price.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band navy" id="next">
+    <div class="wrap">
+      <div class="intro"><h2>What's next for Do.IT</h2><p class="lead">The practicum ends. The laptops still need cleaning.</p></div>
+      <div class="plans">{plans.map(([t, d]) => <div><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="end" id="conclusion">
+    <Image src={img('photos/team-booth-wheel')} alt="The team at the expo booth with the prize wheel" widths={[700, 1000]} sizes="(max-width: 860px) 100vw, 50vw" />
+    <div>
+      <h2>So, was it worth it?</h2>
+      <p class="lead">We turned {rm(expenses)} into {rm(revenue)}, reached 493 followers, and all beat our targets.</p>
+      <p>Along the way we learned to price a job, keep proper records, turn a vague message into a clear brief, plan a campaign, and hand work between seven people.</p>
+    </div>
+  </section>
+</Base>
+<style>
+  .cols, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 76px); }
+  .cols { margin-bottom: 26px; }
+  .pair { padding: 24px 0; border-top: 1px solid var(--line); }
+  .pair p { margin: 0; font-size: 1.1rem; }
+  .pair b { color: var(--blue); }
+  .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(24px, 4vw, 56px); }
+  .plans h3 { margin-bottom: 8px; }
+  .plans p { margin: 0; }
+  .end { display: grid; grid-template-columns: 1fr 1fr; }
+  .end img { width: 100%; height: 100%; max-height: 600px; object-fit: cover; }
+  .end > div { align-self: center; padding: 56px clamp(24px, 5vw, 84px); max-width: 660px; }
+  .end h2 { margin-bottom: 18px; }
+  @media (max-width: 860px) {
+    .end, .plans { grid-template-columns: minmax(0, 1fr); }
+    .plans { gap: 30px; }
+    .cols { display: none; }
+    .pair { grid-template-columns: 1fr; gap: 10px; }
+    .pair > p { border-left: 4px solid var(--cyan); padding-left: 14px; }
+  }
+</style>

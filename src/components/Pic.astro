@@ -2,7 +2,7 @@
 import { Image, getImage } from 'astro:assets';
 import { img } from '../data/gallery';
 interface Props { src: string; caption: string; alt?: string; sizes?: string; group?: string; eager?: boolean }
-const { src, caption, alt = caption, sizes = '(max-width: 560px) 45vw, 260px', group, eager } = Astro.props;
+const { src, caption, alt = caption, sizes = '(max-width: 860px) 45vw, 300px', group, eager } = Astro.props;
 const pic = img(src);
 const full = await getImage({ src: pic, format: 'webp' });
 ---

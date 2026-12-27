@@ -1,109 +1,90 @@
 ---
-import '@fontsource/londrina-solid/400.css';
-import '@fontsource-variable/schibsted-grotesk/wght.css';
+import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
-import { getImage } from 'astro:assets';
+import { getImage, Image } from 'astro:assets';
 import Logo from '../components/Logo.astro';
-import Note from '../components/Note.astro';
-import { links, site, tabs } from '../data/site';
+import { footer, links, nav, site } from '../data/site';
 import { img } from '../data/gallery';
 
 interface Props {
   title: string;
-  intro?: string;
-  texture?: 'watercolour-stars' | 'blue-stripes';
-  /** Numbered outline sections get a contents list at the side. */
-  index?: { n: string; title: string }[];
-  bare?: boolean;
+  description?: string;
+  /** Page headline and the line beside it. Leave both out to build the top of the page yourself. */
+  heading?: string;
+  lead?: string;
+  /** Up to three pictures to fan out beside the headline. */
+  pics?: string[];
 }
-const { title, intro, texture = 'watercolour-stars', index, bare } = Astro.props;
-const tex = await getImage({ src: img(`theme/${texture}`), format: 'webp' });
-const panel = await getImage({ src: img('theme/bright-blue-paper-frame'), format: 'webp' });
+const { title, description, heading, lead, pics } = Astro.props;
+const stars = await getImage({ src: img('theme/watercolour-stars'), format: 'webp' });
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
-const current = (href: string) => (href === '/' ? path === '/' : path === href || path.startsWith(href + '/'));
 ---
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title === site.name ? `${site.name}, Do.IT business report` : `${title} | ${site.name}`}</title>
-    <meta name="description" content={intro ?? `Business report of ${site.name}, ${site.group}, ${site.campus}.`} />
+    <title>{path === '/' ? title : `${title} | BACKiES`}</title>
+    <meta name="description" content={description ?? lead ?? 'Laptop cleaning, printing, design and editing for UMS students and staff.'} />
     <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#7ea7d0" />
+    <meta name="theme-color" content="#25699a" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <header class="top" style={{ backgroundImage: `url(${tex.src})` }}>
-      <div class="wrap top-in">
+    <header class="bar">
+      <div class="wrap bar-in">
         <a class="logo" href="/" aria-label="BACKiES home"><Logo /></a>
-        <a class="btn" href="#contact">Contact us</a>
-        <button class="btn plain menu-btn" type="button" aria-expanded="false" aria-controls="tabs">Menu</button>
+        <nav aria-label="Main">
+          <ul class="links" id="links">
+            {nav.map((t) => <li><a href={t.href} aria-current={path === t.href || path.startsWith(t.href + '/') ? 'page' : undefined}>{t.label}</a></li>)}
+          </ul>
+        </nav>
+        <a class="btn" href={links.contact}>Order now</a>
+        <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
       </div>
-      <nav class="wrap" aria-label="Pages">
-        <ul class="tabs" id="tabs">
-          {tabs.map((t) => <li><a href={t.href} aria-current={current(t.href) ? 'page' : undefined}>{t.label}</a></li>)}
-        </ul>
-      </nav>
     </header>
     <main id="main">
-      {bare ? <slot /> : (
-        <div class="wrap sheet">
-          <div class="title" style={{ backgroundImage: `url(${panel.src})` }}>
-            <h1>{title}</h1>
-            {intro && <p>{intro}</p>}
+      {heading && (
+        <div class="head">
+          <div class:list={['wrap', { fan: pics }]}>
+            <div><h1>{heading}</h1>{pics && <p class="lead">{lead}</p>}</div>
+            {pics
+              ? <div class="cards3" aria-hidden="true">{pics.map((p) => <Image src={img(p)} alt="" width={420} loading="eager" />)}</div>
+              : <p class="lead">{lead}</p>}
           </div>
-          {index ? (
-            <div class="cols">
-              <nav class="index" aria-label="On this page">
-                <ol>{index.map((s) => <li><a href={'#s-' + s.n.replaceAll('.', '-')}><span class="n">{s.n}</span>{s.title}</a></li>)}</ol>
-              </nav>
-              <div><slot /></div>
-            </div>
-          ) : <slot />}
         </div>
       )}
+      <slot />
     </main>
-    <footer class="contact" id="contact">
+    <section class="close" id="contact" style={{ backgroundImage: `url(${stars.src})` }}>
       <div class="wrap">
-        <div class="contact-in">
+        <h2>Got something for us to do?</h2>
+        <p class="lead">Tell us what you need and when you need it. We'll reply with a price on WhatsApp.</p>
+        <div class="acts"><a class="btn" href={links.contact}>Message us on WhatsApp</a></div>
+      </div>
+    </section>
+    <footer class="foot">
+      <div class="wrap">
+        <div class="foot-in">
           <div>
-            <h2>Need something done?</h2>
-            <p style="margin-top:12px">Message us on WhatsApp with what you need, your files and your deadline. Slides, posters, photos and videos need at least 4 days.</p>
-            <a class="btn" href={links.contact}>Message us on WhatsApp</a>
+            <a class="logo" href="/" aria-label="BACKiES home"><Logo /></a>
+            <p>Pickup at the UMS library.<br />Delivery from RM3.</p>
+            <p><a href={links.instagram}>Instagram</a><br /><a href={links.tiktok}>TikTok</a><br /><a href={links.facebook}>Facebook</a></p>
           </div>
-          <div>
-            <h3>Pickup and delivery</h3>
-            <ul>
-              <li>Pickup at the UMS library</li>
-              <li>UMS, 1B, Alamesra, Kingfisher and Sepanggar: RM3</li>
-              <li>Further away: RM8</li>
-              <li>Pay by cash, DuitNow QR or bank transfer</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Follow Do.IT</h3>
-            <ul>
-              <li><a href={links.instagram}>Instagram</a></li>
-              <li><a href={links.tiktok}>TikTok</a></li>
-              <li><a href={links.facebook}>Facebook</a></li>
-            </ul>
-          </div>
+          {footer.map((c) => <div><h2>{c.title}</h2><ul>{c.items.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>)}
         </div>
-        {path === '/' && <div style="margin-top:28px"><Note who="Elbner"><p>Operating hours and the booking form link.</p></Note></div>}
-        <p class="foot">{site.name}, {site.group}. {site.course}, {site.campus}, 2026/2027.</p>
+        <p class="small">BACKiES is a student business by {site.group}, {site.course}, {site.campus}, 2026/2027.</p>
       </div>
     </footer>
     <dialog class="zoom" aria-label="Enlarged picture"><img alt="" /><p></p><button class="btn" type="button">Close</button></dialog>
     <script>
       const menu = document.querySelector<HTMLButtonElement>('.menu-btn')!;
       menu.addEventListener('click', () => {
-        const open = document.getElementById('tabs')!.classList.toggle('open');
+        const open = document.getElementById('links')!.classList.toggle('open');
         menu.setAttribute('aria-expanded', String(open));
         menu.textContent = open ? 'Close' : 'Menu';
       });
-
       const zoom = document.querySelector<HTMLDialogElement>('dialog.zoom')!;
       document.addEventListener('click', (e) => {
         const shot = (e.target as Element).closest<HTMLElement>('.shot');
@@ -115,18 +96,6 @@ const current = (href: string) => (href === '/' ? path === '/' : path === href |
           zoom.showModal();
         } else if (e.target === zoom || (e.target as Element).closest('dialog.zoom .btn')) zoom.close();
       });
-
-      const items = [...document.querySelectorAll<HTMLAnchorElement>('.index a')];
-      if (items.length) {
-        const heads = items.map((a) => document.querySelector<HTMLElement>(a.hash));
-        const mark = () => {
-          let on = 0;
-          heads.forEach((h, i) => { if (h && h.getBoundingClientRect().top < 160) on = i; });
-          items.forEach((a, i) => (i === on ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current')));
-        };
-        addEventListener('scroll', mark, { passive: true });
-        mark();
-      }
     </script>
   </body>
 </html>

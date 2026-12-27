@@ -9,11 +9,11 @@ const pct = (v: number) => `calc((100% - 84px) * ${v / max})`;
     <>
       <span class="lab">{r.href ? <a href={r.href}>{r.label}</a> : r.label}</span>
       <div class="track" data-tip={r.tip}>
-        <span class="bar" style={{ width: pct(r.value) }}></span>
+        <span class="fill" style={{ width: pct(r.value) }}></span>
         <span class="val">{r.show}</span>
         {goal && <span class="goal" style={{ left: pct(goal) }}></span>}
       </div>
     </>
   ))}
 </div>
-{goalLabel && <p class="owner">{goalLabel}</p>}
+{goalLabel && <p class="hint">{goalLabel}</p>}

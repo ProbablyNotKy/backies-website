@@ -1,0 +1,124 @@
+---
+import { links } from '../data/site';
+const counts = [
+  ['bw', 'Black-and-white pages', 'RM0.15 each', 5],
+  ['col', 'Colour pages', 'RM0.80 each', 5],
+  ['slides', 'Slides to edit', '1 to 5 for RM5, 6 to 10 for RM8', 1],
+  ['poster', 'Posters', 'from RM5 each', 1],
+  ['photo', 'Photos to edit', 'from RM5 each', 1],
+  ['video', 'Videos to edit', 'from RM15 each', 1],
+] as const;
+---
+<form class="calc">
+  <div class="opts">
+    <label class="opt"><span><b>Laptop cleaning</b></span>
+      <select name="laptop"><option value="0">None</option><option value="15">A: external, RM15</option><option value="20">B: internal, RM20</option><option value="30">C: both, RM30</option></select>
+    </label>
+    {counts.map(([k, t, price, step]) => (
+      <div class="opt">
+        <label for={`c-${k}`}><b>{t}</b><small>{price}</small></label>
+        <span class="step">
+          <button type="button" data-for={k} data-add={-step} aria-label={`Fewer: ${t}`}>&minus;</button>
+          <input id={`c-${k}`} name={k} type="number" min="0" max="999" value="0" inputmode="numeric" />
+          <button type="button" data-for={k} data-add={step} aria-label={`More: ${t}`}>+</button>
+        </span>
+      </div>
+    ))}
+    <label class="opt"><span><b>Getting it to you</b></span>
+      <select name="del"><option value="0">Pick up at UMS library, free</option><option value="3">UMS, 1B, Alamesra, Kingfisher, Sepanggar, RM3</option><option value="8">Further away, RM8</option></select>
+    </label>
+  </div>
+  <div class="slip" aria-live="polite">
+    <h3>Your order</h3>
+    <ul class="lines"></ul>
+    <p class="empty">Add something and the price shows up here.</p>
+    <p class="tot"><span>Total</span><output>RM0.00</output></p>
+    <p class="hint"></p>
+    <button class="btn copy" type="button" disabled>Copy this order</button>
+    <a class="btn dark" href={links.contact} target="_blank" rel="noopener">Open WhatsApp</a>
+  </div>
+</form>
+<style>
+  .calc { display: grid; grid-template-columns: 1.45fr 1fr; gap: clamp(28px, 5vw, 72px); align-items: start; }
+  .opt { display: flex; align-items: center; justify-content: space-between; gap: 18px; padding: 15px 0; border-bottom: 1px solid #bfd0e0; }
+  .opt:first-child { border-top: 1px solid #bfd0e0; }
+  b { font-weight: 650; display: block; }
+  small { font-size: 0.95rem; color: var(--soft); }
+  select { font: inherit; color: var(--ink); background: #fff; border: 1px solid #8ba1b6; border-radius: 5px; padding: 0 10px; height: 46px; width: min(290px, 56%); }
+  .step { display: flex; flex: none; border: 1px solid #8ba1b6; border-radius: 5px; background: #fff; overflow: hidden; }
+  .step button { width: 44px; height: 44px; border: 0; background: none; font: 600 1.3rem/1 var(--font); color: var(--navy); cursor: pointer; }
+  .step button:hover { background: var(--pale); }
+  .step input { width: 54px; border: 0; text-align: center; font: 600 1rem var(--font); color: var(--ink); appearance: textfield; -moz-appearance: textfield; }
+  .step input::-webkit-inner-spin-button { appearance: none; }
+  .slip { position: sticky; top: 104px; background: #fff; padding: 30px 28px 32px; box-shadow: 0 18px 40px -18px #173d7a66; border-top: 6px solid var(--cyan); }
+  .slip h3 { font-size: 1.5rem; }
+  .lines { list-style: none; padding: 0; margin: 18px 0 0; max-width: none; }
+  .lines :global(li) { display: flex; justify-content: space-between; gap: 16px; padding: 7px 0; margin: 0; }
+  .empty { margin: 16px 0 0; color: var(--soft); }
+  .tot { display: flex; justify-content: space-between; align-items: baseline; border-top: 2px dashed #b9c6d3; margin: 18px 0 8px; padding-top: 16px; font-weight: 700; }
+  output { font-size: 2.1rem; font-weight: 780; font-stretch: 115%; letter-spacing: -0.02em; color: var(--maroon); }
+  .btn { width: 100%; text-align: center; margin-top: 10px; }
+  .btn:disabled { background: #dfe6ec; color: #66727e; cursor: default; }
+  .dark { background: var(--maroon); color: #fff; }
+  .dark:hover { background: #6d1524; }
+  @media (max-width: 860px) { .calc { grid-template-columns: minmax(0, 1fr); } .slip { position: static; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.calc')!;
+  const field = (k: string) => form.elements.namedItem(k) as HTMLInputElement;
+  const n = (k: string) => Math.min(999, Math.max(0, Math.floor(Number(field(k).value) || 0)));
+  const slidePrice = (s: number) => (s <= 5 ? 5 : s <= 10 ? 8 : 8 + (s - 10));
+  const rm = (v: number) => `RM${v.toFixed(2)}`;
+  const count = (c: number, one: string) => `${c} ${one}${c === 1 ? '' : 's'}`;
+  const place: Record<string, string> = { '0': 'Pickup at UMS library', '3': 'Delivery around UMS', '8': 'Delivery further away' };
+  let text = '';
+  const copy = form.querySelector<HTMLButtonElement>('.copy')!;
+
+  const update = () => {
+    const laptop = n('laptop');
+    const rows: [string, number, boolean?][] = [];
+    if (laptop) rows.push([`Laptop cleaning ${laptop === 15 ? 'A' : laptop === 20 ? 'B' : 'C'}`, laptop]);
+    if (n('bw')) rows.push([count(n('bw'), 'black-and-white page'), n('bw') * 0.15]);
+    if (n('col')) rows.push([count(n('col'), 'colour page'), n('col') * 0.8]);
+    if (n('slides')) rows.push([count(n('slides'), 'slide'), slidePrice(n('slides'))]);
+    if (n('poster')) rows.push([count(n('poster'), 'poster'), n('poster') * 5, true]);
+    if (n('photo')) rows.push([count(n('photo'), 'photo'), n('photo') * 5, true]);
+    if (n('video')) rows.push([count(n('video'), 'video'), n('video') * 15, true]);
+    const any = rows.length > 0;
+    const varies = rows.some((r) => r[2]);
+    if (any) rows.push([place[field('del').value], n('del')]);
+    const total = rows.reduce((t, r) => t + r[1], 0);
+    const cost = (r: [string, number, boolean?]) => (r[2] ? 'from ' : '') + (r[1] ? rm(r[1]) : 'Free');
+    form.querySelector('.lines')!.replaceChildren(...rows.map((r) => {
+      const li = document.createElement('li');
+      const a = document.createElement('span'); a.textContent = r[0];
+      const b = document.createElement('span'); b.textContent = cost(r);
+      li.append(a, b);
+      return li;
+    }));
+    const sum = (varies ? 'from ' : '') + rm(total);
+    form.querySelector('output')!.textContent = sum;
+    form.querySelector<HTMLElement>('.empty')!.hidden = any;
+    form.querySelector('.hint')!.textContent = [varies && 'The final price depends on complexity.', (varies || n('slides') > 0) && 'Please allow at least 4 days.'].filter(Boolean).join(' ');
+    copy.disabled = !any;
+    copy.textContent = 'Copy this order';
+    text = ['Hi Do.IT! I would like:', ...rows.map((r) => `- ${r[0]}: ${cost(r)}`), `Total: ${sum}`].join('\n');
+  };
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', update);
+  form.addEventListener('click', async (e) => {
+    const b = (e.target as Element).closest<HTMLButtonElement>('button');
+    if (b?.dataset.for) {
+      field(b.dataset.for).value = String(Math.min(999, Math.max(0, n(b.dataset.for) + Number(b.dataset.add))));
+      update();
+    } else if (b === copy) {
+      try {
+        await navigator.clipboard.writeText(text);
+        copy.textContent = 'Copied. Paste it in WhatsApp';
+      } catch {
+        copy.textContent = 'Could not copy. Take a screenshot';
+      }
+    }
+  });
+  update();
+</script>

@@ -1,53 +1,61 @@
 ---
 import Base from '../layouts/Base.astro';
-import Sec from '../components/Sec.astro';
-import Note from '../components/Note.astro';
 import Table from '../components/Table.astro';
-import Pic from '../components/Pic.astro';
-import { capital, closingCash, costs, expenses, expoCosts, income, monthlyCosts, netProfit, revenue, rm } from '../data/finance';
+import { capital, closingCash, costs, expenses, income, netProfit, revenue, rm } from '../data/finance';
 
 const f = (n: number) => n.toLocaleString('en-MY', { minimumFractionDigits: 2 });
 let bal = 0;
-const flow = ([['Starting capital', capital], ['Monthly supplies and petrol', -costs.monthly], ['Expo supplies', -costs.expo], ['IT service sales', income.core], ['Expo sales', income.expo]] as [string, number][])
+const flow = ([['Money we put in', capital], ['Supplies and petrol', -costs.monthly], ['Expo supplies', -costs.expo], ['IT service sales', income.core], ['Expo sales', income.expo]] as [string, number][])
   .map(([t, v]) => [t, v < 0 ? f(-v) : '', v > 0 ? f(v) : '', f((bal = Math.round((bal + v) * 100) / 100))]);
-const rows = (r: typeof monthlyCosts) => r.map((x) => [x.item, f(x.unit), x.qty, f(x.unit * x.qty)]);
+const sen = (n: number) => Math.round((n / revenue) * 100);
+const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['Expo supplies', costs.expo]] as [string, number][];
 ---
-<Base title="Finance" intro={`We turned ${rm(expenses)} of spending into ${rm(revenue)} of sales.`} texture="blue-stripes"
-  index={[{ n: '5.1', title: 'Income statement' }, { n: '5.2', title: 'Cash flow' }, { n: '5.3', title: 'Balance sheet' }, { n: '5.4', title: 'Profit distribution' }, { n: '5.5', title: 'Supporting documents' }]}>
-  <Sec n="5.1" title="Income statement" owner="Caleb">
-    <div class="narrow">
-      <Table caption="For the practicum period ended December 2026 (RM)" head={['Income', 'Amount']} rows={[['IT services', f(income.core)], ['Expo sales', f(income.expo)], ['Total sales', f(revenue)]]} total />
-      <Table head={['Expenses', 'Amount']} rows={[['Monthly supplies and petrol', f(costs.monthly)], ['Expo supplies', f(costs.expo)], ['Total expenses', f(expenses)]]} total />
-      <p class="big net"><span>Net profit</span><span>{rm(netProfit)}</span></p>
+<Base title="Finance" heading="For every ringgit, we kept 79 sen." lead={`${rm(expenses)} spent, ${rm(revenue)} earned, ${rm(netProfit)} profit.`}>
+  <section class="band">
+    <div class="wrap">
+      <h2>Where RM1 of sales went</h2>
+      <div class="ringgit">
+        {parts.map(([t, v]) => <div style={{ flex: v }}><strong>{sen(v)} sen</strong><span>{t}</span></div>)}
+      </div>
+      <p class="hint">Rounded to the nearest sen.</p>
     </div>
-    <h3 style="margin:28px 0 10px">Break-even point</h3>
-    <p>We covered our costs once sales reached {rm(expenses)}, about 21% of what we sold. This treats every cost as fixed, because we bought supplies in packs before we took orders.</p>
-  </Sec>
-  <Sec n="5.2" title="Cash flow statement">
-    <Table caption="All amounts in RM" head={['Item', 'Out', 'In', 'Balance']} rows={[...flow, ['Closing cash', f(expenses), f(capital + revenue), f(closingCash)]]} total />
-    <Note who="Caleb" title="To confirm"><p>Starting capital. The statements use RM350.00, but the capital table on the Google Site adds up to RM400.00.</p></Note>
-  </Sec>
-  <Sec n="5.3" title="Balance sheet">
-    <div class="two">
-      <Table caption="Assets (RM)" head={['Item', 'Amount']} rows={[['Cash', f(closingCash)], ['Fixed assets', '0.00'], ['Total assets', f(closingCash)]]} total />
-      <Table caption="Liabilities and equity (RM)" head={['Item', 'Amount']} rows={[['Liabilities', '0.00'], ['Capital', f(capital)], ['Net profit', f(netProfit)], ['Total liabilities and equity', f(closingCash)]]} total />
+  </section>
+  <section class="band pale">
+    <div class="wrap duo">
+      <div><h2>Income statement</h2><p class="lead">We covered all our costs once sales passed {rm(expenses)}. That is our break-even point, about a fifth of what we sold.</p><p>This counts every cost as fixed, because supplies were bought in packs.</p></div>
+      <div class="sheet">
+        <Table head={['For the practicum', 'RM']} rows={[['IT services', f(income.core)], ['Expo sales', f(income.expo)], ['Total sales', f(revenue)]]} total />
+        <Table head={['Less costs', 'RM']} rows={[['Supplies and petrol', f(costs.monthly)], ['Expo supplies', f(costs.expo)], ['Total costs', f(expenses)]]} total />
+        <p class="net"><span>Net profit</span><span>{rm(netProfit)}</span></p>
+      </div>
     </div>
-  </Sec>
-  <Sec n="5.4" title="Profit distribution">
-    <Sec n="5.4.1" title="Total profit earned"><p>Net profit is <strong>{rm(netProfit)}</strong>, or 79% of sales. The starting capital of {rm(capital)} is not part of the profit.</p></Sec>
-    <Sec n="5.4.2" title="Profit allocation among group members" pending><Note who="Caleb"><p>How the profit was shared. An equal split would be about RM167.25 each, but the group has not said how it was divided.</p></Note></Sec>
-  </Sec>
-  <Sec n="5.5" title="Financial supporting documents">
-    <Sec n="5.5.1" title="Proof of payment and bank transactions" pending><Note who="Caleb"><p>Receipts and transfer screenshots, with account and phone numbers covered.</p></Note></Sec>
-    <Sec n="5.5.2" title="Sales and expense records">
-      <Table caption="Monthly supplies and petrol (RM)" head={['Item', 'Price', 'Qty', 'Total']} rows={[...rows(monthlyCosts), ['Total', '', '', f(costs.monthly)]]} total />
-      <Table caption="Expo supplies (RM)" head={['Item', 'Price', 'Qty', 'Total']} rows={[...rows(expoCosts), ['Total', '', '', f(costs.expo)]]} total />
-      <Pic src="screens/portal-records-2" caption="Sales and expenses recorded in the Go-eCommerce portal" sizes="(max-width: 820px) 92vw, 800px" />
-    </Sec>
-    <Sec n="5.5.3" title="Other financial documents"><p>Each member's portal dashboard is in <a href="/appendix#finance">Appendix H</a>.</p></Sec>
-  </Sec>
+  </section>
+  <section class="band">
+    <div class="wrap duo">
+      <div><h2>Cash flow</h2><p class="lead">Pay for everything first, and we'd have had RM43.72 left before a single sale.</p><p>We started with {rm(capital)} of our own money and finished with {rm(closingCash)} in cash.</p></div>
+      <Table head={['RM', 'Out', 'In', 'Balance']} rows={[...flow, ['Closing cash', f(expenses), f(capital + revenue), f(closingCash)]]} total />
+    </div>
+  </section>
+  <section class="band pale">
+    <div class="wrap">
+      <div class="intro"><h2>Balance sheet</h2><p class="lead">No loans, no debts and no fixed assets on our books.</p></div>
+      <div class="duo">
+        <Table caption="What we have" head={['Item', 'RM']} rows={[['Cash', f(closingCash)], ['Fixed assets', '0.00'], ['Total assets', f(closingCash)]]} total />
+        <Table caption="Where it came from" head={['Item', 'RM']} rows={[['Liabilities', '0.00'], ['Capital', f(capital)], ['Net profit', f(netProfit)], ['Total', f(closingCash)]]} total />
+      </div>
+      <p>Item-by-item costs are in our <a href="/business-model">business model</a>, and the portal records are in the <a href="/gallery#finance">gallery</a>.</p>
+    </div>
+  </section>
 </Base>
 <style>
-  .narrow { max-width: 600px; }
-  .net { display: flex; justify-content: space-between; gap: 16px; background: var(--maroon); color: #fff; padding: 14px 18px; margin: 0; }
+  .ringgit { display: flex; gap: 3px; margin-bottom: 12px; }
+  .ringgit div { min-width: 0; background: var(--navy); color: #fff; padding: 30px 20px; }
+  .ringgit div:nth-child(2) { background: var(--cyan); color: var(--maroon); }
+  .ringgit div:nth-child(3) { background: var(--gold); color: var(--maroon); }
+  .ringgit strong { display: block; font-size: clamp(1.1rem, 2vw, 1.7rem); line-height: 1.15; font-stretch: 112%; white-space: nowrap; }
+  .ringgit div:first-child strong { font-size: clamp(2.6rem, 7.4vw, 6rem); letter-spacing: -0.045em; line-height: 1; }
+  .ringgit span { line-height: 1.3; display: block; }
+  .sheet { background: #fff; padding: clamp(20px, 3vw, 38px); border-radius: 5px; }
+  .net { display: flex; justify-content: space-between; gap: 16px; background: var(--maroon); color: #fff; padding: 18px 20px; margin: 0; font-size: 1.35rem; font-weight: 740; font-stretch: 112%; border-radius: 4px; }
+  @media (max-width: 860px) { .ringgit { flex-direction: column; } .ringgit div { padding: 18px; } }
 </style>

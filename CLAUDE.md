@@ -2,8 +2,8 @@
 
 Static Astro site, no backend. See README.md for where each kind of content lives.
 
-- Never invent customer feedback, numbers, dates or the profit split. Use `<Note who="...">` for missing content and `<Draft>` for suggested wording.
+- Never invent customer feedback, numbers, dates or the profit split. Leave missing content out and list it in README.md.
 - Never add matric numbers, phone numbers or account numbers, in text or in pictures.
-- Section numbers (`<Sec n="1.1.1">`) follow the course outline. Other pages link to their ids, such as `/reflections#s-7`.
-- Look: the four blue theme textures, maroon and cyan from the logo, gold for actions. Londrina Solid for headings, Schibsted Grotesk for text.
+- It should read like a business's own website, not a report: no section numbers, no "prepared by", short friendly copy.
+- Look: brand blue, navy, pale blue, maroon and cyan from the logo, gold for actions. Archivo, wide and heavy for headings. The clickable BACKiES letters stay at the top of the home page.
 - Run `npm run check` and `npm run build` before pushing. Pushing to `main` deploys the site.

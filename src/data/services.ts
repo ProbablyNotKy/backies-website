@@ -1,22 +1,22 @@
 export const coreServices = [
   {
-    id: 'laptop', name: 'Laptop cleaning', poster: 'laptop-cleaning', from: 'RM15',
-    text: 'We remove dust and debris from fans, vents and keyboards, sanitise the screen and exterior, check how hot the laptop runs, and clear the airflow so it stays cool and quiet.',
+    id: 'laptop', head: 'A laptop that runs cool again.', name: 'Laptop cleaning', poster: 'laptop-cleaning', from: 'RM15',
+    text: 'We clear dust from the fans, vents and keyboard, sanitise the screen and body, and check how hot it runs.',
     prices: [['Package A: external (keyboard deep clean, screen, basic clean)', 'RM15'], ['Package B: internal (fan and heatsink fin)', 'RM20'], ['Package C: external and internal', 'RM30']],
   },
   {
-    id: 'printing', name: 'Printing', poster: 'printing', from: 'RM0.15 a page',
+    id: 'printing', head: 'Prints when you need them.', name: 'Printing', poster: 'printing', from: 'RM0.15 a page',
     text: 'Crisp black-and-white or colour prints, collected on campus or delivered to you.',
     prices: [['Black and white, per page', 'RM0.15'], ['Colour, per page', 'RM0.80']],
   },
   {
-    id: 'design', name: 'Slides and posters', poster: 'slides-poster', from: 'RM5',
-    text: 'We refine layouts, format type, align visuals, adjust colour palettes and polish poster designs so the whole thing reads as one piece.',
+    id: 'design', head: 'Slides and posters that look finished.', name: 'Slides and posters', poster: 'slides-poster', from: 'RM5',
+    text: 'We fix the layout, type, alignment and colours, so your work reads as one piece.',
     prices: [['1 to 5 slides', 'RM5'], ['6 to 10 slides', 'RM8'], ['Each slide after that', 'RM1'], ['Poster, depending on complexity', 'from RM5']],
   },
   {
-    id: 'media', name: 'Photo and video', poster: 'photo-video', from: 'RM5',
-    text: 'We adjust lighting and colour, retouch photos, trim footage, sync audio and add smooth transitions.',
+    id: 'media', head: 'Photos and videos, cleaned up.', name: 'Photo and video', poster: 'photo-video', from: 'RM5',
+    text: 'We correct light and colour, retouch photos, trim footage, sync audio and add transitions.',
     prices: [['Photo editing, depending on complexity', 'from RM5'], ['Video editing, depending on complexity', 'from RM15']],
   },
 ];

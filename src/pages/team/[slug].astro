@@ -1,0 +1,54 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Bars from '../../components/Bars.astro';
+import { team, posterOf, salesTarget, type Member } from '../../data/team';
+import { rm } from '../../data/finance';
+
+export const getStaticPaths = () => team.map((m, i) => ({
+  params: { slug: m.slug },
+  props: { m, prev: team[(i + 6) % 7], next: team[(i + 1) % 7] },
+}));
+interface Props { m: Member; prev: Member; next: Member }
+const { m, prev, next } = Astro.props;
+---
+<Base title={m.name} description={`${m.full}, ${m.role} at BACKiES.`}>
+  <div class="top">
+    <div class="wrap">
+      <Image src={posterOf(m.slug)} alt={`${m.name}'s shoebox poster`} widths={[400, 800]} sizes="(max-width: 860px) 80vw, 420px" loading="eager" />
+      <div>
+        <p class="role">{m.role}</p>
+        <h1>{m.name}</h1>
+        <p class="full">{m.full}</p>
+        <ul>{m.duties.map((d) => <li>{d}</li>)}</ul>
+        {m.portfolio && <div class="acts"><a class="btn" href={m.portfolio}>Open {m.name}'s e-portfolio</a></div>}
+      </div>
+    </div>
+  </div>
+  <section class="band">
+    <div class="wrap duo">
+      <div>
+        <h2>{rm(m.sales)} in sales</h2>
+        <p>That is {rm(m.sales - salesTarget)} above target, and {rm(m.profit)} in profit after {rm(m.expenses)} of shared costs. Sales include an equal share of the expo.</p>
+        <Bars label={`${m.name}'s sales against the target`} goal={salesTarget} rows={[{ label: 'Sales', value: m.sales, show: rm(m.sales) }]} goalLabel="The gold line marks the RM200 target." />
+      </div>
+      <div>
+        <h2>A lesson from the job</h2>
+        <p>{m.problem}</p>
+        <p><strong>Now:</strong> {m.solution.charAt(0).toLowerCase() + m.solution.slice(1)}</p>
+        <p>More from {m.name}: {m.sections.map((s, i) => <>{i > 0 && ', '}<a href={s.href}>{s.label}</a></>)}</p>
+      </div>
+    </div>
+    <nav class="wrap pager" aria-label="Team"><a href={`/team/${prev.slug}`}>Previous: {prev.name}</a><a href="/team">Everyone</a><a href={`/team/${next.slug}`}>Next: {next.name}</a></nav>
+  </section>
+</Base>
+<style>
+  .top { background: var(--blue); color: #fff; }
+  .top .wrap { display: grid; grid-template-columns: 420px minmax(0, 1fr); gap: clamp(32px, 6vw, 96px); align-items: center; padding-block: clamp(36px, 5vw, 68px); }
+  .top img { background: #fff; padding: 12px; rotate: -2deg; box-shadow: 0 30px 60px -24px #0a1d3d; width: 100%; }
+  .top h1 { color: #fff; font-size: clamp(3rem, 8.4vw, 7rem); }
+  .role { font-size: 1.25rem; font-weight: 650; color: var(--gold); margin: 0 0 6px; }
+  .full { font-size: 1.2rem; margin: 14px 0 22px; }
+  .pager { display: flex; justify-content: space-between; gap: 12px 24px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 22px; margin-top: 56px; font-weight: 600; }
+  @media (max-width: 860px) { .top .wrap { grid-template-columns: minmax(0, 1fr); } .top img { max-width: 330px; order: 1; } }
+</style>

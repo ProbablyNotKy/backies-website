@@ -1,11 +1,11 @@
 export type Shot = { src: string; group: string; caption: string };
-/** Appendix pictures. `src` is a path inside src/assets without the extension. */
+/** Gallery pictures. `src` is a path inside src/assets without the extension. */
 export const groups = [
-  { id: 'posters', label: 'D. Posters' },
-  { id: 'social', label: 'E. Social media' },
-  { id: 'photos', label: 'F. Photographs' },
-  { id: 'customers', label: 'G. Customers' },
-  { id: 'finance', label: 'H. Sales and finance' },
+  { id: 'posters', label: 'Posters' },
+  { id: 'social', label: 'Social media' },
+  { id: 'photos', label: 'Photographs' },
+  { id: 'customers', label: 'Customers' },
+  { id: 'finance', label: 'Sales and finance' },
 ];
 const p = (group: string, dir: string, rows: [string, string][]): Shot[] =>
   rows.map(([f, caption]) => ({ src: `${dir}/${f}`, group, caption }));
