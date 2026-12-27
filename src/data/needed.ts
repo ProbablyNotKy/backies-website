@@ -21,7 +21,6 @@ export type Needed = {
 };
 
 export const needed: Needed[] = [
-  { id: 'hours', page: '/order', who: 'Elbner', title: 'Opening hours', send: 'The days and times we answer orders, and the booking form link if we still use one.' },
 
   { id: 'job-photos', page: '/services', who: 'Bradley', title: 'Photos of jobs we finished', send: 'One clear photo for each frame. Ask the customer first if their work or laptop can be seen.', shape: 'photo', frames: ['Laptop before cleaning', 'Laptop after cleaning', 'A finished print job', 'Slides or a poster we made', 'A photo before editing', 'The same photo after'] },
   { id: 'service-demo', page: '/services', who: 'Bradley', title: 'A clip of us at work', send: 'A 10 to 20 second video of one service being done. Send it as a file from Google Drive, because WhatsApp makes videos blurry.' },
