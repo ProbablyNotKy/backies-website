@@ -1,0 +1,14 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { img } from '../data/gallery';
+interface Props { src: string; caption: string; alt?: string; sizes?: string; group?: string; eager?: boolean }
+const { src, caption, alt = caption, sizes = '(max-width: 560px) 45vw, 260px', group, eager } = Astro.props;
+const pic = img(src);
+const full = await getImage({ src: pic, format: 'webp' });
+---
+<figure data-group={group}>
+  <button class="shot" type="button" data-full={full.src} data-caption={caption} aria-label={'Enlarge: ' + caption}>
+    <Image src={pic} alt={alt} widths={[...new Set([320, 560, pic.width].filter((w) => w <= pic.width))]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+  </button>
+  <figcaption>{caption}</figcaption>
+</figure>

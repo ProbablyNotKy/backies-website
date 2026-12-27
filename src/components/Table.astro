@@ -1,0 +1,19 @@
+---
+interface Props { head: string[]; rows: (string | number)[][]; caption?: string; total?: boolean; text?: boolean }
+/** Every column after the first is right-aligned, unless `text` is set. `total` styles the last row. */
+const { head, rows, caption, total, text } = Astro.props;
+const c = (i: number) => (i > 0 && !text ? 'r' : undefined);
+---
+<div class="scroll">
+  <table>
+    {caption && <caption>{caption}</caption>}
+    <thead><tr>{head.map((h, i) => <th scope="col" class={c(i)}>{h}</th>)}</tr></thead>
+    <tbody>
+      {rows.map((r, k) => (
+        <tr class={total && k === rows.length - 1 ? 'total' : undefined}>
+          {r.map((v, i) => (i === 0 ? <th scope="row">{v}</th> : <td class={c(i)}>{v}</td>))}
+        </tr>
+      ))}
+    </tbody>
+  </table>
+</div>

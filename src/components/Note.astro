@@ -1,0 +1,6 @@
+---
+import { showNotes } from '../data/site';
+interface Props { who?: string; title?: string }
+const { who, title = 'Still to add' } = Astro.props;
+---
+{showNotes && <aside class="note"><strong>{title}{who && ` (${who})`}</strong><slot /></aside>}

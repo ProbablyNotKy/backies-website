@@ -1,0 +1,19 @@
+---
+interface Props { rows: { label: string; value: number; show: string; tip?: string; href?: string }[]; goal?: number; goalLabel?: string; label: string }
+const { rows, goal, goalLabel, label } = Astro.props;
+const max = Math.max(...rows.map((r) => r.value), goal ?? 0);
+const pct = (v: number) => `calc((100% - 84px) * ${v / max})`;
+---
+<div class="bars" role="group" aria-label={label}>
+  {rows.map((r) => (
+    <>
+      <span class="lab">{r.href ? <a href={r.href}>{r.label}</a> : r.label}</span>
+      <div class="track" data-tip={r.tip}>
+        <span class="bar" style={{ width: pct(r.value) }}></span>
+        <span class="val">{r.show}</span>
+        {goal && <span class="goal" style={{ left: pct(goal) }}></span>}
+      </div>
+    </>
+  ))}
+</div>
+{goalLabel && <p class="owner">{goalLabel}</p>}

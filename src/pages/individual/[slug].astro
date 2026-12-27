@@ -1,0 +1,58 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import Note from '../../components/Note.astro';
+import Draft from '../../components/Draft.astro';
+import Bars from '../../components/Bars.astro';
+import Table from '../../components/Table.astro';
+import { team, posterOf, salesTarget, type Member } from '../../data/team';
+import { rm } from '../../data/finance';
+
+export const getStaticPaths = () => team.map((m, i) => ({
+  params: { slug: m.slug },
+  props: { m, prev: team[(i + 6) % 7], next: team[(i + 1) % 7] },
+}));
+interface Props { m: Member; prev: Member; next: Member }
+const { m, prev, next } = Astro.props;
+---
+<Base title={m.full} intro={m.role} texture="blue-stripes">
+  <div class="who">
+    <Image src={posterOf(m.slug)} alt={`${m.name}'s shoebox poster`} widths={[400, 800]} sizes="(max-width: 820px) 80vw, 380px" loading="eager" />
+    <div>
+      <section>
+        <h2>Sales</h2>
+        <p class="big">{rm(m.sales)}, {rm(m.sales - salesTarget)} above the target</p>
+        <Bars label={`${m.name}'s sales against the target`} goal={salesTarget} rows={[{ label: 'Sales', value: m.sales, show: rm(m.sales) }]} goalLabel="The upright line marks the RM200 target." />
+        <Table head={['Result', 'Amount']} rows={[['Sales', rm(m.sales)], ['Expenses', rm(m.expenses)], ['Profit', rm(m.profit)]]} total />
+        <p class="owner">Sales include an equal share of the expo, about RM72.71 each. <a href="/appendix#finance">See the portal dashboards</a>.</p>
+        {m.slug === 'elbner' && <Note who="Elbner" title="To confirm"><p>Your own portal screenshot. The one we have is identical to Caleb's.</p></Note>}
+      </section>
+      <section>
+        <h2>Role</h2>
+        <Draft><ul>{m.duties.map((d) => <li>{d}</li>)}</ul></Draft>
+      </section>
+      <section>
+        <h2>A problem and how we handle it</h2>
+        <p><strong>Problem.</strong> {m.problem}</p>
+        <p><strong>Solution.</strong> {m.solution}</p>
+      </section>
+      <section>
+        <h2>In this report</h2>
+        <ul>{m.sections.map((s) => <li><a href={s.href}>{s.label}</a></li>)}</ul>
+        {m.portfolio
+          ? <p><a class="btn" href={m.portfolio}>Open {m.name}'s e-portfolio</a></p>
+          : <Note who={m.name}><p>A view-only link to your e-portfolio.</p></Note>}
+        <Note who={m.name}><p>What you learned from the practicum, in two or three sentences of your own.</p></Note>
+      </section>
+    </div>
+  </div>
+  <nav class="pager" aria-label="Members"><a href={`/individual/${prev.slug}`}>Previous: {prev.name}</a><a href="/individual">All members</a><a href={`/individual/${next.slug}`}>Next: {next.name}</a></nav>
+</Base>
+<style>
+  .who { display: grid; grid-template-columns: 380px minmax(0, 1fr); gap: 52px; align-items: start; }
+  .who > img { border: 10px solid #fff; box-shadow: 0 6px 18px #1b3a5c4d; rotate: -1.5deg; position: sticky; top: 28px; }
+  section { margin-bottom: 38px; }
+  section h2 { margin-bottom: 12px; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; border-top: 1px solid var(--line); padding-top: 18px; }
+  @media (max-width: 900px) { .who { grid-template-columns: minmax(0, 1fr); gap: 32px; } .who > img { position: static; width: min(320px, 90%); } }
+</style>

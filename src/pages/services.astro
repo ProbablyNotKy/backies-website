@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import Sec from '../components/Sec.astro';
+import Note from '../components/Note.astro';
+import Draft from '../components/Draft.astro';
+import Pic from '../components/Pic.astro';
+import Table from '../components/Table.astro';
+import Estimator from '../components/Estimator.astro';
+import TikTok from '../components/TikTok.astro';
+import { addOns, coreServices, drinks, gadget, photobooth } from '../data/services';
+---
+<Base title="Our services" intro="Four tech services all practicum long, plus a drinks and photo booth for one day at the expo."
+  index={[{ n: '2.1', title: 'Overview' }, { n: '2.2', title: 'Descriptions and prices' }, { n: '2.3', title: 'What sets us apart' }, { n: '2.4', title: 'Innovation and creativity' }, { n: '2.5', title: 'Promotional materials' }, { n: '2.6', title: 'Customer feedback' }]}>
+  <Sec n="2.1" title="Overview of products and services" owner="Bradley">
+    <Sec n="2.1.1" title="Core IT services">
+      <ul>{coreServices.map((s) => <li><a href={'#' + s.id}>{s.name}</a>, from {s.from}</li>)}</ul>
+    </Sec>
+    <Sec n="2.1.2" title="Only at the APK Expo">
+      <p>On 8 December 2026 our booth sold iced drinks, photo booth sessions and quick gadget cleaning, with a Spin the Wheel promotion.</p>
+      <div class="two">
+        <Table caption="Drinks" head={['Drink', 'Price']} rows={drinks} />
+        <Table caption="Gadget cleaning" head={['Clean', 'Price']} rows={gadget} />
+        <Table caption="Self photoshoot booth, 7 minutes" head={['Package', 'Price']} rows={photobooth} />
+        <Table caption="Photo booth add-ons" head={['Add-on', 'Price']} rows={addOns} />
+      </div>
+    </Sec>
+  </Sec>
+
+  <Sec n="2.2" title="Product and service description">
+    {coreServices.map((s) => (
+      <div class="service" id={s.id}>
+        <Pic src={`posters/${s.poster}`} caption={`${s.name} poster`} />
+        <div>
+          <h3>{s.name}</h3>
+          <p>{s.text}</p>
+          <Table head={['Job', 'Price']} rows={s.prices} />
+        </div>
+      </div>
+    ))}
+    <h3 id="estimate" style="margin-bottom:12px">Estimate your order</h3>
+    <Estimator />
+  </Sec>
+
+  <Sec n="2.3" title="Unique selling proposition">
+    <Draft>
+      <p class="big">One student team handles your laptop, your prints and your design work, at clear low prices, and brings it to you on campus.</p>
+      <ul>
+        <li><strong>Unified.</strong> One contact in place of a repair shop, a print shop and a designer.</li>
+        <li><strong>Affordable.</strong> Prints from RM0.15, slides from RM5, and a full laptop clean for RM30.</li>
+        <li><strong>Convenient.</strong> Pick up at the UMS library, or have it delivered around UMS for RM3.</li>
+      </ul>
+    </Draft>
+  </Sec>
+
+  <Sec n="2.4" title="Innovation and creativity">
+    <Draft>
+      <p>We joined services that students normally look for separately under one contact and one price list. At the expo we used the same photo editing and printing skills for something new, a self photoshoot booth with a handmade newspaper backdrop, and paired it with drinks and a prize wheel.</p>
+      <p>The branding follows the same idea. Denim, cut paper and stars run through every poster, and each founder was introduced with a shoebox of their own things.</p>
+    </Draft>
+    <div class="shots">
+      <Pic src="photos/prep-newspaper" caption="Building the newspaper backdrop" />
+      <Pic src="photos/photobooth-shot" caption="A test shot in front of it" />
+      <Pic src="photos/supplies-shopping" caption="Buying supplies for the expo" />
+    </div>
+  </Sec>
+
+  <Sec n="2.5" title="Product and service promotional materials">
+    <Sec n="2.5.1" title="Product menu">
+      <div class="shots">
+        <Pic src="posters/price-list" caption="Full price list" />
+        <Pic src="posters/drinks-menu" caption="Expo drinks menu" />
+        <Pic src="posters/photobooth-prices" caption="Photo booth prices" />
+        <Pic src="posters/expo-gadget-cleaning" caption="Expo gadget cleaning" />
+      </div>
+    </Sec>
+    <Sec n="2.5.2" title="Product and service photographs">
+      <div class="shots">
+        <Pic src="photos/team-booth-wheel" caption="The booth and prize wheel" />
+        <Pic src="photos/customer-coffee" caption="A customer with an iced coffee" />
+        <Pic src="posters/photobooth" caption="Photo booth poster" />
+      </div>
+      <Note who="Bradley"><p>Before and after photos of a cleaned laptop, and samples of finished prints, slides or edits.</p></Note>
+    </Sec>
+    <Sec n="2.5.3" title="Service demonstrations">
+      <p>Our reels and recap videos are on TikTok.</p>
+      <TikTok />
+    </Sec>
+  </Sec>
+
+  <Sec n="2.6" title="Customer feedback on products and services" pending>
+    <Note who="Bradley"><p>Feedback about each service. The launch phase says feedback was collected, but we do not have the replies yet.</p></Note>
+  </Sec>
+</Base>
+<style>
+  .service { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 28px; padding: 24px 0 10px; border-top: 2px solid var(--line); scroll-margin-top: 16px; }
+  .service h3 { margin-bottom: 8px; }
+  @media (max-width: 600px) { .service { grid-template-columns: minmax(0, 1fr); } .service :global(figure) { max-width: 240px; } }
+</style>

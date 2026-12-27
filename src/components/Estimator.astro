@@ -1,0 +1,49 @@
+---
+import { links } from '../data/site';
+---
+<form class="est">
+  <label>Laptop cleaning
+    <select name="laptop"><option value="0">None</option><option value="15">A: external, RM15</option><option value="20">B: internal, RM20</option><option value="30">C: both, RM30</option></select>
+  </label>
+  <label>Black-and-white pages <input name="bw" type="number" min="0" max="999" inputmode="numeric" placeholder="0" /></label>
+  <label>Colour pages <input name="col" type="number" min="0" max="999" inputmode="numeric" placeholder="0" /></label>
+  <label>Slides to edit <input name="slides" type="number" min="0" max="200" inputmode="numeric" placeholder="0" /></label>
+  <label>Posters, from RM5 each <input name="poster" type="number" min="0" max="50" inputmode="numeric" placeholder="0" /></label>
+  <label>Photos, from RM5 each <input name="photo" type="number" min="0" max="99" inputmode="numeric" placeholder="0" /></label>
+  <label>Videos, from RM15 each <input name="video" type="number" min="0" max="50" inputmode="numeric" placeholder="0" /></label>
+  <label>Getting it to you
+    <select name="del"><option value="0">Pick up at UMS library, free</option><option value="3">UMS, 1B, Alamesra, Kingfisher or Sepanggar, RM3</option><option value="8">Further away, RM8</option></select>
+  </label>
+  <div class="sum">
+    <p><output>RM0.00</output> <span class="hint">Add something to see a price.</span></p>
+    <a class="btn" href={links.contact}>Message us on WhatsApp</a>
+  </div>
+</form>
+<style>
+  .est { display: grid; grid-template-columns: 1fr 1fr; gap: 16px 20px; background: var(--tint); padding: 24px; }
+  label { font-weight: 600; font-size: 0.98rem; display: flex; flex-direction: column; justify-content: end; gap: 6px; }
+  select, input { width: 100%; font: inherit; font-weight: 400; color: var(--ink); background: #fff; border: 1.5px solid #7d93a8; border-radius: 3px; padding: 9px 10px; min-height: 44px; }
+  .sum { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: 14px 28px; align-items: center; justify-content: space-between; }
+  .sum p { margin: 0; flex: 1 1 260px; }
+  output { display: block; font: 400 2.8rem/1.1 var(--display); color: var(--maroon); }
+  .hint { color: var(--ink-soft); }
+  @media (max-width: 520px) { .est { grid-template-columns: 1fr; padding: 18px; } }
+</style>
+<script>
+  const form = document.querySelector<HTMLFormElement>('.est')!;
+  const n = (k: string) => {
+    const f = form.elements.namedItem(k) as HTMLInputElement;
+    return Math.min(Math.max(0, Math.floor(Number(f.value) || 0)), Number(f.max) || Infinity);
+  };
+  const slidesPrice = (s: number) => (s === 0 ? 0 : s <= 5 ? 5 : s <= 10 ? 8 : 8 + (s - 10));
+  form.addEventListener('submit', (e) => e.preventDefault());
+  form.addEventListener('input', () => {
+    const jobs = n('laptop') + n('bw') * 0.15 + n('col') * 0.8 + slidesPrice(n('slides')) + n('poster') * 5 + n('photo') * 5 + n('video') * 15;
+    const total = jobs ? jobs + n('del') : 0;
+    const varies = n('poster') + n('photo') + n('video') > 0;
+    const notice = varies || n('slides') > 0;
+    form.querySelector('output')!.textContent = `${varies ? 'From ' : ''}RM${total.toFixed(2)}`;
+    form.querySelector('.hint')!.textContent = !jobs ? 'Add something to see a price.'
+      : [varies && 'The final price depends on complexity.', notice && 'This order needs at least 4 days.'].filter(Boolean).join(' ') || 'We confirm the price when you message us.';
+  });
+</script>

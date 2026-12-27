@@ -1,0 +1,15 @@
+---
+import { showNotes } from '../data/site';
+interface Props { n: string; title: string; owner?: string; pending?: boolean; sub?: boolean }
+/** `pending` marks a section that only holds a note, so it disappears when notes are hidden. */
+const { n, title, owner, pending, sub } = Astro.props;
+const H = sub || n.split('.').length > 2 ? 'h3' : 'h2';
+const hidden = pending && !showNotes;
+---
+{!hidden && (
+  <section class="sec" id={'s-' + n.replaceAll('.', '-')} data-n={n} data-title={title}>
+    <H><span class="num">{n}</span>{title}</H>
+    {owner && <p class="owner">Prepared by {owner}</p>}
+    <slot />
+  </section>
+)}

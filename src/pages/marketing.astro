@@ -1,0 +1,124 @@
+---
+import Base from '../layouts/Base.astro';
+import Sec from '../components/Sec.astro';
+import Note from '../components/Note.astro';
+import Pic from '../components/Pic.astro';
+import Bars from '../components/Bars.astro';
+import Table from '../components/Table.astro';
+import TikTok from '../components/TikTok.astro';
+import { links } from '../data/site';
+import { instagramViews, platforms, timeline } from '../data/social';
+---
+<Base title="Marketing" intro="How people found out about Do.IT, from the first shoebox poster to the last thank-you post."
+  index={[{ n: '3.1', title: 'Promotional tools' }, { n: '3.2', title: 'Social media' }, { n: '3.3', title: 'Time frame' }, { n: '3.4', title: 'Platform comparison' }, { n: '3.5', title: 'Overall engagement' }]}>
+  <Sec n="3.1" title="Promotional tools and strategies" owner="Kezia">
+    <Sec n="3.1.1" title="Digital promotional activities">
+      <p>We posted price posters, reels, memes and countdowns on Instagram, TikTok and Facebook. Every service poster carries a QR code to our WhatsApp contacts, so a reader can go straight to ordering.</p>
+      <div class="shots">
+        <Pic src="posters/printing" caption="Hard sell: printing prices" />
+        <Pic src="posters/two-moods" caption="Soft sell: a meme before the expo" />
+        <Pic src="posters/teaser-zoom-in" caption="Teaser: zoom in a little" />
+      </div>
+    </Sec>
+    <Sec n="3.1.2" title="Traditional and offline promotional activities">
+      <p>The expo booth was our main offline promotion. We hung printed posters and a price list, and put a prize wheel at the front to draw people in.</p>
+      <Pic src="photos/team-booth-sign" caption="Our booth, with printed posters and the BACKiES sign" sizes="(max-width: 820px) 92vw, 800px" />
+      <Note who="Kezia"><p>Photos and dates of the campus visits, and anything else done in person.</p></Note>
+    </Sec>
+    <Sec n="3.1.3" title="Sales promotions, discounts and vouchers">
+      <p>We gave a loyalty coupon during the launch, and expo discounts after a minimum spend.</p>
+      <Note who="Kezia"><p>The coupon's value, the minimum spend, and how many were used.</p></Note>
+    </Sec>
+    <Sec n="3.1.4" title="Lucky draws and interactive activities">
+      <p>We held a lucky draw during the launch. At the expo, customers could spin the wheel for a prize.</p>
+      <Note who="Kezia"><p>The prizes, the winners, and the number of spins.</p></Note>
+    </Sec>
+    <Sec n="3.1.5" title="Other creative promotional activities">
+      <p>We introduced the team before the business. Each member had a poster of a shoebox filled with their own things. For the expo we ran a countdown, and afterwards we made a thank-you post for each group of customers.</p>
+      <div class="shots">
+        <Pic src="team/kezia" caption="Meet the team: Kezia" />
+        <Pic src="posters/three-days" caption="Expo countdown" />
+        <Pic src="posters/thank-you-1" caption="Thank-you post" />
+      </div>
+    </Sec>
+  </Sec>
+
+  <Sec n="3.2" title="Social media marketing" owner="Shanice">
+    <Sec n="3.2.1" title="Facebook">
+      <p>Our Do.IT page has 3 followers. From 22 November to 21 December it had 103 views and 37 three-second video views. <a href={links.facebook}>Visit the page</a>.</p>
+    </Sec>
+    <Sec n="3.2.2" title="Instagram">
+      <p>Instagram is our main channel. In 90 days, 40 posts brought 493 followers, 18,506 views and 785 profile visits. The audience is 59.1% women and 40.9% men. <a href={links.instagram}>Visit @do.it_backies</a>.</p>
+      <div class="shots">
+        <Pic src="screens/ig-dashboard" caption="Summary, 90 days" />
+        <Pic src="screens/ig-performance" caption="Views by content type" />
+        <Pic src="screens/ig-audience" caption="Follower growth" />
+      </div>
+    </Sec>
+    <Sec n="3.2.3" title="TikTok">
+      <p>TikTok has 242 followers and 162 likes. In the week of 13 to 19 December, after the expo, it had 286 views and 27 profile views. <a href={links.tiktok}>Visit @do.it.by.backies</a>.</p>
+      <TikTok />
+    </Sec>
+    <Sec n="3.2.4" title="WhatsApp">
+      <p>Orders are arranged on WhatsApp. The link in our bio and the QR code on each poster open the same contact list. <a href={links.contact}>Open our WhatsApp contacts</a>.</p>
+    </Sec>
+  </Sec>
+
+  <Sec n="3.3" title="Promotion time frame">
+    <Sec n="3.3.1" title="Promotional activities from Week 5 to Week 12">
+      <ol class="line">{timeline.map((t) => <li><span>{t.when}</span><strong>{t.what}</strong><p>{t.detail}</p></li>)}</ol>
+    </Sec>
+    <Sec n="3.3.2" title="Weekly promotional schedule" pending>
+      <Note who="Shanice"><p>Which of these dates fall in which course week, and what was planned for each week from 5 to 12.</p></Note>
+    </Sec>
+  </Sec>
+
+  <Sec n="3.4" title="Social media performance comparison">
+    <Table head={['Platform', 'Followers', 'Posts', 'Engagement', 'Rate']} rows={platforms.map((p) => [p.name, p.followers, p.posts, p.engagement, p.rate])} />
+    <Sec n="3.4.1" title="Total number of posts">
+      <p>Instagram has 40 posts. We could count at least 16 on TikTok.</p>
+      <Note who="Shanice"><p>The exact number of posts on TikTok and Facebook.</p></Note>
+    </Sec>
+    <Sec n="3.4.2" title="Number of followers">
+      <Bars label="Followers on each platform" rows={platforms.map((p) => ({ label: p.name, value: p.followers, show: String(p.followers), tip: `${p.handle}: ${p.followers} followers` }))} />
+    </Sec>
+    <Sec n="3.4.3" title="Engagement rate">
+      <p>We use one formula for every platform: total engagement ÷ followers ÷ posts × 100.</p>
+      <ul>{platforms.map((p) => <li><strong>{p.name}: {p.rate}.</strong> {p.note}.</li>)}</ul>
+      <p>TikTok's figure leaves out comments and shares and may miss some posts, so it should not be read as beating Instagram.</p>
+    </Sec>
+    <Sec n="3.4.4" title="Promotion duration">
+      <p>We promoted from 28 October to 11 December 2026, a little over six weeks.</p>
+    </Sec>
+    <Sec n="3.4.5" title="Average posts per week">
+      <p>Instagram averaged about 6 posts a week, from 40 posts over that period.</p>
+    </Sec>
+  </Sec>
+
+  <Sec n="3.5" title="Overall social media engagement">
+    <Sec n="3.5.1" title="Overall engagement rate">
+      <p>Instagram's rate is 2.99%, from 590 interactions. Posts earned 480 of them, reels 77 and stories 33. Measured against views, interactions were 3.2% of 18,506.</p>
+    </Sec>
+    <Sec n="3.5.2" title="Best-performing promotional content">
+      <p>On Instagram, picture posts brought most of the views.</p>
+      <Bars label="Instagram views by content type, 90 days" rows={instagramViews.map((v) => ({ ...v, tip: `${v.label}: about ${v.show} views in 90 days` }))} />
+      <p>On TikTok, the three most-viewed posts that week had 375, 363 and 244 views. The first two were thank-you posts showing customers, and the third was the expo recap.</p>
+      <div class="shots"><Pic src="screens/tiktok-top-posts" caption="TikTok top posts" /><Pic src="posters/thank-you-2" caption="A thank-you post" /><Pic src="screens/ig-interactions" caption="Instagram interactions" /></div>
+    </Sec>
+    <Sec n="3.5.3" title="Social media analytics and insights">
+      <ul>
+        <li><strong>People respond to people.</strong> Posts with real customers did best on TikTok.</li>
+        <li><strong>Views did not often turn into taps.</strong> 785 profile visits led to 7 taps on the bio link, so the link needs a clearer reason to tap.</li>
+        <li><strong>Facebook did not reach our audience.</strong> With 3 followers, the time is better spent on Instagram and TikTok.</li>
+      </ul>
+      <p>All the screenshots are in <a href="/appendix#social">Appendix E</a>.</p>
+    </Sec>
+  </Sec>
+</Base>
+<style>
+  .line { list-style: none; padding: 0; max-width: none; }
+  .line li { display: grid; grid-template-columns: 170px 1fr; gap: 0 22px; margin: 0; padding: 11px 0; border-bottom: 1px solid var(--line); }
+  .line span { color: var(--ink-soft); }
+  .line p { grid-column: 2; margin: 0; }
+  @media (max-width: 560px) { .line li { grid-template-columns: 1fr; } .line p { grid-column: 1; } }
+</style>

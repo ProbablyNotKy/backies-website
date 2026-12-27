@@ -1,0 +1,57 @@
+---
+import Base from '../layouts/Base.astro';
+import Note from '../components/Note.astro';
+import Pic from '../components/Pic.astro';
+import { groups, shots } from '../data/gallery';
+
+const refs = [
+  ['Universiti Malaysia Sabah, PPIB. Compulsory university course cluster.', 'https://ums.edu.my/ppib/index.php/what-we-offer/undergraduate/compulsory-university-cluster'],
+  ['Newswav, Daily Express (13 September 2026). 6,171 new UMS students.', 'https://newswav.com/article/6-171-new-ums-students-A2609_PVVico'],
+  ['Borneo Post (10 September 2022). Sarawak and Sabah have not adopted the Registration of Businesses Act 1956.', 'https://www.theborneopost.com/2022/09/10/nanta-sarawak-sabah-have-not-adopted-business-registration-act-1956/'],
+  ['Hootsuite. How to calculate engagement rate.', 'https://blog.hootsuite.com/calculate-engagement-rate'],
+  ['Instagram, TikTok and Facebook insights for the Do.IT accounts, December 2026.', ''],
+];
+---
+<Base title="Appendix" intro="The evidence behind the report. Select a picture to enlarge it.">
+  <ul class="where">
+    <li><strong>A.</strong> <a href="/bmc">Business Model Canvas</a></li>
+    <li><strong>B.</strong> <a href="/about#s-1-3-1">Organisational chart</a></li>
+    <li><strong>C.</strong> Working schedule and duty roster</li>
+    <li><strong>D to H.</strong> The pictures below</li>
+    <li><strong>I.</strong> Proof of payment and bank transactions</li>
+    <li><strong>J.</strong> Other supporting evidence</li>
+  </ul>
+  <Note><p>Appendix C (Kezia), Appendix I (Caleb), and written customer reviews for Appendix G (Ashton). Cover names, matric numbers, phone numbers and account numbers first.</p></Note>
+  <div class="filter" role="group" aria-label="Show pictures from">
+    <button type="button" data-show="" aria-pressed="true">All pictures</button>
+    {groups.map((g) => <button type="button" data-show={g.id} aria-pressed="false">{g.label}</button>)}
+  </div>
+  {groups.map((g) => (
+    <section class="grp" id={g.id}>
+      <h2>{g.label}</h2>
+      <div class="shots">{shots.filter((s) => s.group === g.id).map((s) => <Pic src={s.src} caption={s.caption} />)}</div>
+    </section>
+  ))}
+  <section id="references">
+    <h2 style="margin-bottom:14px">References</h2>
+    <ul>{refs.map(([t, u]) => <li>{u ? <a href={u}>{t}</a> : t}</li>)}</ul>
+  </section>
+</Base>
+<style>
+  .where { list-style: none; padding: 0; columns: 2; max-width: 760px; }
+  .filter { display: flex; flex-wrap: wrap; gap: 8px; margin: 26px 0 30px; }
+  .filter button { font: 600 1rem/1 var(--body); color: var(--maroon); background: #cfe0f0; border: 0; padding: 12px 16px; cursor: pointer; }
+  .filter button:hover { background: #fff; }
+  .filter button[aria-pressed='true'] { background: var(--maroon); color: #fff; }
+  .grp { margin-bottom: 44px; }
+  .grp h2 { margin-bottom: 16px; }
+  @media (max-width: 560px) { .where { columns: 1; } }
+</style>
+<script>
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.filter button')];
+  const show = (id: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.show === id)));
+    document.querySelectorAll<HTMLElement>('.grp').forEach((g) => (g.hidden = !!id && g.id !== id));
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => show(b.dataset.show!)));
+</script>
