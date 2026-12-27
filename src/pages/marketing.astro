@@ -22,6 +22,7 @@ const campaign = [
   ['posters/booth-map', '4 to 7 December', 'How to find us', 'A map straight to booth D20.'],
   ['posters/thank-you-2', '12 December', 'And thank you', 'Customers got their own post. These became our most watched on TikTok.'],
 ];
+const discounts = [['10% off', 'any drink'], ['10% off', 'photoshoot'], ['10% off', 'laptop cleaning'], ['10% off', 'any service'], ['5% off', 'your next purchase'], ['Free', 'extra photostrip']];
 const href: Record<string, string> = { Instagram: links.instagram, TikTok: links.tiktok };
 const kinds = [
   ['Teasers', 'Make them curious', 'A wrench, a coffee stain, a zoomed-in corner. We hinted first and explained later.', ['posters/teaser-wrench', 'posters/save-the-date', 'posters/teaser-zoom-in']],
@@ -80,8 +81,12 @@ const kinds = [
       <div>
         <h2>Off the screen, too</h2>
         <p class="lead">The wheel sat at the front of the booth and gave people a reason to stop.</p>
-        <p>Anyone who spent at least RM12 on expo day got to spin it for a discount or a free photostrip. At launch, we also ran a lucky draw and handed out a loyalty coupon.</p>
+        <p>At launch, we also ran a lucky draw and handed out a loyalty coupon.</p>
       </div>
+    </div>
+    <div class="wrap deal" id="discounts">
+      <div class="rule"><h3>Expo day discounts</h3><strong>RM12</strong><p>Spend at least this much, spin the wheel, and get what it lands on. Only on 8 December 2026.</p></div>
+      <ul>{discounts.map(([n, what]) => <li><b>{n}</b><span>{what}</span></li>)}</ul>
     </div>
     <div class="wrap"><Needed id="promos" /><Needed id="campus" /></div>
   </section>
@@ -111,6 +116,15 @@ const kinds = [
   </section>
 </Base>
 <style>
+  .deal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); background: #fff; box-shadow: 0 22px 40px -28px #0a1d3d; }
+  .rule { background: var(--maroon); color: #fff; padding: clamp(22px, 3vw, 38px); }
+  .rule h3 { color: #fff; }
+  .rule strong { display: block; font-size: clamp(3.4rem, 7vw, 5.6rem); font-weight: 800; font-stretch: 120%; letter-spacing: -0.05em; line-height: 1.1; color: var(--gold); }
+  .rule p { margin: 6px 0 0; }
+  .deal ul { list-style: none; margin: 0; padding: clamp(14px, 2vw, 26px) clamp(20px, 3vw, 38px); max-width: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 26px; align-items: center; }
+  .deal li { margin: 0; padding: 14px 0; line-height: 1.3; }
+  .deal li b { display: block; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 780; font-stretch: 116%; letter-spacing: -0.02em; color: var(--blue); line-height: 1.15; }
+  @media (max-width: 860px) { .deal { grid-template-columns: minmax(0, 1fr); } .deal ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .story { overflow: hidden; }
   .reel { list-style: none; margin: 0; max-width: none; display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(3.5vw, calc((100vw - 1240px) / 2)); padding: 0 max(clamp(18px, 3.5vw, 48px), calc((100vw - 1240px) / 2)) 22px; scrollbar-color: var(--blue) var(--pale); }
   .reel li { flex: 0 0 clamp(230px, 23vw, 292px); margin: 0; scroll-snap-align: start; }
