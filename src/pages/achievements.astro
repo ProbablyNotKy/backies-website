@@ -1,0 +1,131 @@
+---
+import Base from '../layouts/Base.astro';
+import Pic from '../components/Pic.astro';
+import Bars from '../components/Bars.astro';
+import { team, salesTarget } from '../data/team';
+import { instagramInteractions, instagramStats, instagramViews, platforms, posts, tiktokWeeks } from '../data/social';
+import { costs, income, netProfit, revenue, rm } from '../data/finance';
+const topTikToks = posts.filter((p) => p.views).sort((a, b) => b.views! - a.views!).slice(0, 6).map((p) => ({ label: p.title.replace(', one picture across three posts', ''), value: p.views!, show: String(p.views), href: p.tt, tip: `${p.title}: ${p.views} views` }));
+const ranked = [...team].sort((a, b) => b.sales - a.sales);
+---
+<Base title="Achievements" heading="Seven targets. Seven hits." lead="We each aimed for at least RM200 in sales. Nobody missed." pics={["posters/thank-you-1", "photos/team-booth-wheel", "posters/thank-you-2"]}>
+  <section class="band">
+    <div class="wrap">
+      <Bars label="Sales by member against the RM200 target" goal={salesTarget} goalLabel="The gold line marks the RM200 target. Hover over a bar to see profit."
+        rows={ranked.map((m) => ({ label: m.name, value: m.sales, show: rm(m.sales), href: `/team/${m.slug}`, tip: `${m.name}: sales ${rm(m.sales)}, costs ${rm(m.expenses)}, profit ${rm(m.profit)}` }))} />
+    </div>
+  </section>
+  <section class="band pale">
+    <div class="wrap">
+      <div class="intro"><h2>{rm(revenue)}, earned two ways</h2><p class="lead">Two thirds came from everyday services. The rest came in one day at the expo.</p></div>
+      <div class="split">
+        <div style={{ flex: income.core }}><strong>{rm(income.core)}</strong><span>IT services</span></div>
+        <div style={{ flex: income.expo }}><strong>{rm(income.expo)}</strong><span>APK Expo</span></div>
+      </div>
+      <div class="duo under">
+        <div><strong>{rm(income.core - costs.monthly)} profit</strong><p>After supplies and petrol, 83% of what the services earned was ours to keep.</p></div>
+        <div><strong>{rm(income.expo - costs.expo)} profit</strong><p>After coffee, cups, props and photo paper, the booth kept 72% of its sales, in one day.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band navy soc" id="social">
+    <div class="wrap">
+      <div class="intro"><h2>735 followers, two accounts</h2><p class="lead">By 20 December we had 493 followers on Instagram and 242 on TikTok. The same person may follow both.</p></div>
+
+      <h3 class="plat">Instagram, 22 September to 20 December</h3>
+      <dl class="stats">{instagramStats.map(([n, t]) => <div><dd>{n}</dd><dt>{t}</dt></div>)}</dl>
+      <div class="duo charts">
+        <div><h4>Views by type</h4><Bars label="Instagram views by type" rows={instagramViews.map((v) => ({ ...v, tip: `${v.label}: about ${v.show} views` }))} /></div>
+        <div><h4>Interactions by type</h4><Bars label="Instagram interactions by type" rows={instagramInteractions.map((v) => ({ ...v, tip: `${v.label}: ${v.show} likes, comments, shares and saves` }))} /></div>
+      </div>
+      <h4>Who follows us</h4>
+      <div class="who"><div style={{ flex: 59.1 }}><b>59.1%</b> women</div><div style={{ flex: 40.9 }}><b>40.9%</b> men</div></div>
+
+      <h3 class="plat tk">TikTok, 6 to 19 December</h3>
+      <div class="duo charts">
+        <div>
+          <h4>The expo week, and the week after</h4>
+          <table>
+            <thead><tr><td></td><th scope="col">6 to 12 Dec</th><th scope="col">13 to 19 Dec</th></tr></thead>
+            <tbody>{tiktokWeeks.map(([n, a, b]) => <tr><th scope="row">{n}</th><td>{a}</td><td>{b}</td></tr>)}</tbody>
+          </table>
+          <p>Views fell by about 91% once the expo was over. Events bring the crowd, so the next step is to keep posting in between.</p>
+        </div>
+        <div><h4>Most watched posts, all time</h4><Bars label="TikTok views by post" rows={topTikToks} /><p>Public view counts on 28 December.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band stars">
+    <div class="wrap">
+      <div class="intro"><h2>Average engagement rate</h2><p class="lead">Total engagement ÷ followers ÷ number of posts × 100.</p></div>
+      <div class="rates">
+        <div><h3>Instagram</h3><strong>{platforms[0].rate}</strong><p>590 interactions ÷ 493 followers ÷ 40 posts × 100</p></div>
+        <div><h3>TikTok</h3><strong>4.2%</strong><p>162 likes ÷ 242 followers ÷ 16 posts × 100. An estimate: it counts likes only, and the posts we could see.</p></div>
+      </div>
+      <div class="acts"><a class="btn" href="/gallery#social">See the analytics screenshots</a><a class="btn line" href="/marketing">See the posts</a></div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap duo">
+      <div><h2>What we set out to do, and what happened</h2><p class="lead">Our vision is to be the first place UMS students and staff turn to for affordable, reliable tech help.</p></div>
+      <div class="goals">
+        <div><h3>Sell RM200 each</h3><p>We landed between RM202.72 and RM220.71.</p></div>
+        <div><h3>Keep it affordable</h3><p>Prints from RM0.15, slides from RM5, laptop cleaning from RM15.</p></div>
+        <div><h3>Make it convenient</h3><p>Free pickup at the UMS library, and delivery around campus for RM3.</p></div>
+      </div>
+    </div>
+  </section>
+  <section class="band navy">
+    <div class="wrap duo">
+      <h2>The honest version</h2>
+      <div>
+        <p class="lead">It was close. About RM72.71 of everyone's total came from the expo, and without it nobody would have reached RM200.</p>
+        <p>We kept {rm(netProfit)}, or 79% of sales, but we never paid ourselves for our time. So the next goal is clear: more regular orders, all semester long.</p>
+        <div class="acts"><a class="btn" href="/journey#next">See what's next</a><a class="btn line" href="/finance">Read the finances</a></div>
+      </div>
+    </div>
+  </section>
+  <section class="band">
+    <div class="wrap">
+      <div class="intro"><h2>The people who made it happen</h2><p class="lead">After the expo, our customers got thank-you posts of their own.</p></div>
+      <div class="row three"><Pic src="posters/thank-you-1" caption="Thanks for stopping by" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="posters/thank-you-2" caption="Coffee run, sorted" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Our kind of customer" sizes="(max-width: 860px) 45vw, 400px" /></div>
+    </div>
+  </section>
+</Base>
+<style>
+  .band :global(.bars) { font-size: 1.12rem; gap: 14px 22px; }
+  .band :global(.fill) { height: 26px; }
+  .split { display: flex; gap: 3px; }
+  .split div { background: var(--navy); color: #fff; padding: 26px 24px; min-width: 0; }
+  .split div + div { background: var(--cyan); color: var(--maroon); }
+  .split strong { display: block; font-size: clamp(1.35rem, 3.6vw, 2.9rem); line-height: 1.1; font-stretch: 116%; letter-spacing: -0.03em; }
+  .under { margin-top: 30px; }
+  .under strong { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 780; font-stretch: 114%; color: var(--maroon); }
+  .under p { margin: 4px 0 0; }
+  .soc { --fill: var(--cyan); }
+  .plat { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 24px; padding-top: 26px; border-top: 5px solid var(--cyan); }
+  .tk { margin-top: clamp(56px, 7vw, 88px); border-color: var(--gold); }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px 24px; margin: 0 0 56px; }
+  .stats div { display: flex; flex-direction: column; }
+  dd { margin: 0; font-size: clamp(2.3rem, 5.6vw, 4.6rem); font-weight: 800; font-stretch: 120%; letter-spacing: -0.045em; line-height: 1.02; }
+  dt { font-size: 1.15rem; line-height: 1.3; margin-top: 6px; }
+  h4 { margin: 0 0 18px; font-size: 1.3rem; font-weight: 700; font-stretch: 108%; }
+  .soc table { font-size: 1.2rem; margin-bottom: 18px; }
+  .soc :is(th, td) { border-color: #ffffff4d; color: #fff; }
+  .soc tbody td { font-weight: 760; font-size: 1.45rem; }
+  .who { display: flex; gap: 3px; }
+  .who div { background: var(--cyan); color: var(--ink); padding: 14px 18px; font-size: 1.15rem; }
+  .who div + div { background: #fff; }
+  .who b { font-size: 1.5rem; font-weight: 780; }
+  .rates { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 76px); }
+  .rates strong { display: block; font-size: clamp(4rem, 11vw, 8.4rem); font-weight: 800; font-stretch: 120%; letter-spacing: -0.06em; line-height: 1.05; color: var(--maroon); }
+  .rates p { font-size: 1.15rem; margin: 6px 0 0; }
+  .goals > div { padding: 22px 0; border-top: 1px solid var(--line); }
+  .goals > div:first-child { border: 0; padding-top: 4px; }
+  .goals p { margin: 6px 0 0; }
+  .row :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
+  @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } .rates { grid-template-columns: 1fr; }  .split div { padding: 18px 12px; } .split strong { font-size: 1.1rem; } }
+</style>

@@ -1,19 +1,19 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Calculator from '../components/Calculator.astro';
+import Film from '../components/Film.astro';
 import Letters from '../components/Letters.astro';
 import { coreServices } from '../data/services';
-import { links } from '../data/site';
 import { img } from '../data/gallery';
 ---
 <Base title="BACKiES | Laptop cleaning, printing, design and editing at UMS">
+  <div class="trailer"><Film name="trailer" label="BACKiES at the APK Expo: setting up at night, making iced coffee, running the photo booth" ratio="848 / 480" line="APK Expo, 8 December 2026" sound eager /></div>
   <div class="hero">
     <div class="wrap">
       <Letters>
         <h1>Consider it done.</h1>
         <p class="lead">Laptop cleaning, printing, design and editing for UMS students and staff. One team, fair prices, delivered around campus.</p>
-        <div class="acts"><a class="btn" href={links.contact}>Message us on WhatsApp</a><a class="btn line" href="#prices">Check a price</a></div>
+        <div class="acts"><a class="btn" href="/order">Start an order</a><a class="btn line" href="/services">See our services</a></div>
       </Letters>
     </div>
     <div class="wrap strip">
@@ -27,20 +27,24 @@ import { img } from '../data/gallery';
   </div>
 
   <section class="band steps">
-    <div class="wrap duo">
-      <h2>One message instead of three different shops.</h2>
-      <div>
-        <div><h3>Tell us the job</h3><p>Send your files, your deadline and where you are. We reply with a price.</p></div>
-        <div><h3>We get it done</h3><p>The right person on our team takes it on. Design and editing need at least 4 days.</p></div>
-        <div><h3>Get it back</h3><p>Pick it up at the UMS library for free, or have it delivered around campus for RM3. Pay by cash, DuitNow QR or bank transfer.</p></div>
+    <div class="wrap duo mid">
+      <div class="phone" role="img" aria-label="An example chat. A customer sends an order for 8 slides and 20 colour pages with campus delivery. Do.IT replies that the total is RM27.">
+        <p class="who">Do.IT</p>
+        <p class="me">Hi Do.IT! I would like:<br />8 slides: RM8.00<br />20 colour pages: RM16.00<br />Delivery around UMS: RM3.00<br /><b>Total: RM27.00</b></p>
+        <p>Got it! Send us the file and your deadline.</p>
+        <p class="me file">presentation.pptx</p>
+        <p>We're on it. Consider it done.</p>
+        <small>An example order</small>
       </div>
-    </div>
-  </section>
-
-  <section class="band pale" id="prices">
-    <div class="wrap">
-      <div class="intro"><h2>Know the price before you ask.</h2><p class="lead">Build your order, copy it, and paste it into WhatsApp.</p></div>
-      <Calculator />
+      <div>
+        <h2>One message instead of three different shops.</h2>
+        <div class="how">
+          <div><h3>Tell us the job</h3><p>Build your order here and send it on WhatsApp, with your files and your deadline.</p></div>
+          <div><h3>We get it done</h3><p>The right person on our team takes it on. Design and editing need at least 4 days.</p></div>
+          <div><h3>Get it back</h3><p>Pick it up at the UMS library for free, or have it delivered around campus for RM3. Pay by cash, DuitNow QR or bank transfer.</p></div>
+        </div>
+        <div class="acts"><a class="btn" href="/order">Build your order</a></div>
+      </div>
     </div>
   </section>
 
@@ -53,15 +57,15 @@ import { img } from '../data/gallery';
     </div>
   </section>
 
-  <section class="band pale proof">
+  <section class="band proof">
     <div class="wrap">
       <p>We spent RM306, sold RM1,477, and every one of us beat our sales target.</p>
-      <div class="links-row"><a href="/results">See our results</a><a href="/finance">Read the finances</a><a href="/marketing">How we marketed it</a></div>
+      <div class="links-row"><a href="/achievements">See our achievements</a><a href="/finance">Read the finances</a><a href="/marketing">How we marketed it</a></div>
     </div>
   </section>
 </Base>
 <style>
-  .hero { background: linear-gradient(var(--blue) calc(100% - 150px), #fff 0); color: #fff; padding-top: clamp(32px, 4vw, 56px); }
+  .hero { background: linear-gradient(transparent calc(100% - 150px), var(--pale) 0), linear-gradient(100deg, #25699af0 25%, #25699a9e), var(--stars); color: #fff; padding-top: clamp(32px, 4vw, 56px); }
   .hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4.2rem); margin: clamp(26px, 3.4vw, 44px) 0 14px; }
   .hero .lead { margin: 0; }
   .strip { display: flex; gap: 10px; height: clamp(340px, 34vw, 440px); margin-top: clamp(44px, 6vw, 84px); }
@@ -71,24 +75,32 @@ import { img } from '../data/gallery';
   .cap { position: absolute; inset: auto 0 0; padding: 90px 22px 20px; background: linear-gradient(transparent, #0d2347e0 70%); }
   .cap b { display: block; font-size: clamp(1.15rem, 1.7vw, 1.55rem); font-stretch: 115%; line-height: 1.15; }
 
-  .steps h2 { position: sticky; top: 120px; }
-  .steps .duo > div > div { padding: 24px 0; border-top: 1px solid var(--line); }
-  .steps .duo > div > div:first-child { border-top: 0; padding-top: 4px; }
-  .steps h3 { font-size: 1.55rem; margin-bottom: 8px; }
-  .steps p { margin: 0; }
+  .trailer :global(video) { max-height: calc(100svh - 76px - 52px); }
+  .trailer :global(.ctl) { padding-inline: clamp(18px, 3.5vw, 48px); }
 
-  .expo { display: grid; grid-template-columns: 1.2fr 1fr; background: var(--navy); color: #fff; }
+  .steps { background: var(--pale); }
+  .how { margin-top: 34px; }
+  .how > div { padding: 18px 0; border-top: 2px dotted #9db7cf; }
+  .how h3 { font-size: 1.6rem; margin-bottom: 6px; }
+  .how p { margin: 0; }
+  .phone { justify-self: center; width: min(420px, 100%); background: linear-gradient(#ffffff40, #ffffff40), var(--stars); border: 12px solid #26141a; border-radius: 40px; padding: 0 16px 22px; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 12px; rotate: -2deg; box-shadow: 0 40px 70px -34px #0a1d3d; }
+  .phone p { margin: 0; background: #fff; border-radius: 4px 16px 16px; padding: 12px 16px; font-size: 1.12rem; line-height: 1.45; max-width: 88%; }
+  .phone .who { background: var(--maroon); color: #fff; border-radius: 0; margin: 0 -16px 8px; padding: 18px 24px; max-width: none; align-self: stretch; font-weight: 740; font-stretch: 112%; font-size: 1.25rem; }
+  .phone .me { align-self: flex-end; background: var(--navy); color: #fff; border-radius: 16px 4px 16px 16px; }
+  .phone .file { background: var(--gold); color: var(--maroon); font-weight: 700; }
+  .phone small { font-size: 1rem; align-self: center; margin-top: 8px; }
+
+  .expo { display: grid; grid-template-columns: 1.2fr 1fr; background: linear-gradient(100deg, #173d7af2 30%, #173d7ab8), var(--stars); color: #fff; }
   .expo img { width: 100%; height: 100%; min-height: 440px; max-height: 640px; object-fit: cover; }
   .expo .txt { align-self: center; padding: 56px clamp(24px, 5vw, 84px); max-width: 640px; }
   .expo h2 { color: #fff; margin-bottom: 18px; }
 
-  .proof p { font-size: clamp(1.7rem, 4vw, 3.3rem); font-weight: 760; font-stretch: 118%; letter-spacing: -0.025em; line-height: 1.12; color: var(--maroon); max-width: 24ch; margin: 0 0 32px; }
+  .proof p { font-size: clamp(2rem, 5.4vw, 4.8rem); font-weight: 760; font-stretch: 118%; letter-spacing: -0.025em; line-height: 1.12; color: var(--maroon); max-width: 24ch; margin: 0 0 32px; }
   .links-row { display: flex; flex-wrap: wrap; gap: 10px 32px; font-weight: 650; }
   @media (max-width: 860px) {
     .strip { display: grid; grid-template-columns: 1fr 1fr; height: auto; }
     .strip a { aspect-ratio: 4 / 5; }
     .cap { padding: 60px 14px 14px; }
-    .steps h2 { position: static; }
     .expo { grid-template-columns: 1fr; }
     .expo img { min-height: 0; }
   }

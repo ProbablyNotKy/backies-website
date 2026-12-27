@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+import Calculator from '../components/Calculator.astro';
+---
+<Base title="Order" description="Pick what you need, see the price, and send it to BACKiES on WhatsApp." plain>
+  <div class="top">
+    <div class="wrap">
+      <a class="btn line back" href="/">Back</a>
+      <h1>What can we do for you?</h1>
+      <p class="lead">Pick what you need and watch the price add up. Then send it to one of us on WhatsApp.</p>
+    </div>
+  </div>
+  <section class="band stars"><div class="wrap"><Calculator /></div></section>
+</Base>
+<style>
+  .top { background: linear-gradient(100deg, #25699af0 25%, #25699a9e), var(--stars); color: #fff; border-bottom: 14px solid; border-image: var(--stripes) 14; }
+  .top .wrap { padding-block: 30px clamp(36px, 5vw, 60px); }
+  .top h1 { color: #fff; margin: 30px 0 14px; font-size: clamp(2.4rem, 5.4vw, 4.4rem); }
+  .top .lead { margin: 0; }
+  .back { padding: 12px 22px; }
+</style>
+<script>
+  // Go back to the page the visitor came from, or home if they opened this page directly.
+  document.querySelector('.back')!.addEventListener('click', (e) => {
+    if (document.referrer.startsWith(location.origin) && history.length > 1) { e.preventDefault(); history.back(); }
+  });
+</script>

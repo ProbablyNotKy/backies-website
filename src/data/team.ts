@@ -35,7 +35,7 @@ export const team: Member[] = [
     sales: 207.72, expenses: 43.76, profit: 163.96,
     problem: 'Nobody was overseeing the work when the Manager was tied up with coursework.',
     solution: 'Track every task, and step in through meetings to keep the work moving.',
-    sections: [{ label: 'Results', href: '/results' }],
+    sections: [{ label: 'Achievements', href: '/achievements' }],
     portfolio: 'https://canva.link/1r69hs5zrbmnnjo',
   },
   {
@@ -83,7 +83,7 @@ export const team: Member[] = [
   {
     slug: 'shanice', name: 'Shanice', full: 'Shanice Christianus', letter: 'S',
     role: 'Media and Publicity',
-    duties: ['Designs posters and videos', 'Runs Instagram, TikTok and Facebook'],
+    duties: ['Designs posters and videos', 'Runs our Instagram and TikTok'],
     sales: 220.71, expenses: 43.74, profit: 176.97,
     problem: 'Instructions for posters were unclear, so designs had to be redone.',
     solution: 'Agree on one fixed set of instructions before starting a design.',

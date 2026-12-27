@@ -1,7 +1,7 @@
 ---
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
-import { getImage, Image } from 'astro:assets';
+import { Image } from 'astro:assets';
 import Logo from '../components/Logo.astro';
 import { footer, links, nav, site } from '../data/site';
 import { img } from '../data/gallery';
@@ -14,9 +14,10 @@ interface Props {
   lead?: string;
   /** Up to three pictures to fan out beside the headline. */
   pics?: string[];
+  /** Leave out the closing call to order. */
+  plain?: boolean;
 }
-const { title, description, heading, lead, pics } = Astro.props;
-const stars = await getImage({ src: img('theme/watercolour-stars'), format: 'webp' });
+const { title, description, heading, lead, pics, plain } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
@@ -40,7 +41,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
             {nav.map((t) => <li><a href={t.href} aria-current={path === t.href || path.startsWith(t.href + '/') ? 'page' : undefined}>{t.label}</a></li>)}
           </ul>
         </nav>
-        <a class="btn" href={links.contact}>Order now</a>
+        <a class="btn" href="/order" aria-current={path === '/order' ? 'page' : undefined}>Order now</a>
         <button class="btn menu-btn" type="button" aria-expanded="false" aria-controls="links">Menu</button>
       </div>
     </header>
@@ -57,20 +58,20 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       )}
       <slot />
     </main>
-    <section class="close" id="contact" style={{ backgroundImage: `url(${stars.src})` }}>
+    {!plain && <section class="close" id="contact">
       <div class="wrap">
         <h2>Got something for us to do?</h2>
-        <p class="lead">Tell us what you need and when you need it. We'll reply with a price on WhatsApp.</p>
-        <div class="acts"><a class="btn" href={links.contact}>Message us on WhatsApp</a></div>
+        <p class="lead">Pick what you need, see the price, and send it to us on WhatsApp.</p>
+        <div class="acts"><a class="btn" href="/order">Start an order</a></div>
       </div>
-    </section>
+    </section>}
     <footer class="foot">
       <div class="wrap">
         <div class="foot-in">
           <div>
             <a class="logo" href="/" aria-label="BACKiES home"><Logo /></a>
             <p>Pickup at the UMS library.<br />Delivery from RM3.</p>
-            <p><a href={links.instagram}>Instagram</a><br /><a href={links.tiktok}>TikTok</a><br /><a href={links.facebook}>Facebook</a></p>
+            <p><a href={links.instagram}>Instagram</a><br /><a href={links.tiktok}>TikTok</a></p>
           </div>
           {footer.map((c) => <div><h2>{c.title}</h2><ul>{c.items.map(([t, h]) => <li><a href={h}>{t}</a></li>)}</ul></div>)}
         </div>

@@ -1,0 +1,11 @@
+---
+import { Image } from 'astro:assets';
+import { posterOf } from '../data/team';
+/** The member's photo, cropped out of their shoebox poster. */
+const { slug } = Astro.props as { slug: string };
+---
+<span class="face"><Image src={posterOf(slug)} alt="" width={500} /></span>
+<style>
+  .face { display: block; overflow: hidden; aspect-ratio: 1; }
+  img { width: 100%; scale: 2.3; transform-origin: 28% 24%; }
+</style>

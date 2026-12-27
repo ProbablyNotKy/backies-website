@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Table from '../components/Table.astro';
-import { monthlyCosts, expoCosts, costs } from '../data/finance';
+import Receipt from '../components/Receipt.astro';
+import { monthlyCosts, expoCosts, costs, rm } from '../data/finance';
 
 const boxes = [
   ['kp', 'Partners', ['UMS APK Expo organiser', 'Our course lecturer']],
@@ -9,15 +9,12 @@ const boxes = [
   ['kr', 'What we need', ['Cleaning, printing and photo booth equipment', 'Editing software', 'Coffee ingredients']],
   ['vp', 'Why people buy', ['One central IT service for students, staff and the public', 'At the expo, a range of coffees and a photo booth']],
   ['cr', 'How we treat customers', ['WhatsApp chats about what each person needs', 'Replies to comments and messages', 'Expo discounts after a minimum spend']],
-  ['ch', 'Where they find us', ['Instagram', 'Facebook', 'TikTok', 'WhatsApp', 'APK Expo booth']],
+  ['ch', 'Where they find us', ['Instagram', 'TikTok', 'WhatsApp', 'APK Expo booth']],
   ['cs', 'Who we serve', ['UMS students', 'UMS staff', 'The public']],
   ['co', 'What it costs', ['Monthly: cleaning supplies, printing supplies and car fuel', 'Expo: photo booth equipment and coffee ingredients']],
   ['rs', 'How we earn', ['IT service sales', 'Expo sales', 'Delivery fees']],
 ] as const;
-const table = (rows: typeof monthlyCosts, total: number) => [
-  ...rows.map((r) => [r.qty > 1 ? `${r.item} × ${r.qty}` : r.item, (r.unit * r.qty).toFixed(2)]),
-  ['Total', total.toFixed(2)],
-];
+const lines = (rows: typeof monthlyCosts) => rows.map((r) => [r.qty > 1 ? `${r.item} × ${r.qty}` : r.item, (r.unit * r.qty).toFixed(2)]);
 const risks = [
   ['A camera or printer fails', 'We test equipment first and carry spares and a power bank. If it still fails, we use a phone camera and print later.'],
   ['Ink or paper runs low', 'Each item has a reorder level. If we run out, we buy locally and tell the customer straight away.'],
@@ -26,7 +23,7 @@ const risks = [
   ['The internet drops at the booth', 'We bring a hotspot, write orders on paper and take cash.'],
 ];
 ---
-<Base title="Business model" heading="How the business works, on one page." lead="Our Business Model Canvas, what it costs to run, and what we do when things go wrong.">
+<Base title="Business model" heading="How the business works, on one page." lead="Our Business Model Canvas, what it costs to run, and what we do when things go wrong." pics={["posters/booth-map", "photos/team-booth", "posters/printing"]}>
   <section class="band">
     <div class="wrap">
       <div class="canvas">
@@ -34,14 +31,14 @@ const risks = [
       </div>
     </div>
   </section>
-  <section class="band pale">
+  <section class="band stars">
     <div class="wrap">
       <div class="intro"><h2>Small, careful costs</h2><p class="lead">We buy what the work uses up, in small amounts, and we owe nobody anything.</p></div>
       <div class="duo">
-        <Table caption="Running the services (RM)" head={['Item', 'Cost']} rows={table(monthlyCosts, costs.monthly)} total />
-        <Table caption="Running the expo booth (RM)" head={['Item', 'Cost']} rows={table(expoCosts, costs.expo)} total />
+        <Receipt title="Running the services" rows={lines(monthlyCosts)} total={['Total', rm(costs.monthly)]} />
+        <Receipt title="Running the expo booth" rows={lines(expoCosts)} total={['Total', rm(costs.expo)]} />
       </div>
-      <p><a href="/finance">See how that compares with sales</a></p>
+      <div class="acts"><a class="btn" href="/finance">See how that compares with sales</a></div>
     </div>
   </section>
   <section class="band">
@@ -54,14 +51,14 @@ const risks = [
 <style>
   .canvas { display: grid; gap: 8px; grid-template-columns: repeat(10, 1fr); grid-template-areas: 'kp kp ka ka vp vp cr cr cs cs' 'kp kp kr kr vp vp ch ch cs cs' 'co co co co co rs rs rs rs rs'; }
   .canvas > div { background: var(--pale); padding: 20px; border-radius: 4px; }
-  .canvas h3 { font-size: 1.12rem; margin-bottom: 10px; }
-  .canvas ul { padding: 0; margin: 0; list-style: none; font-size: 0.98rem; line-height: 1.4; }
+  .canvas h3 { font-size: 1.25rem; margin-bottom: 10px; }
+  .canvas ul { padding: 0; margin: 0; list-style: none; font-size: 1.05rem; line-height: 1.35; }
   .canvas .vp { background: var(--blue); color: #fff; }
   .canvas .vp h3 { color: #fff; }
   .canvas .co, .canvas .rs { background: #d3e4f2; }
   .stick { position: sticky; top: 120px; }
   .risk { padding: 22px 0; border-top: 1px solid var(--line); }
-  .risk h3 { margin-bottom: 6px; }
+  .risk h3 { font-size: 1.7rem; margin-bottom: 8px; }
   .risk p { margin: 0; }
   @media (max-width: 860px) { .canvas { grid-template-columns: 1fr; grid-template-areas: 'vp' 'cs' 'cr' 'ch' 'ka' 'kr' 'kp' 'co' 'rs'; } .stick { position: static; } }
 </style>

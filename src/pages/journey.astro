@@ -1,12 +1,13 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Face from '../components/Face.astro';
 import { team } from '../data/team';
 import { expenses, revenue, rm } from '../data/finance';
 import { img } from '../data/gallery';
 const plans = [
   ['Stay open all semester', 'Keep the four services running and open a booth only for events. We hold little stock, so we can pause for exams at no cost.'],
-  ['A proper order form', 'Files, size, colour, deadline and delivery place in one form, so nobody has to go back and forth.'],
+  ['A smarter order page', 'Orders start on this website now. Next, let people attach their files too, so nobody has to go back and forth.'],
   ['Show finished work', 'More of what people liked on Instagram and TikTok: real customers, real jobs and real reviews.'],
   ['Say hi to new students', 'UMS took in 5,251 new undergraduates for 2026/2027. Many will need prints, slides and laptop care.'],
   ['Photo booth for hire', 'The booth and same-day prints, packaged for faculty dinners, club events and orientation week.'],
@@ -16,13 +17,12 @@ const plans = [
 <Base title="Journey" heading="What went wrong, and what we did about it." lead="Running a business with your best friends is fun. Keeping track of it all is the hard part." pics={["photos/supplies-shopping", "photos/prep-newspaper", "photos/photobooth-shot"]}>
   <section class="band">
     <div class="wrap">
-      <div class="cols"><h2>The hiccup</h2><h2>The fix</h2></div>
       {team.map((m) => (
-        <div class="pair"><div><b>{m.name}</b><p>{m.problem}</p></div><p>{m.solution}</p></div>
+        <div class="pair"><a href={`/team/${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.name}'s hiccup</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p></div></div>
       ))}
     </div>
   </section>
-  <section class="band pale">
+  <section class="band stars">
     <div class="wrap">
       <h2>Three things we'd tell our October selves</h2>
       <div class="trio">
@@ -48,14 +48,17 @@ const plans = [
   </section>
 </Base>
 <style>
-  .cols, .pair { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(20px, 5vw, 76px); }
-  .cols { margin-bottom: 26px; }
-  .pair { padding: 24px 0; border-top: 1px solid var(--line); }
-  .pair p { margin: 0; font-size: 1.1rem; }
-  .pair b { color: var(--blue); }
+  .pair { display: grid; grid-template-columns: 150px minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(20px, 3.4vw, 48px); align-items: center; padding: 26px 0; }
+  .pair + .pair { border-top: 1px solid var(--line); }
+  .pair h3 { font-size: clamp(1.35rem, 2.1vw, 1.8rem); }
+  .pair b { display: block; color: var(--blue); margin-bottom: 6px; }
+  .fix { background: var(--pale); padding: 22px 26px; border-left: 7px solid var(--cyan); }
+  .fix p { margin: 0; font-size: 1.15rem; line-height: 1.45; }
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(24px, 4vw, 56px); }
-  .plans h3 { margin-bottom: 8px; }
+  .plans h3 { font-size: 1.75rem; margin-bottom: 10px; }
   .plans p { margin: 0; }
+  .trio h3 { font-size: clamp(1.7rem, 2.8vw, 2.3rem); }
+  .trio p { font-size: 1.15rem; }
   .end { display: grid; grid-template-columns: 1fr 1fr; }
   .end img { width: 100%; height: 100%; max-height: 600px; object-fit: cover; }
   .end > div { align-self: center; padding: 56px clamp(24px, 5vw, 84px); max-width: 660px; }
@@ -63,8 +66,7 @@ const plans = [
   @media (max-width: 860px) {
     .end, .plans { grid-template-columns: minmax(0, 1fr); }
     .plans { gap: 30px; }
-    .cols { display: none; }
-    .pair { grid-template-columns: 1fr; gap: 10px; }
-    .pair > p { border-left: 4px solid var(--cyan); padding-left: 14px; }
+    .pair { grid-template-columns: 84px minmax(0, 1fr); gap: 14px 18px; align-items: start; }
+    .fix { grid-column: 1 / 3; padding: 16px 18px; }
   }
 </style>

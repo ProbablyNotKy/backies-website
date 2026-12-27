@@ -8,9 +8,11 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 |---|---|
 | Menu, footer and social links | `src/data/site.ts` |
 | Members, roles, sales, e-portfolio links | `src/data/team.ts` |
-| Prices | `src/data/services.ts` (and `src/components/Calculator.astro` for the calculator) |
+| Prices | `src/data/services.ts` (and `src/components/Calculator.astro` for the order page) |
 | Costs, capital, income (totals work themselves out) | `src/data/finance.ts` |
-| Social media numbers | `src/data/social.ts` |
+| Social media numbers and the posts on the media wall | `src/data/social.ts` |
+| Videos | `public/video` (an `.mp4` and a `.webp` still with the same name), shown with `src/components/Film.astro` |
+| Who gets orders on WhatsApp | `chats` in `src/data/site.ts` |
 | Gallery pictures | put a `.webp` in `src/assets`, then list it in `src/data/gallery.ts` |
 | Text of a page | the matching file in `src/pages` |
 
@@ -21,7 +23,7 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 | Business management | `/about`, `/team`, `/business-model` |
 | Product and service uniqueness | `/services` |
 | Marketing | `/marketing` |
-| Achievements | `/results`, `/team` |
+| Achievements | `/achievements`, `/team` |
 | Finance | `/finance` |
 | Problems, future plans, conclusion | `/journey` |
 | References and appendix | `/gallery` |
@@ -32,8 +34,8 @@ Nobody has sent these, so the site leaves them out.
 
 - **Kezia:** duty roster, business track name, other objectives, campus visit photos, voucher and lucky draw details, permit, e-portfolio link
 - **Bradley:** job photos, feedback on services, view-only e-portfolio link
-- **Shanice:** post counts for TikTok and Facebook, schedule for Weeks 5 to 12
-- **Ashton:** customer testimonials, ratings, analysis and one improvement
+- **Shanice:** total likes, comments, shares and saves for every TikTok post, the exact number of TikTok posts, TikTok analytics for 60 days, Instagram likes, comments and shares split out, schedule for Weeks 5 to 12
+- **Ashton:** any social media or feedback targets set at the start, customer testimonials, ratings, analysis and one improvement
 - **Caleb:** profit split, proof of payment, view-only e-portfolio link
 - **Elbner:** outcomes of the solutions, section 8.1, own portal screenshot, operating hours, booking form link
 - **Ian:** confirm the future plans, e-portfolio link

@@ -1,10 +1,11 @@
 ---
+import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
-import Bars from '../components/Bars.astro';
-import TikTok from '../components/TikTok.astro';
+import Wall from '../components/Wall.astro';
 import { links } from '../data/site';
-import { instagramViews, platforms } from '../data/social';
+import { img } from '../data/gallery';
+import { platforms } from '../data/social';
 
 const campaign = [
   ['team/shanice', '28 October', 'First, the people', 'Seven shoebox posters introduced us before we sold a thing.'],
@@ -16,9 +17,29 @@ const campaign = [
   ['posters/booth-map', '4 to 7 December', 'How to find us', 'A map straight to booth D20.'],
   ['posters/thank-you-2', '11 December', 'And thank you', 'Customers got their own post. These became our most watched on TikTok.'],
 ];
-const href: Record<string, string> = { Instagram: links.instagram, TikTok: links.tiktok, Facebook: links.facebook };
+const href: Record<string, string> = { Instagram: links.instagram, TikTok: links.tiktok };
+const kinds = [
+  ['Teasers', 'Make them curious', 'A wrench, a coffee stain, a zoomed-in corner. We hinted first and explained later.', ['posters/teaser-wrench', 'posters/save-the-date', 'posters/teaser-zoom-in']],
+  ['Soft sell', 'Make them smile', 'Memes, our own shoeboxes and thank-you posts. Nothing to buy, just a reason to stay.', ['posters/two-moods', 'team/shanice', 'posters/thank-you-1']],
+  ['Hard sell', 'Make it easy to buy', 'Price first, QR code right there. One poster for every service, plus the expo menu.', ['posters/price-list', 'posters/drinks-menu', 'posters/photobooth-prices']],
+] as const;
 ---
 <Base title="Marketing" heading="493 followers in two months." lead="No ads budget in our books. Just posters, reels, memes and one expo booth." pics={["posters/teaser-zoom-in", "posters/d-day", "posters/teaser-wrench"]}>
+  <section class="band">
+    <div class="wrap">
+      <div class="intro"><h2>Straight from our feeds</h2><p class="lead">Follow along on <a href={links.instagram}>Instagram</a> and <a href={links.tiktok}>TikTok</a>. Tap a post to open the original.</p></div>
+      <Wall />
+      <p class="hint note">TikTok views as of 28 December 2026.</p>
+    </div>
+  </section>
+
+  <section class="band navy">
+    <div class="wrap">
+      <div class="intro"><h2>Three kinds of post, three jobs</h2><p class="lead">First get noticed, then get liked, then get the order.</p></div>
+      <div class="trio kinds">{kinds.map(([n, t, d, pics]) => <div><div class="cards3">{pics.map((x) => <Image src={img(x)} alt="" width={300} />)}</div><h3>{n}</h3><b>{t}</b><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+
   <section class="band story">
     <div class="wrap intro"><h2>The campaign, post by post</h2><p class="lead">Scroll sideways to see how it unfolded, from hello to thank you.</p></div>
     <ol class="reel" tabindex="0" aria-label="Campaign timeline">
@@ -28,7 +49,7 @@ const href: Record<string, string> = { Instagram: links.instagram, TikTok: links
 
   <section class="band pale" id="promotions">
     <div class="wrap duo mid">
-      <Pic src="photos/team-booth-sign" caption="Booth D20 on expo day" sizes="(max-width: 860px) 92vw, 600px" />
+      <Pic src="photos/team-booth-wheel" caption="Booth D20 and the prize wheel" sizes="(max-width: 860px) 92vw, 600px" />
       <div>
         <h2>Off the screen, too</h2>
         <p class="lead">A prize wheel at the front of the booth gave people a reason to stop.</p>
@@ -39,7 +60,7 @@ const href: Record<string, string> = { Instagram: links.instagram, TikTok: links
 
   <section class="band" id="social">
     <div class="wrap">
-      <div class="intro"><h2>Instagram did the heavy lifting</h2><p class="lead">In 90 days, 40 posts brought 18,506 views and 785 profile visits.</p></div>
+      <div class="intro"><h2>Instagram did the heavy lifting</h2><p class="lead">In 90 days, 40 posts brought 18,506 views. We posted about six times a week from 28 October to 11 December.</p></div>
       <div class="plats">
         {platforms.map((p) => (
           <a href={href[p.name]}><h3>{p.name}</h3><strong>{p.followers}</strong><span>followers</span><p>{p.rate} engagement rate</p><small>{p.note}.</small></a>
@@ -49,26 +70,17 @@ const href: Record<string, string> = { Instagram: links.instagram, TikTok: links
     </div>
   </section>
 
-  <section class="band navy">
-    <div class="wrap duo">
-      <div>
-        <h2>What people actually watched</h2>
-        <Bars label="Instagram views by type, 90 days" rows={instagramViews.map((v) => ({ ...v, tip: `${v.label}: about ${v.show} views in 90 days` }))} />
-        <p>Instagram views over 90 days. We posted about six times a week from 28 October to 11 December.</p>
+  <section class="band pale">
+    <div class="wrap">
+      <h2>What we took from it</h2>
+      <div class="took">
+        <div><strong>375</strong><p><b>Faces win.</b> Two thank-you posts with real customers topped our TikTok, with 375 and 363 views in a week.</p></div>
+        <div><strong>785 to 7</strong><p><b>Ask for the tap.</b> 785 people visited our Instagram profile and 7 tapped the link. Next time the link says exactly what you get.</p></div>
+        <div><strong>76%</strong><p><b>Posters pull their weight.</b> About 14,000 of our 18,506 Instagram views came from posts, not reels or stories.</p></div>
       </div>
-      <div>
-        <h2>What we took from it</h2>
-        <ul>
-          <li><strong>Faces win.</strong> Two thank-you posts with real customers topped our TikTok, with 375 and 363 views in a week.</li>
-          <li><strong>Ask for the tap.</strong> 785 people visited our profile and 7 tapped the link. Next time the link says exactly what you get.</li>
-          <li><strong>Go where students are.</strong> Facebook ended on 3 followers, so our time belongs on Instagram and TikTok.</li>
-        </ul>
-        <p><a href="/gallery#social">See the analytics screenshots</a></p>
-      </div>
+      <div class="acts"><a class="btn" href="/achievements#social">See all our social numbers</a></div>
     </div>
   </section>
-
-  <section class="band"><div class="wrap"><div class="intro"><h2>See for yourself</h2><p class="lead">Our latest posts on TikTok.</p></div><TikTok /></div></section>
 </Base>
 <style>
   .story { overflow: hidden; }
@@ -78,15 +90,23 @@ const href: Record<string, string> = { Instagram: links.instagram, TikTok: links
   .reel :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
   .reel span { display: block; color: var(--soft); margin-top: 16px; }
   .reel p { margin: 6px 0 0; }
-  .plats { display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 14px; margin-bottom: 20px; align-items: end; }
+  .plats { display: grid; grid-template-columns: 1.7fr 1fr; gap: 14px; margin-bottom: 20px; align-items: end; }
   .plats a { background: var(--pale); color: var(--ink); text-decoration: none; padding: 28px; border-radius: 5px; display: block; }
   .plats a:first-child { background: var(--blue); color: #fff; padding-block: 52px 40px; }
   .plats a:first-child :is(h3, strong) { color: #fff; }
   .plats a:hover h3 { text-decoration: underline; }
   .plats strong { display: block; font-size: clamp(3rem, 7vw, 5.6rem); line-height: 1; font-stretch: 118%; letter-spacing: -0.04em; color: var(--maroon); margin-top: 20px; }
   .plats p { font-weight: 650; margin: 18px 0 4px; }
-  .plats small { font-size: 0.95rem; line-height: 1.4; display: block; }
-  .navy { --fill: var(--cyan); }
-  .navy li + li { margin-top: 14px; }
-  @media (max-width: 860px) { .plats { grid-template-columns: minmax(0, 1fr); } .plats a:first-child { padding-block: 32px; } }
+  .plats small { font-size: 1.02rem; line-height: 1.4; display: block; }
+  .note { margin: 30px 0 0; }
+  .kinds .cards3 { margin: 10px 0 40px; }
+  .kinds .cards3 img { border-width: 5px; }
+  .kinds h3 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin-bottom: 4px; }
+  .kinds b { color: var(--gold); font-size: 1.2rem; }
+  .kinds p { margin-top: 8px; font-size: 1.15rem; }
+  .took > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 10px 48px; align-items: center; padding: 26px 0; border-top: 2px dotted var(--blue); }
+  .took strong { font-size: clamp(3rem, 8vw, 6.4rem); font-weight: 800; font-stretch: 122%; letter-spacing: -0.05em; line-height: 1; color: var(--maroon); }
+  .took p { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.35rem); }
+  .took b { display: block; font-size: 1.6rem; font-stretch: 114%; line-height: 1.2; color: var(--maroon); }
+  @media (max-width: 860px) { .plats, .took > div { grid-template-columns: minmax(0, 1fr); } .plats a:first-child { padding-block: 32px; } }
 </style>

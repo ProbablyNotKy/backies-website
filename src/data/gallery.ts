@@ -23,7 +23,7 @@ export const shots: Shot[] = [
     ['ig-profile', 'Instagram profile'], ['ig-dashboard', 'Instagram summary, 90 days'], ['ig-performance', 'Instagram views by content type'],
     ['ig-audience', 'Instagram audience'], ['ig-interactions', 'Instagram interactions'], ['tiktok-profile', 'TikTok profile'],
     ['tiktok-grid', 'TikTok posts'], ['tiktok-overview', 'TikTok overview, 13 to 19 December'], ['tiktok-top-posts', 'TikTok top posts'],
-    ['tiktok-followers', 'TikTok followers'], ['facebook-page', 'Facebook page'], ['facebook-insights-1', 'Facebook views'], ['facebook-insights-2', 'Facebook insights'],
+    ['tiktok-followers', 'TikTok followers'],
   ]),
   ...p('photos', 'photos', [
     ['team-booth', 'The team at booth D20'], ['team-booth-wheel', 'The booth with the prize wheel'], ['team-booth-sign', 'The booth with the BACKiES sign'],

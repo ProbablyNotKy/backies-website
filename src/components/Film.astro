@@ -1,0 +1,59 @@
+---
+/**
+ * A video from public/video/<name>.mp4 with its own small control bar.
+ * It plays without sound while it is on screen. Browsers only allow sound after a click.
+ */
+interface Props { name: string; label: string; ratio: string; sound?: boolean; eager?: boolean; line?: string }
+const { name, label, ratio, sound, eager, line } = Astro.props;
+---
+<div class="film" data-film>
+  <video src={`/video/${name}.mp4`} poster={`/video/${name}.webp`} aria-label={label} style={{ aspectRatio: ratio }} muted loop playsinline autoplay={eager} preload={eager ? 'auto' : 'metadata'}></video>
+  <div class="ctl">
+    <button type="button" data-play>Pause</button>
+    {sound && <button type="button" data-sound aria-pressed="false">Turn sound on</button>}
+    {line && <span>{line}</span>}
+    <i></i>
+  </div>
+</div>
+<style>
+  .film { background: var(--maroon); color: #fff; overflow: hidden; }
+  video { display: block; width: 100%; object-fit: cover; }
+  .ctl { position: relative; display: flex; align-items: center; gap: 6px 18px; min-height: 52px; padding: 5px 14px 0; }
+  button { background: none; border: 0; color: #fff; font: 650 1rem/1 var(--font); padding: 13px 4px; cursor: pointer; }
+  button:hover { color: var(--gold); }
+  span { margin-left: auto; font-size: 1rem; line-height: 1.25; }
+  @media (max-width: 520px) { span { display: none; } }
+  i { position: absolute; inset: 0 0 auto; height: 5px; background: var(--gold); transform-origin: 0 0; transform: scaleX(var(--at, 0)); }
+</style>
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-film]').forEach((film) => {
+    const v = film.querySelector('video')!;
+    const play = film.querySelector<HTMLButtonElement>('[data-play]')!;
+    const sound = film.querySelector<HTMLButtonElement>('[data-sound]');
+    let stopped = still;
+    let visible = false;
+    v.muted = true;
+    if (still) { v.autoplay = false; v.pause(); }
+    const label = () => { play.textContent = v.paused ? 'Play' : 'Pause'; };
+    v.addEventListener('play', label);
+    v.addEventListener('pause', label);
+    v.addEventListener('timeupdate', () => film.style.setProperty('--at', String(v.currentTime / (v.duration || 1))));
+    label();
+    const start = () => v.play().catch(label);
+    const toggle = () => { stopped = !v.paused; if (stopped) v.pause(); else start(); };
+    play.addEventListener('click', toggle);
+    v.addEventListener('click', toggle);
+    sound?.addEventListener('click', () => {
+      v.muted = !v.muted;
+      if (!v.muted) { v.currentTime = 0; stopped = false; start(); }
+      sound.textContent = v.muted ? 'Turn sound on' : 'Turn sound off';
+      sound.setAttribute('aria-pressed', String(!v.muted));
+    });
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (!visible) v.pause();
+      else if (!stopped) start();
+    }, { threshold: 0.2 }).observe(v);
+  });
+</script>

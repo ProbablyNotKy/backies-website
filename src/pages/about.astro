@@ -2,16 +2,17 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Logo from '../components/Logo.astro';
-import { team, posterOf } from '../data/team';
+import Face from '../components/Face.astro';
+import { team } from '../data/team';
 import { site } from '../data/site';
 import { img } from '../data/gallery';
 
 const by = (s: string) => team.find((m) => m.slug === s)!;
 const phases = [
-  ['October', 'The idea', 'We split the roles, found suppliers and set our prices.'],
-  ['November', 'The brand', 'We drew the logo, opened our social accounts and put the packages together.'],
-  ['Late November', 'The launch', 'Services opened on campus, with a lucky draw and a loyalty coupon.'],
-  ['8 December', 'The expo', 'One day at booth D20 with coffee, photos and clean gadgets.'],
+  ['October', 'The idea', 'photos/supplies-shopping', 'We split the roles, found suppliers and set our prices.'],
+  ['November', 'The brand', 'posters/teaser-wrench', 'We drew the logo, opened our social accounts and put the packages together.'],
+  ['Late November', 'The launch', 'posters/price-list', 'Services opened on campus, with a lucky draw and a loyalty coupon.'],
+  ['8 December', 'The expo', 'photos/team-booth-sign', 'One day at booth D20 with coffee, photos and clean gadgets.'],
 ];
 ---
 <Base title="About" heading="We're just 7 besties who had an idea and ran with it." lead="We study computing at UMS, and we thought getting tech help should be easier." pics={["photos/prep-newspaper", "team/ian", "photos/team-booth-sign"]}>
@@ -27,21 +28,21 @@ const phases = [
     </div>
   </section>
 
-  <section class="band pale">
+  <section class="band stars">
     <div class="wrap">
       <h2>What we stand by</h2>
-      <div class="trio">
-        <div><h3>Unified</h3><p>Laptop care, printing and creative design in one place. No more chasing different providers.</p></div>
-        <div><h3>Affordable</h3><p>Fair, clear and pocket-friendly rates for UMS students and staff.</p></div>
-        <div><h3>Convenient</h3><p>Pickup and delivery across UMS colleges and campus.</p></div>
-      </div>
+      <dl class="vals">
+        <div><dt>Unified</dt><dd>Laptop care, printing and creative design in one place. No more chasing different providers.</dd></div>
+        <div><dt>Affordable</dt><dd>Fair, clear and pocket-friendly rates for UMS students and staff.</dd></div>
+        <div><dt>Convenient</dt><dd>Pickup and delivery across UMS colleges and campus.</dd></div>
+      </dl>
     </div>
   </section>
 
   <section class="band">
     <div class="wrap">
       <h2>Three months, start to finish</h2>
-      <ol class="path">{phases.map(([w, t, d]) => <li><span>{w}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
+      <ol class="path">{phases.map(([w, t, pic, d]) => <li><Image src={img(pic)} alt="" widths={[320, 560]} sizes="(max-width: 860px) 80vw, 290px" /><span>{w}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
     </div>
   </section>
 
@@ -63,7 +64,7 @@ const phases = [
         {[['kezia'], ['ashton'], ['bradley', 'caleb', 'ian', 'elbner', 'shanice']].map((row) => (
           <ul>
             {row.map((s) => { const m = by(s); return (
-              <li><a href={`/team/${s}`}><span class="face"><Image src={posterOf(s)} alt="" width={400} /></span><b>{m.name}</b><span>{m.role}</span></a></li>
+              <li><a href={`/team/${s}`}><Face slug={s} /><b>{m.name}</b><span>{m.role}</span></a></li>
             ); })}
           </ul>
         ))}
@@ -76,18 +77,23 @@ const phases = [
       <h2>The business side</h2>
       <div>
         <p>BACKiES is a technology and digital services business. We ran it as our student practicum for {site.course} at {site.campus}, and we set ourselves a simple goal: at least RM200 in sales each.</p>
-        <div class="acts"><a class="btn" href="/business-model">See our business model</a><a class="btn line" href="/results">See how we did</a></div>
+        <div class="acts"><a class="btn" href="/business-model">See our business model</a><a class="btn line" href="/achievements">See how we did</a></div>
       </div>
     </div>
   </section>
 </Base>
 <style>
   .round { border-radius: 5px; width: 100%; }
-  .path { list-style: none; padding: 0; margin: 0; max-width: none; display: grid; grid-template-columns: repeat(4, 1fr); }
-  .path li { margin: 0; padding: 26px 26px 0 0; border-top: 4px solid var(--cyan); position: relative; }
-  .path li::before { content: ''; position: absolute; top: -12px; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--maroon); border: 4px solid #fff; box-sizing: border-box; }
-  .path span { color: var(--soft); }
-  .path h3 { font-size: 1.5rem; margin: 4px 0 8px; }
+  .vals { margin: 0; }
+  .vals div { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px 48px; align-items: center; padding: 22px 0; border-top: 2px dotted var(--blue); }
+  .vals dt { font-size: clamp(2.5rem, 7.4vw, 6rem); font-weight: 800; font-stretch: 120%; letter-spacing: -0.05em; line-height: 1; color: var(--maroon); }
+  .vals dd { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.45; }
+  .path { list-style: none; padding: 0; margin: 0; max-width: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
+  .path li { margin: 0; }
+  .path li:nth-child(even) { margin-top: 44px; }
+  .path img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 18px; }
+  .path span { color: var(--blue); font-weight: 650; }
+  .path h3 { font-size: 1.7rem; margin: 4px 0 8px; }
   .path p { margin: 0; }
   .mark { background: var(--maroon); color: #fff; }
   .mark h2 { color: #fff; }
@@ -99,13 +105,11 @@ const phases = [
   .chart li { margin: 0; flex: 0 1 210px; min-width: 0; }
   .chart a { display: block; height: 100%; background: #fff; padding: 0 16px 18px; color: var(--soft); text-decoration: none; line-height: 1.35; border-radius: 5px; overflow: hidden; }
   .chart a:hover b { text-decoration: underline; }
-  .chart .face { display: block; overflow: hidden; margin: 0 -16px 14px; aspect-ratio: 5 / 4; }
-  .chart img { width: 100%; scale: 2.3; transform-origin: 28% 24%; }
+  .chart :global(.face) { margin: 0 -16px 14px; }
   .chart b { display: block; color: var(--maroon); font-size: 1.15rem; }
   @media (max-width: 860px) {
-    .path { grid-template-columns: 1fr; }
-    .path li { border-top: 0; border-left: 4px solid var(--cyan); padding: 0 0 30px 26px; }
-    .path li::before { left: -12px; top: 3px; }
+    .vals div { grid-template-columns: 1fr; }
+    .path { grid-template-columns: 1fr 1fr; }
     .chart ul:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .chart ul:not(:last-child) li { flex-basis: 170px; }
   }
