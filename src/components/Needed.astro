@@ -1,0 +1,30 @@
+---
+/** A yellow box for something the group still has to send. Shows nothing once its entry in src/data/needed.ts is deleted. */
+import { needed, showUnfinished } from '../data/needed';
+interface Props { id: string; slim?: boolean }
+const { id, slim } = Astro.props;
+const n = showUnfinished ? needed.find((x) => x.id === id) : undefined;
+---
+{n && (
+  <aside class:list={['need', { slim }]} id={`need-${n.id}`}>
+    <p class="tag">Not finished</p>
+    <h3>{n.title}</h3>
+    <p><b>{n.who}, please send:</b> {n.send}</p>
+    {n.cover && <p>Cover phone numbers, account numbers, matric numbers and full names first.</p>}
+    {n.frames && <ul class={n.shape}>{n.frames.map((f) => <li><span>{f}</span></li>)}</ul>}
+  </aside>
+)}
+<style>
+  .need { --y: #fff4c9; position: relative; background: var(--y); color: var(--ink); padding: 40px clamp(18px, 3vw, 34px) 28px; margin-top: 34px; outline: 3px dashed #b57f00; outline-offset: -3px; scroll-margin-top: 110px; text-align: left; }
+  .need:first-child { margin-top: 0; }
+  .tag { position: absolute; top: 0; left: clamp(18px, 3vw, 34px); margin: 0; background: var(--gold); color: var(--maroon); font-weight: 750; line-height: 1; padding: 8px 12px; }
+  h3, .need :global(h3) { color: var(--maroon) !important; margin: 10px 0 8px; }
+  p { margin: 0 0 6px; max-width: 68ch; }
+  ul { list-style: none; margin: 20px 0 4px; padding: 0; max-width: none; display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(150px, 44%), 1fr)); }
+  li { margin: 0; display: grid; place-items: center; text-align: center; background: #ffffffb0; border: 2px dashed #b57f0088; padding: 16px; line-height: 1.3; font-weight: 600; }
+  .photo li { aspect-ratio: 4 / 3; }
+  .receipt li { aspect-ratio: 3 / 4; max-height: 300px; width: 100%; }
+  .chat li { aspect-ratio: 9 / 15; border-radius: 22px; max-height: 340px; width: 100%; }
+  .quote li { min-height: 130px; }
+  .slim { padding-bottom: 20px; }
+</style>

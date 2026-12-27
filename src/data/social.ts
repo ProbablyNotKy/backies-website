@@ -31,8 +31,20 @@ export const posts: Post[] = [
   { title: 'D-Day, one picture across three posts', src: 'feed/mural', size: 'wide', ig: ig('DgqjzyVkxz1'), tt: tt('7717305622005402881'), views: 159 },
   { title: 'Thank you, round two', src: 'feed/customer2', size: 'std', ig: ig('Dg1RXP_E-Md'), tt: tt('7718251055955447041'), views: 380 },
   { title: 'I have two moods', src: 'feed/moods', size: 'std', ig: ig('Dgo_nbNySAC'), tt: tt('7717304940825382165'), views: 169 },
-  { title: 'Self photoshoot booth', src: 'feed/photobooth', size: 'std', ig: ig('DgmeFHZSDkt') },
+  { title: 'Self photoshoot booth', film: 'strip', size: 'std', ig: ig('DgmeFHZSDkt') },
   { title: 'Two days to go', src: 'feed/two', size: 'std', ig: ig('DgmegqXSkmj') },
   { title: 'One day to go', src: 'feed/one', size: 'std', ig: ig('DgpAJ7Wyl_d'), tt: tt('7717305033519402260'), views: 151 },
   { title: 'Find your way to the booth', src: 'feed/lines', size: 'std', ig: ig('DgpAdv7E9JC'), tt: tt('7717305138050010389'), views: 145 },
+];
+
+/** Campaign by course week. The dates assume Week 5 began on 26 October 2026. */
+export const weeks: { n: number; dates: string; did: string; pics: string[] }[] = [
+  { n: 5, dates: '26 Oct to 1 Nov', did: 'We introduced the team with seven shoebox posters.', pics: ['team/kezia', 'team/ian'] },
+  { n: 6, dates: '2 to 8 Nov', did: 'We could not find a post from this week.', pics: [] },
+  { n: 7, dates: '9 to 15 Nov', did: 'The full price list went up, so people could see every service and its cost.', pics: ['posters/price-list'] },
+  { n: 8, dates: '16 to 22 Nov', did: 'The first service posters, each with a QR code to order.', pics: ['posters/printing', 'posters/slides-poster'] },
+  { n: 9, dates: '23 to 29 Nov', did: 'More posters and reels, plus a game-themed post about laptop cleaning.', pics: ['posters/laptop-cleaning', 'posters/photo-video'] },
+  { n: 10, dates: '30 Nov to 6 Dec', did: 'Expo teasers, the booth map, the drinks menu, the photo booth reel and the countdown.', pics: ['posters/save-the-date', 'posters/booth-map', 'posters/three-days'] },
+  { n: 11, dates: '7 to 13 Dec', did: 'One day to go, expo day on 8 December, then the recap video and thank-you posts.', pics: ['posters/d-day', 'posters/thank-you-1'] },
+  { n: 12, dates: '14 to 20 Dec', did: 'We could not find a post from this week.', pics: [] },
 ];

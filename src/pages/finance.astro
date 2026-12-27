@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import Needed from '../components/Needed.astro';
+import { showUnfinished } from '../data/needed';
 import Receipt from '../components/Receipt.astro';
 import Reel from '../components/Reel.astro';
 import { of } from '../data/gallery';
@@ -77,10 +79,24 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
       </div>
     </div>
   </section>
+  {showUnfinished && <section class="band stars" id="sharing">
+    <div class="wrap">
+      <div class="intro"><h2>Sharing the profit</h2><p class="lead">There is {rm(netProfit)} to share between seven of us.</p></div>
+      <Needed id="split" slim />
+      <Needed id="capital" slim />
+    </div>
+  </section>}
   <section class="band pale" id="records">
     <div class="wrap intro"><h2>The records behind it</h2><p class="lead">Go-eCommerce portal dashboards and our own sheets. Scroll sideways, and tap one to read it.</p></div>
     <Reel shots={of('finance')} label="Sales and finance records" />
+    <div class="wrap"><Needed id="elbner-portal" slim /></div>
   </section>
+  {showUnfinished && <section class="band" id="payments">
+    <div class="wrap">
+      <div class="intro"><h2>Proof of payment</h2><p class="lead">Customers pay by cash, DuitNow QR or bank transfer.</p></div>
+      <Needed id="payments" />
+    </div>
+  </section>}
 </Base>
 <style>
   .ringgit { display: flex; gap: 3px; margin-bottom: 12px; }

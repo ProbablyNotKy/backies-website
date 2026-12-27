@@ -1,6 +1,8 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Needed from '../components/Needed.astro';
+import { showUnfinished } from '../data/needed';
 import Film from '../components/Film.astro';
 import Reel from '../components/Reel.astro';
 import Prices from '../components/Prices.astro';
@@ -9,6 +11,33 @@ import { img, of } from '../data/gallery';
 const strip = img('photos/photobooth-shot');
 ---
 <Base title="Services" heading="Four jobs you can hand to us." lead="Clear prices, one contact, and pickup or delivery on campus." pics={["posters/printing", "posters/photo-video", "posters/laptop-cleaning"]}>
+  <section class="band stars" id="why">
+    <div class="wrap">
+      <div class="intro"><h2>Why students pick Do.IT</h2><p class="lead">We're the one student team that cleans your laptop, prints your notes, designs your slides and edits your video, at prices you can see before you ask.</p></div>
+      <div class="usp">
+        <div><strong>4 in 1</strong><h3>One chat for everything</h3><p>Four services that usually mean four different people.</p></div>
+        <div><strong>RM0.15</strong><h3>Prices on the page</h3><p>That's one black-and-white page. Slides start at RM5 and laptop cleaning at RM15.</p></div>
+        <div><strong>RM3</strong><h3>It comes to you</h3><p>Delivery around campus, or free pickup at the UMS library.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="different">
+    <div class="wrap">
+      <div class="intro"><h2>What we do differently</h2><p class="lead">Nothing here is a new invention. The way we put it together is.</p></div>
+      <div class="ideas">
+        <figure><Film name="strip" label="Our animated photo booth poster" ratio="4 / 5" /></figure>
+        <ul>
+          <li><h3>We built our own booth app</h3><p>It runs the camera, counts you down and puts the photo strip together. No rented photo booth.</p></li>
+          <li><h3>We turned old newspaper into a studio</h3><p>The backdrop is made by hand, so our photo strips look like nobody else's.</p></li>
+          <li><h3>Our posters are our portfolio</h3><p>Every poster and video we advertise with was made by the same team that will make yours.</p></li>
+          <li><h3>Your order adds itself up</h3><p>Pick what you need on our order page and see the total before you message anyone.</p></li>
+        </ul>
+      </div>
+      <div class="acts"><a class="btn" href="/order">Try the order page</a></div>
+    </div>
+  </section>
+
   {coreServices.map((s, i) => (
     <section class:list={['svc', { flip: i % 2 }]} id={s.id}>
       <div class="pic"><Image src={img(`stock/${s.id}`)} alt="" widths={[640, 1133]} sizes="(max-width: 860px) 100vw, 50vw" loading={i ? 'lazy' : 'eager'} /></div>
@@ -21,12 +50,21 @@ const strip = img('photos/photobooth-shot');
     </section>
   ))}
 
+  {showUnfinished && <section class="band" id="finished">
+    <div class="wrap">
+      <div class="intro"><h2>Jobs we've finished</h2><p class="lead">Real work for real people around campus.</p></div>
+      <Needed id="job-photos" />
+      <Needed id="service-reviews" />
+      <Needed id="service-demo" slim />
+    </div>
+  </section>}
+
   <section class="band stars" id="expo">
     <div class="wrap">
       <div class="intro"><h2>For one day, we also ran a booth.</h2><p class="lead">On 8 December 2026 we swapped the desk for booth D20 at the APK Expo in PPIB. This was the menu.</p></div>
 
       <div class="cafe">
-        <div class="paper"><Film name="drinks" label="Our animated drinks menu" ratio="480 / 608" /></div>
+        <div class="paper"><Film name="drinks" label="Our animated drinks menu" ratio="4 / 5" /></div>
         <div class="board">
           <h3>Iced drinks</h3>
           <Prices rows={drinks} big />
@@ -67,6 +105,18 @@ const strip = img('photos/photobooth-shot');
   </section>
 </Base>
 <style>
+  .usp { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); }
+  .usp > div { background: #fff; padding: clamp(22px, 3vw, 38px); box-shadow: 0 22px 40px -28px #0a1d3d; }
+  .usp strong { display: block; font-size: clamp(2.6rem, 5.6vw, 4.8rem); font-weight: 800; font-stretch: 118%; letter-spacing: -0.05em; line-height: 1; color: var(--blue); margin-bottom: 18px; white-space: nowrap; }
+  .usp h3 { margin-bottom: 6px; }
+  .usp p { margin: 0; }
+  .ideas { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(28px, 5vw, 76px); align-items: center; }
+  .ideas figure { margin: 0; rotate: -1.6deg; box-shadow: 0 26px 50px -24px #0a1d3d; }
+  .ideas ul { list-style: none; padding: 0; margin: 0; max-width: none; }
+  .ideas li { margin: 0; padding: 22px 0; border-top: 2px dotted var(--blue); }
+  .ideas li h3 { font-size: clamp(1.4rem, 2.2vw, 1.9rem); margin-bottom: 6px; }
+  .ideas li p { margin: 0; }
+  @media (max-width: 860px) { .usp, .ideas { grid-template-columns: minmax(0, 1fr); } }
   .svc { display: grid; grid-template-columns: 1fr 1fr; scroll-margin-top: 76px; }
   .svc:nth-of-type(even) { background: var(--pale); }
   .svc .pic { min-height: 640px; position: relative; overflow: hidden; }

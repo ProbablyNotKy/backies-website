@@ -15,6 +15,8 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 | Videos | `public/video` (an `.mp4` and a `.webp` still with the same name), shown with `src/components/Film.astro` |
 | Who gets orders on WhatsApp | `chats` in `src/data/site.ts` |
 | Pictures in the sideways strips | put a `.webp` in `src/assets`, then list it in `src/data/gallery.ts` |
+| What is still missing | `src/data/needed.ts` |
+| Weekly promotion schedule | `weeks` in `src/data/social.ts` |
 | Text of a page | the matching file in `src/pages` |
 
 ## Where the course outline lives
@@ -30,19 +32,14 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 | References | `/journey#sources` |
 | Appendix | posters on `/marketing`, analytics on `/achievements`, photos on `/services`, records on `/finance` |
 
-## Not on the site yet
+## What is not finished
 
-Nobody has sent these, so the site leaves them out.
+Everything the group still has to send is listed in `src/data/needed.ts`. Each entry shows a yellow "Not finished" box on its page and a line in the list behind the button in the bottom corner.
 
-- **Kezia:** duty roster, business track name, other objectives, campus visit photos, voucher and lucky draw details, permit, e-portfolio link
-- **Bradley:** job photos, feedback on services, view-only e-portfolio link
-- **Shanice:** total likes, comments, shares and saves for every TikTok post, the exact number of TikTok posts, TikTok analytics for 60 days, Instagram likes, comments and shares split out, schedule for Weeks 5 to 12
-- **Ashton:** any social media or feedback targets set at the start, customer testimonials, ratings, analysis and one improvement
-- **Caleb:** profit split, proof of payment, view-only e-portfolio link
-- **Elbner:** outcomes of the solutions, section 8.1, own portal screenshot, operating hours, booking form link
-- **Ian:** confirm the future plans, e-portfolio link
-- **Everyone:** check the wording of your own page and your step in "Seven people, one order" on `/team`
-- **To fix:** starting capital (RM350 or RM400) and total sales (RM1,477.00 or RM1,483.49)
+- **Finished one?** Put the real content on the page, then delete its entry. The box and the list line disappear.
+- **Presenting?** Set `showUnfinished` to `false` in the same file to hide every box and the button.
+
+Please also check the wording Claude drafted: member duties, "Seven people, one order", the vision, future plans, lessons, risk backups, "What we do differently" and "The honest version".
 
 Never add pictures that show matric numbers, phone numbers, IC numbers or account numbers.
 

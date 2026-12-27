@@ -1,6 +1,9 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Needed from '../components/Needed.astro';
+import { showUnfinished } from '../data/needed';
+import Weeks from '../components/Weeks.astro';
 import Pic from '../components/Pic.astro';
 import Reel from '../components/Reel.astro';
 import Wall from '../components/Wall.astro';
@@ -16,7 +19,7 @@ const campaign = [
   ['posters/two-moods', 'Early December', 'A bit of fun', 'Memes kept people around between the sales posts.'],
   ['posters/three-days', '5 December', 'The countdown', 'Three days, two, one, then D-Day.'],
   ['posters/booth-map', '4 to 7 December', 'How to find us', 'A map straight to booth D20.'],
-  ['posters/thank-you-2', '11 December', 'And thank you', 'Customers got their own post. These became our most watched on TikTok.'],
+  ['posters/thank-you-2', '12 December', 'And thank you', 'Customers got their own post. These became our most watched on TikTok.'],
 ];
 const href: Record<string, string> = { Instagram: links.instagram, TikTok: links.tiktok };
 const kinds = [
@@ -48,6 +51,21 @@ const kinds = [
     </ol>
   </section>
 
+  <section class="band pale" id="schedule">
+    <div class="wrap">
+      <div class="intro"><h2>Eight weeks, week by week</h2><p class="lead">Teach people who we are, show the prices, then build up to the expo. It all went out on Instagram, with the expo posts on TikTok too.</p></div>
+      <Weeks />
+      <Needed id="schedule" slim />
+    </div>
+  </section>
+
+  {showUnfinished && <section class="band" id="messages">
+    <div class="wrap">
+      <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us.</p></div>
+      <Needed id="chats" />
+    </div>
+  </section>}
+
   <section class="band stars" id="posters">
     <div class="wrap intro"><h2>Every poster we made</h2><p class="lead">All designed by us. Tap one to see it up close.</p></div>
     <Reel shots={of('posters')} label="Posters" />
@@ -62,11 +80,12 @@ const kinds = [
         <p>We also ran a lucky draw and handed out a loyalty coupon at launch, and gave expo discounts after a minimum spend.</p>
       </div>
     </div>
+    <div class="wrap"><Needed id="promos" /><Needed id="campus" /></div>
   </section>
 
   <section class="band" id="social">
     <div class="wrap">
-      <div class="intro"><h2>Instagram did the heavy lifting</h2><p class="lead">In 90 days, 40 posts brought 18,506 views. We posted about six times a week from 28 October to 11 December.</p></div>
+      <div class="intro"><h2>Instagram did the heavy lifting</h2><p class="lead">In 90 days, 40 posts brought 18,506 views. We posted about six times a week from 28 October to 12 December.</p></div>
       <div class="plats">
         {platforms.map((p) => (
           <a href={href[p.name]}><h3>{p.name}</h3><strong>{p.followers}</strong><span>followers</span><p>{p.rate} engagement rate</p><small>{p.note}.</small></a>

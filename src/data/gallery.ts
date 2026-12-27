@@ -19,6 +19,9 @@ export const shots: Shot[] = [
     ['tiktok-followers', 'TikTok followers'],
   ]),
   ...p('photos', 'photos', [
+    ['expo-team-wave', 'The whole team, end of expo day'], ['expo-menu', 'Our menu at the front of the booth'], ['expo-frother', 'Frothing the coffee'],
+    ['expo-dalgona', 'Dalgona, layer by layer'], ['expo-cup', 'Fresh from the counter'], ['expo-photobooth', 'Inside the newspaper photo booth'],
+    ['expo-studio', 'Lights and camera for the photo booth'], ['customer-coffee', 'A happy customer'],
     ['team-booth', 'The team at booth D20'], ['team-booth-wheel', 'The booth with the prize wheel'], ['team-booth-sign', 'The booth with the BACKiES sign'],
     ['photobooth-shot', 'A test shot against the newspaper backdrop'], ['prep-newspaper', 'Making the newspaper backdrop'], ['supplies-shopping', 'Buying supplies for the expo'],
   ]),

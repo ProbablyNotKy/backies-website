@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Needed from '../components/Needed.astro';
 import Pic from '../components/Pic.astro';
 import Reel from '../components/Reel.astro';
 import Bars from '../components/Bars.astro';
@@ -8,6 +9,12 @@ import { team, salesTarget } from '../data/team';
 import { instagramInteractions, instagramStats, instagramViews, platforms, posts, tiktokWeeks } from '../data/social';
 import { costs, income, netProfit, revenue, rm } from '../data/finance';
 const topTikToks = posts.filter((p) => p.views).sort((a, b) => b.views! - a.views!).slice(0, 6).map((p) => ({ label: p.title.replace(', one picture across three posts', ''), value: p.views!, show: String(p.views), href: p.tt, tip: `${p.title}: ${p.views} views` }));
+const objectives: [string, string, string, string, boolean][] = [
+  ['Sell RM200 each', 'At least RM200 in sales for each member.', 'Everyone landed between RM202.72 and RM220.71.', 'Reached, 7 out of 7', true],
+  ['Sell RM1,400 together', 'Seven members at RM200 each.', `${rm(revenue)} in total, about 5% over.`, 'Reached', true],
+  ['Keep it affordable', 'Prices a student can pay.', 'Prints from RM0.15, slides from RM5, laptop cleaning from RM15. Customer ratings are still to come.', 'Partly shown', false],
+  ['Make it convenient', 'One contact, with pickup and delivery.', 'One order page, free pickup at the UMS library and RM3 delivery. The number of deliveries is still to come.', 'Partly shown', false],
+];
 const ranked = [...team].sort((a, b) => b.sales - a.sales);
 ---
 <Base title="Achievements" heading="Seven targets. Seven hits." lead="We each aimed for at least RM200 in sales. Nobody missed." pics={["posters/thank-you-1", "photos/team-booth-wheel", "posters/thank-you-2"]}>
@@ -66,6 +73,7 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
         <div><h3>Instagram</h3><strong>{platforms[0].rate}</strong><p>590 interactions ÷ 493 followers ÷ 40 posts × 100</p></div>
         <div><h3>TikTok</h3><strong>4.2%</strong><p>162 likes ÷ 242 followers ÷ 16 posts × 100. An estimate: it counts likes only, and the posts we could see.</p></div>
       </div>
+      <Needed id="tiktok" slim />
       </div>
   </section>
 
@@ -74,34 +82,50 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
     <Reel shots={of('social')} label="Instagram and TikTok analytics" tall />
   </section>
 
-  <section class="band">
-    <div class="wrap duo">
-      <div><h2>What we set out to do, and what happened</h2><p class="lead">Our vision is to be the first place UMS students and staff turn to for affordable, reliable tech help.</p></div>
-      <div class="goals">
-        <div><h3>Sell RM200 each</h3><p>We landed between RM202.72 and RM220.71.</p></div>
-        <div><h3>Keep it affordable</h3><p>Prints from RM0.15, slides from RM5, laptop cleaning from RM15.</p></div>
-        <div><h3>Make it convenient</h3><p>Free pickup at the UMS library, and delivery around campus for RM3.</p></div>
-      </div>
-    </div>
-  </section>
-  <section class="band navy">
-    <div class="wrap duo">
-      <h2>The honest version</h2>
-      <div>
-        <p class="lead">It was close. About RM72.71 of everyone's total came from the expo, and without it nobody would have reached RM200.</p>
-        <p>We kept {rm(netProfit)}, or 79% of sales, but we never paid ourselves for our time. So the next goal is clear: more regular orders, all semester long.</p>
-        <div class="acts"><a class="btn" href="/journey#next">See what's next</a><a class="btn line" href="/finance">Read the finances</a></div>
-      </div>
-    </div>
-  </section>
-  <section class="band">
+  <section class="band" id="objectives">
     <div class="wrap">
-      <div class="intro"><h2>The people who made it happen</h2><p class="lead">After the expo, our customers got thank-you posts of their own.</p></div>
+      <div class="intro"><h2>What we planned, and what happened</h2><p class="lead">Our vision is to be the first place UMS students and staff turn to for affordable, reliable tech help.</p></div>
+      <div class="plan">
+        {objectives.map(([goal, plan, actual, verdict, done]) => (
+          <div>
+            <h3>{goal}</h3>
+            <div><b>Planned</b><p>{plan}</p></div>
+            <div><b>What happened</b><p>{actual}</p></div>
+            <strong class:list={{ part: !done }}>{verdict}</strong>
+          </div>
+        ))}
+      </div>
+      <Needed id="targets" slim />
+    </div>
+  </section>
+  <section class="band navy" id="evaluation">
+    <div class="wrap">
+      <div class="intro"><h2>The honest version</h2><p class="lead">We hit the sales goals, but it was close, and the two softer goals are only half proven.</p></div>
+      <div class="trio">
+        <div><h3>What worked</h3><p>Every member passed RM200, and we kept {rm(netProfit)}, or 79% of sales. One expo day brought in a third of the money.</p></div>
+        <div><h3>What fell short</h3><p>About RM72.71 of everyone's total came from the expo. Without it, nobody would have reached RM200. We also never paid ourselves for our time.</p></div>
+        <div><h3>What we'd set next time</h3><p>A target for regular orders each week, and a feedback form after every job, so "affordable" and "convenient" get a number too.</p></div>
+      </div>
+      <div class="acts"><a class="btn" href="/journey#next">See what's next</a><a class="btn line" href="/finance">Read the finances</a></div>
+    </div>
+  </section>
+  <section class="band" id="feedback">
+    <div class="wrap">
+      <div class="intro"><h2>What our customers say</h2><p class="lead">After the expo, they got thank-you posts of their own. Next, their words.</p></div>
       <div class="row three"><Pic src="posters/thank-you-1" caption="Thanks for stopping by" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="posters/thank-you-2" caption="Coffee run, sorted" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Our kind of customer" sizes="(max-width: 860px) 45vw, 400px" /></div>
+      <Needed id="testimonials" />
+      <Needed id="ratings" slim />
     </div>
   </section>
 </Base>
 <style>
+  .plan > div { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 210px; gap: 10px clamp(18px, 3vw, 44px); align-items: center; padding: 26px 0; border-top: 2px dotted var(--blue); }
+  .plan h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
+  .plan b { color: var(--blue); }
+  .plan p { margin: 2px 0 0; }
+  .plan strong { justify-self: start; background: var(--navy); color: #fff; padding: 10px 14px; line-height: 1.2; }
+  .plan .part { background: none; color: var(--navy); box-shadow: inset 0 0 0 2px var(--navy); }
+  @media (max-width: 860px) { .plan > div { grid-template-columns: minmax(0, 1fr); } }
   .band :global(.bars) { font-size: 1.12rem; gap: 14px 22px; }
   .band :global(.fill) { height: 26px; }
   .split { display: flex; gap: 3px; }

@@ -2,6 +2,7 @@
 import '@fontsource-variable/archivo/wdth.css';
 import '../styles/global.css';
 import { Image } from 'astro:assets';
+import Unfinished from '../components/Unfinished.astro';
 import Logo from '../components/Logo.astro';
 import { footer, links, nav, site } from '../data/site';
 import { img } from '../data/gallery';
@@ -78,6 +79,7 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
         <p class="small">BACKiES is a student business by {site.group}, {site.course}, {site.campus}, 2026/2027.</p>
       </div>
     </footer>
+    <Unfinished />
     <dialog class="zoom" aria-label="Enlarged picture"><img alt="" /><p></p><button class="btn" type="button">Close</button></dialog>
     <script>
       const menu = document.querySelector<HTMLButtonElement>('.menu-btn')!;

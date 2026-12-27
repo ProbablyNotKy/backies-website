@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Needed from '../components/Needed.astro';
 import Face from '../components/Face.astro';
 import { team } from '../data/team';
 import { expenses, revenue, rm } from '../data/finance';
@@ -29,6 +30,7 @@ const refs = [
       {team.map((m) => (
         <div class="pair"><a href={`/team#${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.name}'s hiccup</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p></div></div>
       ))}
+      <Needed id="outcomes" slim />
     </div>
   </section>
   <section class="band stars">
@@ -53,6 +55,7 @@ const refs = [
       <h2>So, was it worth it?</h2>
       <p class="lead">We turned {rm(expenses)} into {rm(revenue)}, reached 493 followers, and all beat our targets.</p>
       <p>Along the way we learned to price a job, keep proper records, turn a vague message into a clear brief, plan a campaign, and hand work between seven people.</p>
+      <Needed id="experience" slim />
     </div>
   </section>
   <section class="band pale" id="sources">

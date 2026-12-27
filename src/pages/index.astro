@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Film from '../components/Film.astro';
+import Reel from '../components/Reel.astro';
 import Letters from '../components/Letters.astro';
 import { coreServices } from '../data/services';
-import { img } from '../data/gallery';
+import { img, of } from '../data/gallery';
 ---
 <Base title="BACKiES | Laptop cleaning, printing, design and editing at UMS">
   <div class="trailer"><Film name="trailer" label="BACKiES at the APK Expo: setting up at night, making iced coffee, running the photo booth" ratio="848 / 480" line="APK Expo, 8 December 2026" sound eager /></div>
@@ -57,6 +58,11 @@ import { img } from '../data/gallery';
     </div>
   </section>
 
+  <section class="band pale day">
+    <div class="wrap intro"><h2>One day at booth D20</h2><p class="lead">Coffee, cameras and a lot of newspaper.</p></div>
+    <Reel shots={of('photos').slice(0, 8)} label="Photos from expo day" />
+  </section>
+
   <section class="band proof">
     <div class="wrap">
       <p>We spent RM306, sold RM1,477, and every one of us beat our sales target.</p>
@@ -65,7 +71,7 @@ import { img } from '../data/gallery';
   </section>
 </Base>
 <style>
-  .hero { background: linear-gradient(transparent calc(100% - 150px), var(--pale) 0), linear-gradient(100deg, #25699af0 25%, #25699a9e), var(--stars); color: #fff; padding-top: clamp(32px, 4vw, 56px); }
+  .hero { overflow-x: clip; background: linear-gradient(transparent calc(100% - 150px), var(--pale) 0), linear-gradient(100deg, #25699af0 25%, #25699a9e), var(--stars); color: #fff; padding-top: clamp(32px, 4vw, 56px); }
   .hero h1 { color: #fff; font-size: clamp(2.4rem, 5vw, 4.2rem); margin: clamp(26px, 3.4vw, 44px) 0 14px; }
   .hero .lead { margin: 0; }
   .strip { display: flex; gap: 10px; height: clamp(340px, 34vw, 440px); margin-top: clamp(44px, 6vw, 84px); }
