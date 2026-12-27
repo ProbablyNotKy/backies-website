@@ -73,8 +73,6 @@ const kinds = [
     <Reel shots={of('posters')} label="Posters" />
   </section>
 
-  <section class="band navy" id="wheel"><div class="wrap"><PrizeWheel /></div></section>
-
   <section class="band pale" id="promotions">
     <div class="wrap duo mid">
       <Pic src="photos/team-booth-wheel" caption="Booth D20 and the prize wheel" sizes="(max-width: 860px) 92vw, 600px" />
@@ -84,6 +82,11 @@ const kinds = [
         <p>It sat right at the front of booth D20, where people walking past could see it. Customers who spent enough got a spin.</p>
       </div>
     </div>
+  </section>
+
+  <section class="band navy" id="wheel"><div class="wrap"><PrizeWheel /></div></section>
+
+  <section class="band pale">
     <div class="wrap deal" id="discounts">
       <div class="rule"><h3>Expo day discounts</h3><strong>RM12</strong><p>Spend at least this much, spin the wheel, and get what it lands on. Only on 8 December 2026.</p></div>
       <ul>{discounts.map(([n, what]) => <li><b>{n}</b><span>{what}</span></li>)}</ul>
