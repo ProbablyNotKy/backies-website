@@ -7,6 +7,7 @@ Static Astro site, no backend. See README.md for where each kind of content live
 - It should read like a business's own website, not a report: no section numbers, no "prepared by", short friendly copy.
 - Look: brand blue, navy, pale blue, maroon and cyan from the logo, gold for actions. Archivo, wide and heavy for headings. The trailer plays at the top of the home page (muted, with a sound button) and the clickable BACKiES letters come right after it.
 - Backgrounds use the group's own star paper and stripes (`--stars`, `--stripes`). Avoid flat blue blocks with small tables: set prices and numbers large, and use pictures.
+- The Team page is a table of seven closed shoeboxes that spell BACKiES. Lifting a lid shows the member (`src/components/Shoebox.astro`).
 - Every "order" button goes to `/order`. Do not send people to an outside link page.
 - No Facebook anywhere on the site (the group's choice).
 - Run `npm run check` and `npm run build` before pushing. Pushing to `main` deploys the site.

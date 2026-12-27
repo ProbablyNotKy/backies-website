@@ -1,0 +1,53 @@
+---
+import { Image } from 'astro:assets';
+import { letters } from '../data/logo';
+import type { Member } from '../data/team';
+/**
+ * A member's shoebox, seen from above. The inside comes from src/assets/boxes/<slug>.webp.
+ * Add the class `open` to lift the lid off. All sizes follow the width of the box.
+ */
+interface Props { m: Member; open?: boolean; sizes?: string; eager?: boolean }
+const { m, open, sizes = '200px', eager } = Astro.props;
+const inside = import.meta.glob<{ default: ImageMetadata }>('../assets/boxes/*.webp', { eager: true });
+const d = letters[m.letter];
+const n = d.match(/-?[\d.]+/g)!.map(Number);
+const [x, y] = [n.filter((_, i) => i % 2 === 0), n.filter((_, i) => i % 2)];
+const [x0, y0] = [Math.min(...x), Math.min(...y)];
+---
+<span class:list={['sbx', { open }]} data-box={m.slug}>
+  <span class="floor">
+    <Image src={inside[`../assets/boxes/${m.slug}.webp`].default} alt="" widths={[250, 500]} sizes={sizes} loading={eager ? 'eager' : 'lazy'} />
+    <span class="nm">{m.name}</span>
+    <span class="rl">{m.role}</span>
+  </span>
+  <span class="lid">
+    <svg viewBox={`${x0} ${y0} ${Math.max(...x) - x0} ${Math.max(...y) - y0}`} aria-hidden="true"><path fill-rule="evenodd" d={d} class:list={{ i: m.letter === 'i' }} /></svg>
+  </span>
+</span>
+<style>
+  .sbx { position: relative; display: block; container-type: inline-size; aspect-ratio: 500 / 760; isolation: isolate; }
+  .floor { position: absolute; inset: 0; background: #b5803f; box-shadow: 0 0 0 1.4cqw #c8924e, 0 7cqw 9cqw -2cqw #061a3acc; }
+  .floor :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  .floor::after { content: ''; position: absolute; inset: 0; box-shadow: inset 0 5cqw 9cqw -3cqw #2a1502b0; border-top: 5.5cqw solid #bd8744; }
+  .nm, .rl { position: absolute; z-index: 1; font-stretch: 125%; font-weight: 850; line-height: 0.95; paint-order: stroke fill; -webkit-text-stroke: 3.4cqw #fff; }
+  .nm { top: -5cqw; left: 50%; translate: -50%; rotate: -3deg; font-size: 17cqw; letter-spacing: -0.03em; color: #7f7fb8; white-space: nowrap; filter: drop-shadow(0 1cqw 1cqw #0006); }
+  .rl { left: -4cqw; bottom: -2cqw; width: 66cqw; min-height: 24cqw; padding: 4.5cqw 5cqw; display: flex; align-items: center; background: var(--gold); color: var(--maroon); rotate: -3deg; font-size: 7.6cqw; -webkit-text-stroke: 0; font-weight: 780; font-stretch: 112%; box-shadow: 0 1.5cqw 3cqw #0005; }
+
+  .lid { position: absolute; inset: -3.4cqw; z-index: 2; display: grid; place-items: center; border-radius: 1.2cqw;
+    background: radial-gradient(130% 90% at 25% 10%, #ffffff38, transparent 60%), repeating-linear-gradient(90deg, #0000 0 1.6cqw, #7a4a1a12 1.6cqw 2cqw), #cb9552;
+    box-shadow: inset 0 0 0 0.7cqw #ddae70, inset 0 0 0 3.6cqw #b67f3f, inset 0 0 0 4.1cqw #a06c30, 0 6cqw 9cqw -2cqw #061a3acc;
+    transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1.2); }
+  svg { width: 58%; height: 52%; }
+  path { fill: var(--maroon); }
+  path.i { fill: #1577a8; }
+  .open .lid { transform: translate(var(--lx, -8%), var(--ly, -15%)) rotate(var(--lr, -7deg)); z-index: -1; transition: none; animation: lift 0.75s cubic-bezier(0.35, 0, 0.25, 1); }
+  @keyframes lift {
+    0% { transform: none; z-index: 2; }
+    48% { transform: perspective(900px) translate(4%, -62%) rotateX(48deg) rotate(5deg) scale(1.08); z-index: 2; }
+    49% { z-index: -1; }
+    100% { z-index: -1; }
+  }
+  .sbx:not(.open) :is(.nm, .rl) { visibility: hidden; }
+  .open .nm { animation: slap 0.35s 0.45s cubic-bezier(0.3, 1.5, 0.5, 1) backwards; }
+  @keyframes slap { from { scale: 1.7; opacity: 0; } }
+</style>

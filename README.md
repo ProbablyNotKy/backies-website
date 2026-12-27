@@ -8,6 +8,7 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 |---|---|
 | Menu, footer and social links | `src/data/site.ts` |
 | Members, roles, sales, e-portfolio links | `src/data/team.ts` |
+| Inside of each shoebox | `src/assets/boxes` (the box cut straight out of the member's poster in `src/assets/team`) |
 | Prices | `src/data/services.ts` (and `src/components/Calculator.astro` for the order page) |
 | Costs, capital, income (totals work themselves out) | `src/data/finance.ts` |
 | Social media numbers and the posts on the media wall | `src/data/social.ts` |
@@ -39,7 +40,7 @@ Nobody has sent these, so the site leaves them out.
 - **Caleb:** profit split, proof of payment, view-only e-portfolio link
 - **Elbner:** outcomes of the solutions, section 8.1, own portal screenshot, operating hours, booking form link
 - **Ian:** confirm the future plans, e-portfolio link
-- **Everyone:** check the wording of your own page
+- **Everyone:** check the wording of your own page and your step in "Seven people, one order" on `/team`
 - **To fix:** starting capital (RM350 or RM400) and total sales (RM1,477.00 or RM1,483.49)
 
 Never add pictures that show matric numbers, phone numbers, IC numbers or account numbers.

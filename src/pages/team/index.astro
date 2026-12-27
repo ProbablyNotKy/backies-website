@@ -1,30 +1,214 @@
 ---
-import { Image } from 'astro:assets';
 import Base from '../../layouts/Base.astro';
-import { team, posterOf } from '../../data/team';
+import Face from '../../components/Face.astro';
+import Shoebox from '../../components/Shoebox.astro';
+import { team, type Member } from '../../data/team';
+import { rm } from '../../data/finance';
+
+const by = (s: string) => team.find((m) => m.slug === s) as Member;
+/** How one order moves through the group. Taken from each member's duties. */
+const relay = [
+  ['shanice', 'A poster catches your eye', 'Designs the posters and videos that bring you to us.'],
+  ['elbner', 'You send a message', 'Answers you and gets the full brief before anyone starts.'],
+  ['kezia', 'The job gets an owner', 'Assigns the work and follows it until you have it.'],
+  ['ian', 'It gets to you', 'Has the equipment and stock ready, then arranges pickup or delivery.'],
+  ['caleb', 'The money adds up', 'Records the sale, the receipt and what it cost us.'],
+  ['bradley', 'Nothing gets lost', 'Files the order log and notes what we agreed on.'],
+  ['ashton', 'Somebody has our back', 'Tracks every task, and takes over when Kezia is tied up.'],
+];
 ---
-<Base title="Team" heading="Open a box, meet a founder." lead="Before we sold anything, we each packed a shoebox with the things that make us us." pics={["team/kezia", "team/bradley", "team/shanice"]}>
-  <section class="band">
-    <ul class="wrap people">
-      {team.map((m) => (
-        <li><a href={`/team/${m.slug}`}>
-          <Image src={posterOf(m.slug)} alt={`${m.name}'s shoebox poster`} widths={[400, 800]} sizes="(max-width: 860px) 45vw, 400px" />
-          <b>{m.name}</b><span>{m.role}</span>
-        </a></li>
-      ))}
-      <li class="all"><p>All seven of us passed our RM200 sales target.</p><a href="/achievements">See our achievements</a></li>
-    </ul>
+<Base title="Team" description="Meet the seven founders of BACKiES. Lift a lid to see what is in their shoebox.">
+  <section class="table">
+    <div class="wrap say">
+      <h1 data-title>Lift a lid.<br />Meet a founder.</h1>
+      <div>
+        <p class="lead">Before we sold anything, we each packed a shoebox with the things that make us us.</p>
+        <p class="tally"><button class="btn" type="button" data-all>Open all seven</button><span role="status" data-count></span></p>
+      </div>
+    </div>
+    <div class="cloth">
+      <ul class="boxes">
+        {team.map((m) => <li><a href={`/team/${m.slug}`} data-slug={m.slug} aria-label={`${m.name}, ${m.role}`}><Shoebox m={m} eager sizes="(max-width: 860px) 22vw, 200px" /></a></li>)}
+      </ul>
+    </div>
+    <div class="burst" aria-hidden="true"></div>
   </section>
+
+  <section class="band relay">
+    <div class="wrap">
+      <div class="intro"><h2>Seven people, one order</h2><p class="lead">This is how a job moves through the group, from the first poster to the last receipt.</p></div>
+      <ol>
+        {relay.map(([s, t, d]) => (
+          <li><a href={`/team/${s}`}><Face slug={s} /><b>{by(s).name}</b></a><div><h3>{t}</h3><p>{d}</p></div></li>
+        ))}
+      </ol>
+      <div class="acts"><a class="btn" href="/achievements">See what we achieved</a><a class="btn line" href="/about#structure">See who leads what</a></div>
+    </div>
+  </section>
+
+  <dialog class="reveal" aria-label="Inside the shoebox">
+    <div class="sheet">
+      <div class="spot">{team.map((m) => <div data-panel={m.slug} hidden><Shoebox m={m} sizes="420px" /></div>)}</div>
+      <div class="info">
+        {team.map((m) => (
+          <div data-panel={m.slug} hidden>
+            <h2>{m.name}</h2>
+            <p class="full">{m.full}</p>
+            <ul>{m.duties.map((d) => <li>{d}</li>)}</ul>
+            <p class="sold"><strong>{rm(m.sales)}</strong>in sales, past the RM200 target</p>
+            <div class="acts"><a class="btn" href={`/team/${m.slug}`}>More about {m.name}</a>{m.portfolio && <a class="btn line" href={m.portfolio} target="_blank" rel="noopener">E-portfolio</a>}</div>
+          </div>
+        ))}
+        <div class="nav"><button type="button" data-go="-1">Previous box</button><button type="button" data-go="1">Next box</button></div>
+      </div>
+      <button class="btn shut" type="button">Close</button>
+    </div>
+  </dialog>
 </Base>
 <style>
-  .people { list-style: none; padding: 0; margin-block: 0; max-width: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(28px, 4vw, 48px) clamp(14px, 2.2vw, 28px); }
-  .people li { margin: 0; }
-  .people li > a:has(img) { display: block; color: var(--soft); text-decoration: none; line-height: 1.4; }
-  .people img { width: 100%; border-radius: 4px; transition: rotate 0.2s, translate 0.2s; }
-  .people a:hover img { rotate: -1.6deg; translate: 0 -4px; }
-  .people b { display: block; font-size: 1.45rem; font-stretch: 118%; line-height: 1.2; color: var(--maroon); margin-top: 16px; }
-  .all { background: linear-gradient(#25699ae0, #25699ab3), var(--stars); color: #fff; border-radius: 4px; padding: 26px; align-self: start; aspect-ratio: 4 / 5; display: flex; flex-direction: column; justify-content: space-between; }
-  .all p { font-size: clamp(1.15rem, 2vw, 1.75rem); line-height: 1.18; font-weight: 740; font-stretch: 112%; margin: 0; }
-  .all a { color: #fff; font-weight: 650; }
-  @media (max-width: 860px) { .people { grid-template-columns: 1fr 1fr; } .all { padding: 16px; } .people b { font-size: 1.25rem; } }
+  .table { position: relative; overflow: hidden; color: #fff; background: linear-gradient(100deg, #173d7af2 20%, #25699ab8), var(--stars); }
+  .say { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 64px; align-items: end; padding-block: clamp(36px, 5vw, 64px) clamp(60px, 7vw, 96px); }
+  h1 { color: #fff; min-height: 3.12em; }
+  .say .lead { margin: 0 0 22px; }
+  .tally { display: flex; align-items: center; gap: 20px; margin: 0; font-weight: 650; }
+
+  /* The gingham cloth from the posters */
+  .cloth { --c: clamp(30px, 4.2vw, 62px); --b: #11519a; position: relative; padding: 0 clamp(14px, 3vw, 56px) clamp(56px, 7vw, 100px); }
+  .cloth::before { content: ''; position: absolute; inset: clamp(30px, 4vw, 60px) -4% -20%; rotate: -1.2deg; box-shadow: 0 -14px 40px #061a3a80;
+    background: repeating-linear-gradient(45deg, #ffffff0f 0 2px, #0000000a 2px 4px), linear-gradient(90deg, #11519a8c 50%, transparent 0) 0 0 / calc(var(--c) * 2) 100%, linear-gradient(#11519a8c 50%, transparent 0) 0 0 / 100% calc(var(--c) * 2), #f3f7fb; }
+  .boxes { position: relative; list-style: none; margin: 0 auto; padding: 0; max-width: 1500px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: clamp(12px, 2vw, 32px); }
+  .boxes li { margin: 0; }
+  .boxes a { display: block; rotate: var(--t); transition: rotate 0.25s, translate 0.25s; }
+  .boxes li:nth-child(1) { --t: -4deg; } .boxes li:nth-child(2) { --t: 3deg; margin-top: 26px; } .boxes li:nth-child(3) { --t: -2deg; margin-top: 4px; }
+  .boxes li:nth-child(4) { --t: 4deg; margin-top: 34px; } .boxes li:nth-child(5) { --t: -3deg; margin-top: 8px; } .boxes li:nth-child(6) { --t: 2.5deg; margin-top: 30px; } .boxes li:nth-child(7) { --t: -3deg; margin-top: 2px; }
+  .boxes a:hover, .boxes a:focus-visible { rotate: 0deg; translate: 0 -6px; z-index: 2; }
+  .boxes a:hover :global(.sbx:not(.open) .lid), .boxes a:focus-visible :global(.sbx:not(.open) .lid) { transform: translate(-7%, -11%) rotate(-7deg); }
+  .burst { position: absolute; left: 50%; top: 62%; z-index: 5; pointer-events: none; }
+  .burst :global(i) { position: absolute; width: 46px; height: 46px; background: var(--gold); clip-path: polygon(50% 0, 60% 30%, 90% 14%, 73% 42%, 100% 58%, 69% 62%, 74% 95%, 50% 72%, 24% 95%, 31% 62%, 0 58%, 27% 42%, 10% 14%, 40% 30%); }
+  .burst :global(i:nth-child(3n)) { background: #fff; } .burst :global(i:nth-child(3n + 1)) { background: var(--cyan); }
+
+  .relay ol { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; gap: 0; }
+  .relay li { margin: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: clamp(20px, 5vw, 80px); align-items: center; position: relative; padding-block: 16px; }
+  .relay li::before { content: ''; position: absolute; left: 91px; top: 0; bottom: 0; width: 8px; background: repeating-linear-gradient(#17479c 0 7px, #a9cdf0 7px 14px); }
+  .relay li:first-child::before { top: 50%; } .relay li:last-child::before { bottom: 50%; }
+  .relay a { position: relative; background: #fff; padding: 8px 8px 0; box-shadow: 0 16px 28px -14px #0a1d3d99; text-decoration: none; text-align: center; rotate: -2deg; transition: rotate 0.2s; width: 160px; justify-self: center; }
+  .relay li:nth-child(even) a { rotate: 2.4deg; }
+  .relay a:hover { rotate: 0deg; }
+  .relay b { display: block; padding: 7px 0 9px; color: var(--maroon); font-size: 1.15rem; font-stretch: 112%; }
+  .relay li > div { display: grid; grid-template-columns: 1.15fr 1fr; gap: 8px 48px; align-items: center; }
+  .relay h3 { font-size: clamp(1.6rem, 3.4vw, 2.9rem); letter-spacing: -0.03em; line-height: 1.05; }
+  .relay p { margin: 0; font-size: clamp(1.1rem, 1.5vw, 1.25rem); }
+  .relay .acts { margin-top: 44px; }
+  .relay .acts a { box-shadow: none; }
+  .relay .acts a.line { box-shadow: inset 0 0 0 2px currentColor; }
+  .relay .acts a, .relay li:nth-child(even) .acts a { rotate: 0deg; width: auto; padding: 15px 24px; }
+  .relay .acts a:not(.line) { background: var(--gold); }
+
+  .reveal { border: 0; padding: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: linear-gradient(100deg, #173d7af7 30%, #173d7ad1), var(--stars); color: #fff; overflow: hidden auto; }
+  .sheet { min-height: 100%; width: min(1140px, 100% - clamp(36px, 7vw, 96px)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 7vw, 110px); align-items: center; padding-block: 70px 40px; position: relative; }
+  .spot { --lx: -24%; --ly: -3%; --lr: -11deg; justify-self: end; width: min(100%, 410px, calc((100dvh - 130px) * 0.658)); }
+  .info h2 { color: #fff; font-size: clamp(3rem, 7.6vw, 6.4rem); letter-spacing: -0.045em; }
+  .full { font-size: 1.25rem; margin: 12px 0 18px; }
+  .info ul { font-size: 1.2rem; }
+  .sold { margin: 26px 0 0; font-size: 1.15rem; }
+  .sold strong { display: block; font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 800; font-stretch: 118%; letter-spacing: -0.04em; line-height: 1.1; color: var(--gold); }
+  .nav { display: flex; gap: 28px; margin-top: 34px; }
+  .nav button { background: none; border: 0; padding: 10px 0; color: #fff; font: 650 1.1rem var(--font); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
+  .shut { position: absolute; top: 20px; right: 0; padding: 12px 20px; }
+  @media (max-width: 860px) {
+    .say { grid-template-columns: 1fr; padding-bottom: 54px; }
+    .boxes { grid-template-columns: repeat(8, minmax(0, 1fr)); gap: 30px 14px; }
+    .boxes li { grid-column: span 2; }
+    .boxes li:nth-child(5) { grid-column: 2 / span 2; }
+    .relay li { grid-template-columns: 104px minmax(0, 1fr); gap: 20px; }
+    .relay li::before { left: 48px; }
+    .relay a { width: 104px; padding: 5px 5px 0; }
+    .relay li > div { grid-template-columns: 1fr; }
+    .sheet { grid-template-columns: 1fr; gap: 34px; align-items: start; padding-top: 92px; }
+    .spot { justify-self: center; width: min(56vw, 250px); }
+  }
 </style>
+<script>
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const dialog = document.querySelector<HTMLDialogElement>('.reveal')!;
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('.boxes a')];
+  const order = links.map((a) => a.dataset.slug!);
+  const all = document.querySelector<HTMLButtonElement>('[data-all]')!;
+  const title = document.querySelector<HTMLElement>('[data-title]')!;
+  const count = document.querySelector<HTMLElement>('[data-count]')!;
+  const first = title.innerHTML;
+  const box = (root: Element) => root.querySelector<HTMLElement>('.sbx')!;
+  const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
+  let now = 0;
+  let cheered = false;
+
+  const tally = () => {
+    const n = links.filter((a) => box(a).classList.contains('open')).length;
+    count.textContent = n ? `${n} of 7 opened` : '';
+    all.textContent = n === 7 ? 'Put the lids back' : 'Open all seven';
+    if (n < 7) { title.innerHTML = first; cheered = false; return; }
+    title.textContent = "That's all of us.";
+    if (cheered || dialog.open || still) return;
+    cheered = true;
+    const burst = document.querySelector('.burst')!;
+    for (let k = 0; k < 26; k++) {
+      const star = document.createElement('i');
+      burst.append(star);
+      const a = (k / 26) * Math.PI * 2;
+      const r = 220 + (k % 5) * 110;
+      star.animate([
+        { transform: 'translate(-50%, -50%) scale(0)', opacity: 1 },
+        { transform: `translate(${Math.cos(a) * r * 1.5}px, ${Math.sin(a) * r * 0.7 - 60}px) rotate(${k * 40}deg) scale(1.2)`, opacity: 1, offset: 0.6 },
+        { transform: `translate(${Math.cos(a) * r * 1.7}px, ${Math.sin(a) * r * 0.7 + 160}px) rotate(${k * 70}deg) scale(0.6)`, opacity: 0 },
+      ], { duration: 1500, easing: 'cubic-bezier(0.15, 0.7, 0.4, 1)' }).onfinish = () => star.remove();
+    }
+  };
+
+  let run = 0;
+  const show = async (i: number, from?: DOMRect) => {
+    now = (i + 7) % 7;
+    const id = ++run;
+    dialog.querySelectorAll<HTMLElement>('[data-panel]').forEach((p) => (p.hidden = p.dataset.panel !== order[now]));
+    const spot = dialog.querySelector<HTMLElement>(`.spot [data-panel="${order[now]}"]`)!;
+    const big = box(spot);
+    big.classList.remove('open');
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    if (!still) {
+      const to = spot.getBoundingClientRect();
+      const start = from
+        ? `translate(${from.left + from.width / 2 - to.left - to.width / 2}px, ${from.top + from.height / 2 - to.top - to.height / 2}px) scale(${from.width / to.width})`
+        : 'translate(-60px, 30px) rotate(-8deg)';
+      spot.animate([{ transform: start }, { transform: 'none' }], { duration: from ? 480 : 260, easing: 'cubic-bezier(0.2, 0.8, 0.2, 1)' });
+      await wait(from ? 500 : 280);
+      if (id !== run) return;
+    }
+    big.classList.add('open');
+    box(links[now]).classList.add('open');
+    tally();
+  };
+
+  links.forEach((a, i) => a.addEventListener('click', (e) => {
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    e.preventDefault();
+    show(i, a.getBoundingClientRect());
+  }));
+  dialog.querySelectorAll<HTMLElement>('[data-go]').forEach((b) => b.addEventListener('click', () => show(now + Number(b.dataset.go))));
+  dialog.querySelector('.shut')!.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowRight') show(now + 1);
+    if (e.key === 'ArrowLeft') show(now - 1);
+  });
+  dialog.addEventListener('close', () => { run++; links[now].focus({ preventScroll: true }); tally(); });
+  all.addEventListener('click', async () => {
+    const close = links.every((a) => box(a).classList.contains('open'));
+    all.disabled = true;
+    for (const a of links) {
+      box(a).classList.toggle('open', !close);
+      if (!still) await wait(close ? 50 : 130);
+    }
+    if (!still && !close) await wait(500);
+    all.disabled = false;
+    tally();
+  });
+</script>
