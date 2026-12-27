@@ -44,5 +44,4 @@ export const needed: Needed[] = [
   { id: 'elbner-portal', page: '/finance', who: 'Elbner', title: 'Elbner\'s portal dashboard', send: 'A screenshot of the sales page, like the other six members sent.', cover: true },
 
   { id: 'outcomes', page: '/journey', who: 'Elbner', title: 'Did the fixes work?', send: 'One line for each fix on what changed after we tried it.' },
-  { id: 'experience', page: '/journey', who: 'Elbner', title: 'What the practicum was like', send: 'A short paragraph on the whole experience, in your own words.' },
 ];
