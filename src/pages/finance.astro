@@ -2,13 +2,14 @@
 import Base from '../layouts/Base.astro';
 import Needed from '../components/Needed.astro';
 import { showUnfinished } from '../data/needed';
+import Face from '../components/Face.astro';
 import Receipt from '../components/Receipt.astro';
 import Reel from '../components/Reel.astro';
 import { of } from '../data/gallery';
 import { salesByJob, team } from '../data/team';
 import { capital, closingCash, costs, expenses, expoCosts, income, monthlyCosts, netProfit, revenue, rm } from '../data/finance';
 
-const f = (n: number) => n.toLocaleString('en-MY', { minimumFractionDigits: 2 });
+const f = (n: number) => n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const lines = (rows: typeof monthlyCosts) => rows.map((r) => [r.qty > 1 ? `${r.item} × ${r.qty}` : r.item, (r.unit * r.qty).toFixed(2)]);
 let bal = 0;
 const top = capital + revenue;
@@ -18,6 +19,13 @@ const flow = ([['Money we put in', capital], ['Supplies and petrol', -costs.mont
     bal = Math.round((bal + v) * 100) / 100;
     return { t, v, bal, left: (Math.min(from, bal) / top) * 100, width: (Math.abs(v) / top) * 100 };
   });
+const shares = team
+  .map((m) => {
+    const service = m.sales - m.expo;
+    const own = service - m.monthly;
+    return { ...m, service, own, booth: m.profit - own };
+  })
+  .sort((x, y) => y.profit - x.profit);
 const sen = (n: number) => Math.round((n / revenue) * 100);
 const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['Expo supplies', costs.expo]] as [string, number][];
 ---
@@ -80,12 +88,37 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
       </div>
     </div>
   </section>
-  {showUnfinished && <section class="band stars" id="sharing">
+  <section class="band stars" id="sharing">
     <div class="wrap">
-      <div class="intro"><h2>Sharing the profit</h2><p class="lead">There is {rm(netProfit)} to share between seven of us.</p></div>
-      <Needed id="split" slim />
+      <div class="intro"><h2>Sharing the profit</h2><p class="lead">Each of us keeps what our own jobs earned, after a seventh of the running costs. The expo profit is split seven ways.</p></div>
+      <div class="sheet">
+        <p class="key"><span>Own jobs</span><span class="x">Expo share</span></p>
+        <ul class="shares">
+          {shares.map((m) => (
+            <li>
+              <Face slug={m.slug} />
+              <b>{m.name}</b>
+              <div class="pair" aria-label={`${rm(m.own)} from own jobs, ${rm(m.booth)} from the expo`}><i style={{ flex: m.own }}>{f(m.own)}</i><i class="x" style={{ flex: m.booth }}>{f(m.booth)}</i><u style={{ flex: shares[0].profit - m.profit }}></u></div>
+              <strong>{rm(m.profit)}</strong>
+            </li>
+          ))}
+        </ul>
+        <p class="sum"><span>Shared by all seven</span><strong>{rm(netProfit)}</strong></p>
+        <details>
+          <summary>See the full working</summary>
+          <div class="scroll" tabindex="0" role="region" aria-label="Profit working">
+            <table>
+              <thead><tr><th scope="col">Member</th>{['Service sales', 'Running costs', 'Service profit', 'Expo sales', 'Expo costs', 'Expo profit', 'Total profit'].map((h) => <th scope="col" class="r">{h}</th>)}</tr></thead>
+              <tbody>
+                {shares.map((m) => <tr><th scope="row">{m.name}</th>{[m.service, m.monthly, m.own, m.expo, m.expenses - m.monthly, m.booth, m.profit].map((n) => <td class="r">{n.toFixed(2)}</td>)}</tr>)}
+                <tr class="total"><th scope="row">Total</th>{[income.core, costs.monthly, income.core - costs.monthly, income.expo, costs.expo, income.expo - costs.expo, netProfit].map((n) => <td class="r">{f(n)}</td>)}</tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+      </div>
     </div>
-  </section>}
+  </section>
   <section class="band pale" id="records">
     <div class="wrap intro"><h2>The records behind it</h2><p class="lead">Go-eCommerce portal dashboards and our own sheets. Scroll sideways, and tap one to read it.</p></div>
     <Reel shots={of('finance')} label="Sales and finance records" />
@@ -99,6 +132,27 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
   </section>}
 </Base>
 <style>
+  .sheet { background: #fff; padding: clamp(18px, 3vw, 40px); box-shadow: 0 22px 40px -28px #0a1d3d; }
+  .key { display: flex; gap: 24px; margin: 0 0 14px; }
+  .key span::before { content: ''; display: inline-block; width: 16px; height: 16px; background: var(--navy); margin-right: 9px; vertical-align: -2px; }
+  .key .x::before { background: var(--cyan); }
+  .shares { list-style: none; margin: 0; padding: 0; max-width: none; }
+  .shares li { margin: 0; display: grid; grid-template-columns: 58px 100px minmax(0, 1fr) 140px; gap: 6px 18px; align-items: center; padding: 8px 0; border-top: 1px solid var(--line); }
+  .shares b { font-size: 1.2rem; font-weight: 720; }
+  .shares strong { text-align: right; font-size: 1.4rem; font-weight: 780; font-stretch: 110%; color: var(--maroon); }
+  .pair { display: flex; gap: 2px; }
+  .pair i { min-width: 0; font-style: normal; font-weight: 600; background: var(--navy); color: #fff; padding: 9px 12px; line-height: 1.2; }
+  .pair .x { background: var(--cyan); color: var(--maroon); border-radius: 0 4px 4px 0; }
+  .sum { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 2px 20px; border-top: 3px solid var(--maroon); padding-top: 16px; margin: 6px 0 14px; max-width: none; font-weight: 700; font-size: 1.15rem; }
+  .sum strong { font-size: clamp(1.8rem, 3.4vw, 2.6rem); font-weight: 800; font-stretch: 116%; letter-spacing: -0.03em; color: var(--maroon); }
+  summary { cursor: pointer; font-weight: 650; color: var(--navy); padding: 8px 0; }
+  details .scroll { margin: 8px 0 0; }
+  details table { min-width: 860px; font-variant-numeric: tabular-nums; }
+  @media (max-width: 700px) {
+    .shares li { grid-template-columns: 50px 1fr auto; }
+    .shares .pair { grid-column: 1 / -1; grid-row: 2; }
+    .shares strong { font-size: 1.25rem; }
+  }
   .ringgit { display: flex; gap: 3px; margin-bottom: 12px; }
   .ringgit div { min-width: 0; background: var(--navy); color: #fff; padding: 48px 20px; }
   .ringgit div:nth-child(2) { background: var(--cyan); color: var(--maroon); }
