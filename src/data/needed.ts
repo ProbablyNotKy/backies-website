@@ -33,7 +33,6 @@ export const needed: Needed[] = [
   { id: 'portfolio-bradley', page: '/team', who: 'Bradley', title: 'Bradley\'s portfolio', send: 'A view-only link. The old one lets anyone edit it.' },
   { id: 'portfolio-caleb', page: '/team', who: 'Caleb', title: 'Caleb\'s portfolio', send: 'A view-only link. The old one lets anyone edit it.' },
   { id: 'portfolio-ian', page: '/team', who: 'Ian', title: 'Ian\'s portfolio', send: 'A view-only link.' },
-  { id: 'roster', page: '/team', who: 'Kezia', title: 'Working schedule and duty roster', send: 'Who worked on which days, and who covered which hours at the booth on 8 December.' },
 
   { id: 'schedule', page: '/marketing', who: 'Shanice', title: 'The missing weeks', send: 'What we posted or did in Week 6 and Week 12, and a check that Week 5 really started on 26 October.' },
   { id: 'chats', page: '/marketing', who: 'Elbner and Ashton', title: 'Screenshots of customers messaging us', send: 'Real WhatsApp or Instagram chats, one per frame.', shape: 'chat', frames: ['Asking about a price', 'Placing an order', 'Sending a file or brief', 'Saying thank you'], cover: true },

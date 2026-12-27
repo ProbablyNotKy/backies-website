@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Needed from '../components/Needed.astro';
 import { needed, showUnfinished } from '../data/needed';
 import Face from '../components/Face.astro';
 import OrgChart from '../components/OrgChart.astro';
@@ -52,7 +51,6 @@ const relay = [
           <li><a href={`#${s}`}><Face slug={s} /><b>{by(s).name}</b></a><div><h3>{t}</h3><p>{d}</p></div></li>
         ))}
       </ol>
-      <Needed id="roster" />
       <div class="acts"><a class="btn" href="/achievements">See what we achieved</a></div>
     </div>
   </section>
