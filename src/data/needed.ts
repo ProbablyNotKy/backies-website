@@ -34,7 +34,6 @@ export const needed: Needed[] = [
 
   { id: 'schedule', page: '/marketing', who: 'Shanice', title: 'The missing weeks', send: 'What we posted or did in Week 6 and Week 12, and a check that Week 5 really started on 26 October.' },
   { id: 'chats', page: '/marketing', who: 'Elbner and Ashton', title: 'Screenshots of customers messaging us', send: 'Real WhatsApp or Instagram chats, one per frame.', shape: 'chat', frames: ['Asking about a price', 'Placing an order', 'Sending a file or brief', 'Saying thank you'], cover: true },
-  { id: 'promos', page: '/marketing', who: 'Kezia', title: 'Vouchers, discounts and the lucky draw', send: 'How the loyalty coupon and the launch lucky draw worked, how many people spun the wheel, and how many used each offer.' },
   { id: 'campus', page: '/marketing', who: 'Kezia', title: 'Campus visits', send: 'Photos, dates and places from when we promoted in person.', shape: 'photo', frames: ['Campus visit 1', 'Campus visit 2', 'Campus visit 3'] },
 
   { id: 'tiktok', page: '/achievements', who: 'Shanice', title: 'Full TikTok numbers', send: 'The exact number of posts, and total likes, comments, shares and saves. The 4.2% above is only an estimate until then.' },
