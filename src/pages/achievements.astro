@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
+import Reel from '../components/Reel.astro';
 import Bars from '../components/Bars.astro';
+import { of } from '../data/gallery';
 import { team, salesTarget } from '../data/team';
 import { instagramInteractions, instagramStats, instagramViews, platforms, posts, tiktokWeeks } from '../data/social';
 import { costs, income, netProfit, revenue, rm } from '../data/finance';
@@ -12,7 +14,7 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   <section class="band">
     <div class="wrap">
       <Bars label="Sales by member against the RM200 target" goal={salesTarget} goalLabel="The gold line marks the RM200 target. Hover over a bar to see profit."
-        rows={ranked.map((m) => ({ label: m.name, value: m.sales, show: rm(m.sales), href: `/team/${m.slug}`, tip: `${m.name}: sales ${rm(m.sales)}, costs ${rm(m.expenses)}, profit ${rm(m.profit)}` }))} />
+        rows={ranked.map((m) => ({ label: m.name, value: m.sales, show: rm(m.sales), href: `/team#${m.slug}`, tip: `${m.name}: sales ${rm(m.sales)}, costs ${rm(m.expenses)}, profit ${rm(m.profit)}` }))} />
     </div>
   </section>
   <section class="band pale">
@@ -64,8 +66,12 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
         <div><h3>Instagram</h3><strong>{platforms[0].rate}</strong><p>590 interactions ÷ 493 followers ÷ 40 posts × 100</p></div>
         <div><h3>TikTok</h3><strong>4.2%</strong><p>162 likes ÷ 242 followers ÷ 16 posts × 100. An estimate: it counts likes only, and the posts we could see.</p></div>
       </div>
-      <div class="acts"><a class="btn" href="/gallery#social">See the analytics screenshots</a><a class="btn line" href="/marketing">See the posts</a></div>
-    </div>
+      </div>
+  </section>
+
+  <section class="band pale" id="dashboards">
+    <div class="wrap intro"><h2>Straight from the dashboards</h2><p class="lead">The Instagram and TikTok analytics these numbers come from. Tap one to read it.</p></div>
+    <Reel shots={of('social')} label="Instagram and TikTok analytics" tall />
   </section>
 
   <section class="band">

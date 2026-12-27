@@ -2,10 +2,10 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Film from '../components/Film.astro';
-import Pic from '../components/Pic.astro';
+import Reel from '../components/Reel.astro';
 import Prices from '../components/Prices.astro';
 import { addOns, coreServices, drinks, gadget, photobooth } from '../data/services';
-import { img } from '../data/gallery';
+import { img, of } from '../data/gallery';
 const strip = img('photos/photobooth-shot');
 ---
 <Base title="Services" heading="Four jobs you can hand to us." lead="Clear prices, one contact, and pickup or delivery on campus." pics={["posters/printing", "posters/photo-video", "posters/laptop-cleaning"]}>
@@ -62,10 +62,8 @@ const strip = img('photos/photobooth-shot');
           <p class="lead">Pick a frame, strike a pose on the countdown, and the strip puts itself together. This is a test run from the week before the expo.</p>
         </div>
       </div>
-      <div class="row three">
-        <Pic src="photos/prep-newspaper" caption="Making the backdrop" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/photobooth-shot" caption="A test shot in front of it" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Iced coffee in hand" sizes="(max-width: 860px) 45vw, 400px" />
-      </div>
     </div>
+    <Reel shots={of('photos')} label="Photos from the expo" />
   </section>
 </Base>
 <style>
@@ -102,8 +100,6 @@ const strip = img('photos/photobooth-shot');
   .made h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 14px; }
   .tablet { background: #0a1429; padding: 16px; border-radius: 22px; }
   .tablet :global(.film) { border-radius: 9px; background: #0a1429; }
-  .booth :global(figcaption) { color: #dbe6f5; }
-  .booth .row :global(.shot img) { aspect-ratio: 4 / 3; object-fit: cover; }
   @media (max-width: 860px) {
     .svc, .cafe, .made { grid-template-columns: minmax(0, 1fr); }
     .svc .pic { min-height: 0; aspect-ratio: 4 / 3; order: 0 !important; }

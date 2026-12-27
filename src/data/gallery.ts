@@ -1,12 +1,5 @@
 export type Shot = { src: string; group: string; caption: string };
-/** Gallery pictures. `src` is a path inside src/assets without the extension. */
-export const groups = [
-  { id: 'posters', label: 'Posters' },
-  { id: 'social', label: 'Social media' },
-  { id: 'photos', label: 'Photographs' },
-  { id: 'customers', label: 'Customers' },
-  { id: 'finance', label: 'Sales and finance' },
-];
+/** Pictures for the sideways strips. `src` is a path inside src/assets without the extension. */
 const p = (group: string, dir: string, rows: [string, string][]): Shot[] =>
   rows.map(([f, caption]) => ({ src: `${dir}/${f}`, group, caption }));
 
@@ -29,8 +22,6 @@ export const shots: Shot[] = [
     ['team-booth', 'The team at booth D20'], ['team-booth-wheel', 'The booth with the prize wheel'], ['team-booth-sign', 'The booth with the BACKiES sign'],
     ['photobooth-shot', 'A test shot against the newspaper backdrop'], ['prep-newspaper', 'Making the newspaper backdrop'], ['supplies-shopping', 'Buying supplies for the expo'],
   ]),
-  ...p('customers', 'posters', [['thank-you-1', 'Thank-you post for expo customers'], ['thank-you-2', 'Thank-you post for expo customers']]),
-  ...p('customers', 'photos', [['customer-coffee', 'A customer with an iced coffee']]),
   ...p('finance', 'screens', [
     ['portal-records-1', 'Go-eCommerce portal records'], ['portal-records-2', 'Go-eCommerce portal records'],
     ['portal-ashton', 'Ashton, portal dashboard'], ['portal-bradley', 'Bradley, portal dashboard'], ['portal-caleb', 'Caleb, portal dashboard'],
@@ -39,6 +30,8 @@ export const shots: Shot[] = [
     ['sheet-4', 'Income statement'], ['sheet-cash-flow', 'Cash flow statement'],
   ]),
 ];
+
+export const of = (group: string) => shots.filter((s) => s.group === group);
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/**/*.webp', { eager: true });
 export const img = (path: string) => {

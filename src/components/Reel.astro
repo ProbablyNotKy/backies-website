@@ -1,0 +1,24 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { img, type Shot } from '../data/gallery';
+/** A sideways strip of pictures, all the same height. Tap one to enlarge it. */
+interface Props { shots: Shot[]; label: string; tall?: boolean }
+const { shots, label, tall } = Astro.props;
+const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src), full: (await getImage({ src: img(s.src), format: 'webp' })).src })));
+---
+<ul class:list={['strip', { tall }]} tabindex="0" aria-label={label}>
+  {items.map((s) => (
+    <li>
+      <button class="shot" type="button" data-full={s.full} data-caption={s.caption} aria-label={`Enlarge: ${s.caption}`}><Image src={s.pic} alt={s.caption} height={Math.min(s.pic.height, 760)} loading="lazy" /></button>
+      <span>{s.caption}</span>
+    </li>
+  ))}
+</ul>
+<style>
+  .strip { --h: clamp(250px, 27vw, 350px); --edge: max(clamp(18px, 3.5vw, 48px), calc((100vw - 1240px) / 2)); list-style: none; margin: 0; max-width: none; display: flex; gap: 20px; overflow-x: auto; padding: 6px var(--edge) 22px; scroll-snap-type: x proximity; scroll-padding-inline: var(--edge); scrollbar-color: var(--blue) #0000; }
+  .tall { --h: clamp(360px, 40vw, 520px); }
+  li { flex: none; margin: 0; scroll-snap-align: start; width: min-content; }
+  .shot { width: auto; }
+  .shot :global(img) { height: var(--h); width: auto; max-width: 84vw; object-fit: cover; object-position: top; }
+  span { display: block; padding-top: 10px; line-height: 1.35; }
+</style>

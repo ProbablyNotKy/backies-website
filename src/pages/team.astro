@@ -1,9 +1,9 @@
 ---
-import Base from '../../layouts/Base.astro';
-import Face from '../../components/Face.astro';
-import Shoebox from '../../components/Shoebox.astro';
-import { team, type Member } from '../../data/team';
-import { rm } from '../../data/finance';
+import Base from '../layouts/Base.astro';
+import Face from '../components/Face.astro';
+import Shoebox from '../components/Shoebox.astro';
+import { team, type Member } from '../data/team';
+import { rm } from '../data/finance';
 
 const by = (s: string) => team.find((m) => m.slug === s) as Member;
 /** How one order moves through the group. Taken from each member's duties. */
@@ -28,7 +28,7 @@ const relay = [
     </div>
     <div class="cloth">
       <ul class="boxes">
-        {team.map((m) => <li><a href={`/team/${m.slug}`} data-slug={m.slug} aria-label={`${m.name}, ${m.role}`}><Shoebox m={m} eager sizes="(max-width: 860px) 22vw, 200px" /></a></li>)}
+        {team.map((m) => <li><a href={`#${m.slug}`} data-slug={m.slug} aria-label={`${m.name}, ${m.role}`}><Shoebox m={m} eager sizes="(max-width: 860px) 22vw, 200px" /></a></li>)}
       </ul>
     </div>
     <div class="burst" aria-hidden="true"></div>
@@ -39,7 +39,7 @@ const relay = [
       <div class="intro"><h2>Seven people, one order</h2><p class="lead">This is how a job moves through the group, from the first poster to the last receipt.</p></div>
       <ol>
         {relay.map(([s, t, d]) => (
-          <li><a href={`/team/${s}`}><Face slug={s} /><b>{by(s).name}</b></a><div><h3>{t}</h3><p>{d}</p></div></li>
+          <li><a href={`#${s}`}><Face slug={s} /><b>{by(s).name}</b></a><div><h3>{t}</h3><p>{d}</p></div></li>
         ))}
       </ol>
       <div class="acts"><a class="btn" href="/achievements">See what we achieved</a><a class="btn line" href="/about#structure">See who leads what</a></div>
@@ -56,12 +56,15 @@ const relay = [
             <p class="full">{m.full}</p>
             <ul>{m.duties.map((d) => <li>{d}</li>)}</ul>
             <p class="sold"><strong>{rm(m.sales)}</strong>in sales, past the RM200 target</p>
-            <div class="acts"><a class="btn" href={`/team/${m.slug}`}>More about {m.name}</a>{m.portfolio && <a class="btn line" href={m.portfolio} target="_blank" rel="noopener">E-portfolio</a>}</div>
+            <p class="split">{rm(m.profit)} of that was profit, after {rm(m.expenses)} of shared costs. Sales include an equal share of the expo.</p>
+            <div class="lesson"><h3>A lesson from the job</h3><p>{m.problem}</p><p><b>Now:</b> {m.solution.charAt(0).toLowerCase() + m.solution.slice(1)}</p></div>
+            <p class="split more">{m.name}'s part of this website: {m.sections.map((x, i) => <>{i > 0 && ', '}<a href={x.href}>{x.label}</a></>)}</p>
+            {m.portfolio && <div class="acts"><a class="btn" href={m.portfolio} target="_blank" rel="noopener">Open {m.name}'s e-portfolio</a></div>}
           </div>
         ))}
         <div class="nav"><button type="button" data-go="-1">Previous box</button><button type="button" data-go="1">Next box</button></div>
       </div>
-      <button class="btn shut" type="button">Close</button>
+      <button class="btn shut" type="button" autofocus>Close</button>
     </div>
   </dialog>
 </Base>
@@ -107,12 +110,19 @@ const relay = [
   .reveal { border: 0; padding: 0; width: 100vw; max-width: none; height: 100dvh; max-height: none; background: linear-gradient(100deg, #173d7af7 30%, #173d7ad1), var(--stars); color: #fff; overflow: hidden auto; }
   .sheet { min-height: 100%; width: min(1140px, 100% - clamp(36px, 7vw, 96px)); margin-inline: auto; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr); gap: clamp(36px, 7vw, 110px); align-items: center; padding-block: 70px 40px; position: relative; }
   .spot { --lx: -24%; --ly: -3%; --lr: -11deg; justify-self: end; width: min(100%, 410px, calc((100dvh - 130px) * 0.658)); }
-  .info h2 { color: #fff; font-size: clamp(3rem, 7.6vw, 6.4rem); letter-spacing: -0.045em; }
-  .full { font-size: 1.25rem; margin: 12px 0 18px; }
-  .info ul { font-size: 1.2rem; }
-  .sold { margin: 26px 0 0; font-size: 1.15rem; }
+  .split { margin: 4px 0 0; max-width: 46ch; }
+  .more { margin-top: 16px; }
+  .more a { color: #fff; }
+  .lesson { margin-top: 24px; background: #fff; color: var(--ink); padding: 20px 24px; border-left: 8px solid var(--cyan); }
+  .lesson h3 { margin-bottom: 8px; }
+  .lesson p { margin: 0; }
+  .lesson p + p { margin-top: 6px; }
+  .info h2 { color: #fff; font-size: clamp(2.8rem, 6vw, 5rem); letter-spacing: -0.045em; }
+  .full { font-size: 1.25rem; margin: 8px 0 14px; }
+  .info ul { font-size: 1.15rem; }
+  .sold { margin: 18px 0 0; font-size: 1.15rem; }
   .sold strong { display: block; font-size: clamp(2.2rem, 4.4vw, 3.6rem); font-weight: 800; font-stretch: 118%; letter-spacing: -0.04em; line-height: 1.1; color: var(--gold); }
-  .nav { display: flex; gap: 28px; margin-top: 34px; }
+  .nav { display: flex; gap: 28px; margin-top: 18px; }
   .nav button { background: none; border: 0; padding: 10px 0; color: #fff; font: 650 1.1rem var(--font); text-decoration: underline; text-underline-offset: 0.25em; cursor: pointer; }
   .shut { position: absolute; top: 20px; right: 0; padding: 12px 20px; }
   @media (max-width: 860px) {
@@ -199,6 +209,13 @@ const relay = [
     if (e.key === 'ArrowRight') show(now + 1);
     if (e.key === 'ArrowLeft') show(now - 1);
   });
+  // Links such as /team#ian open that box.
+  const fromHash = () => {
+    const i = order.indexOf(location.hash.slice(1));
+    if (i >= 0) { show(i); history.replaceState(null, '', location.pathname); }
+  };
+  addEventListener('hashchange', fromHash);
+  fromHash();
   dialog.addEventListener('close', () => { run++; links[now].focus({ preventScroll: true }); tally(); });
   all.addEventListener('click', async () => {
     const close = links.every((a) => box(a).classList.contains('open'));

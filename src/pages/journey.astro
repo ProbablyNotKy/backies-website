@@ -13,12 +13,21 @@ const plans = [
   ['Photo booth for hire', 'The booth and same-day prints, packaged for faculty dinners, club events and orientation week.'],
   ['Pass it on', 'Set aside part of the profit for stock, and train new members so Do.IT carries on after we graduate.'],
 ];
+const refs = [
+  ['UMS, Centre for the Promotion of Knowledge and Language Learning (PPIB): compulsory university courses', 'https://ums.edu.my/ppib/index.php/what-we-offer/undergraduate/compulsory-university-cluster'],
+  ['Newswav, Daily Express: 6,171 new UMS students, 13 September 2026', 'https://newswav.com/article/6-171-new-ums-students-A2609_PVVico'],
+  ['Hootsuite: how to calculate engagement rate', 'https://blog.hootsuite.com/calculate-engagement-rate'],
+  ['Laptop repair photo by @revendo on Unsplash', 'https://unsplash.com/photos/7x0dGJqbfgk'],
+  ['Paper photo by @prolabprints on Unsplash', 'https://unsplash.com/photos/V29UWcALNko'],
+  ['Design photo by @themephotos on Unsplash', 'https://unsplash.com/photos/CGpifH3FjOA'],
+  ['Video editing photo by @mattykwong1 on Unsplash', 'https://unsplash.com/photos/qJgW5ewKCO8'],
+];
 ---
 <Base title="Journey" heading="What went wrong, and what we did about it." lead="Running a business with your best friends is fun. Keeping track of it all is the hard part." pics={["photos/supplies-shopping", "photos/prep-newspaper", "photos/photobooth-shot"]}>
   <section class="band">
     <div class="wrap">
       {team.map((m) => (
-        <div class="pair"><a href={`/team/${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.name}'s hiccup</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p></div></div>
+        <div class="pair"><a href={`/team#${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.name}'s hiccup</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p></div></div>
       ))}
     </div>
   </section>
@@ -45,6 +54,9 @@ const plans = [
       <p class="lead">We turned {rm(expenses)} into {rm(revenue)}, reached 493 followers, and all beat our targets.</p>
       <p>Along the way we learned to price a job, keep proper records, turn a vague message into a clear brief, plan a campaign, and hand work between seven people.</p>
     </div>
+  </section>
+  <section class="band pale" id="sources">
+    <div class="wrap duo"><h2>Sources and credits</h2><ul>{refs.map(([t, u]) => <li><a href={u} target="_blank" rel="noopener">{t}</a></li>)}</ul></div>
   </section>
 </Base>
 <style>

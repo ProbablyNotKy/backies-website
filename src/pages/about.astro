@@ -14,6 +14,24 @@ const phases = [
   ['Late November', 'The launch', 'posters/price-list', 'Services opened on campus, with a lucky draw and a loyalty coupon.'],
   ['8 December', 'The expo', 'photos/team-booth-sign', 'One day at booth D20 with coffee, photos and clean gadgets.'],
 ];
+const boxes = [
+  ['kp', 'Partners', ['UMS APK Expo organiser', 'Our course lecturer']],
+  ['ka', 'What we do', ['Laptop cleaning', 'Printing', 'Poster and slide editing', 'Photo and video editing', 'Selling coffee', 'Photo booth']],
+  ['kr', 'What we need', ['Cleaning, printing and photo booth equipment', 'Editing software', 'Coffee ingredients']],
+  ['vp', 'Why people buy', ['One central IT service for students, staff and the public', 'At the expo, a range of coffees and a photo booth']],
+  ['cr', 'How we treat customers', ['WhatsApp chats about what each person needs', 'Replies to comments and messages', 'Expo discounts after a minimum spend']],
+  ['ch', 'Where they find us', ['Instagram', 'TikTok', 'WhatsApp', 'APK Expo booth']],
+  ['cs', 'Who we serve', ['UMS students', 'UMS staff', 'The public']],
+  ['co', 'What it costs', ['Monthly: cleaning supplies, printing supplies and car fuel', 'Expo: photo booth equipment and coffee ingredients']],
+  ['rs', 'How we earn', ['IT service sales', 'Expo sales', 'Delivery fees']],
+] as const;
+const risks = [
+  ['A camera or printer fails', 'We test equipment first and carry spares and a power bank. If it still fails, we use a phone camera and print later.'],
+  ['Ink or paper runs low', 'Each item has a reorder level. If we run out, we buy locally and tell the customer straight away.'],
+  ['The brief changes late', 'We ask for files, deadline and details up front. If things change, we agree on a new deadline first.'],
+  ['Costs rise above the price', 'Every receipt is logged and checked weekly, so complex jobs are priced before we accept them.'],
+  ['The internet drops at the booth', 'We bring a hotspot, write orders on paper and take cash.'],
+];
 ---
 <Base title="About" heading="We're just 7 besties who had an idea and ran with it." lead="We study computing at UMS, and we thought getting tech help should be easier." pics={["photos/prep-newspaper", "team/ian", "photos/team-booth-sign"]}>
   <section class="band">
@@ -64,7 +82,7 @@ const phases = [
         {[['kezia'], ['ashton'], ['bradley', 'caleb', 'ian', 'elbner', 'shanice']].map((row) => (
           <ul>
             {row.map((s) => { const m = by(s); return (
-              <li><a href={`/team/${s}`}><Face slug={s} /><b>{m.name}</b><span>{m.role}</span></a></li>
+              <li><a href={`/team#${s}`}><Face slug={s} /><b>{m.name}</b><span>{m.role}</span></a></li>
             ); })}
           </ul>
         ))}
@@ -72,13 +90,18 @@ const phases = [
     </div>
   </section>
 
-  <section class="band">
-    <div class="wrap duo">
-      <h2>The business side</h2>
-      <div>
-        <p>BACKiES is a technology and digital services business. We ran it as our student practicum for {site.course} at {site.campus}, and we set ourselves a simple goal: at least RM200 in sales each.</p>
-        <div class="acts"><a class="btn" href="/business-model">See our business model</a><a class="btn line" href="/achievements">See how we did</a></div>
+  <section class="band" id="model">
+    <div class="wrap">
+      <div class="intro"><h2>How the business works</h2><p>A technology and digital services business, run as our student practicum for {site.course} at {site.campus}. This is our Business Model Canvas.</p></div>
+      <div class="canvas">
+        {boxes.map(([k, t, items]) => <div style={{ gridArea: k }} class={k}><h3>{t}</h3><ul>{items.map((i) => <li>{i}</li>)}</ul></div>)}
       </div>
+    </div>
+  </section>
+  <section class="band pale">
+    <div class="wrap duo">
+      <div class="stick"><h2>And if it goes wrong?</h2><p class="lead">It's our own money, so we keep risks small and have a backup for each one.</p></div>
+      <div>{risks.map(([t, d]) => <div class="risk"><h3>{t}</h3><p>{d}</p></div>)}</div>
     </div>
   </section>
 </Base>
@@ -107,7 +130,20 @@ const phases = [
   .chart a:hover b { text-decoration: underline; }
   .chart :global(.face) { margin: 0 -16px 14px; }
   .chart b { display: block; color: var(--maroon); font-size: 1.15rem; }
+  .canvas { display: grid; gap: 8px; grid-template-columns: repeat(10, 1fr); grid-template-areas: 'kp kp ka ka vp vp cr cr cs cs' 'kp kp kr kr vp vp ch ch cs cs' 'co co co co co rs rs rs rs rs'; }
+  .canvas > div { background: var(--pale); padding: 20px; border-radius: 4px; }
+  .canvas h3 { font-size: 1.25rem; margin-bottom: 10px; }
+  .canvas ul { padding: 0; margin: 0; list-style: none; font-size: 1.05rem; line-height: 1.35; }
+  .canvas .vp { background: var(--blue); color: #fff; }
+  .canvas .vp h3 { color: #fff; }
+  .canvas .co, .canvas .rs { background: #d3e4f2; }
+  .stick { position: sticky; top: 120px; }
+  .risk { padding: 22px 0; border-top: 2px dotted var(--blue); }
+  .risk h3 { font-size: 1.7rem; margin-bottom: 8px; }
+  .risk p { margin: 0; }
   @media (max-width: 860px) {
+    .canvas { grid-template-columns: 1fr; grid-template-areas: 'vp' 'cs' 'cr' 'ch' 'ka' 'kr' 'kp' 'co' 'rs'; }
+    .stick { position: static; }
     .vals div { grid-template-columns: 1fr; }
     .path { grid-template-columns: 1fr 1fr; }
     .chart ul:last-child { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }

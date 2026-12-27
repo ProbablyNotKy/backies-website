@@ -14,20 +14,21 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 | Social media numbers and the posts on the media wall | `src/data/social.ts` |
 | Videos | `public/video` (an `.mp4` and a `.webp` still with the same name), shown with `src/components/Film.astro` |
 | Who gets orders on WhatsApp | `chats` in `src/data/site.ts` |
-| Gallery pictures | put a `.webp` in `src/assets`, then list it in `src/data/gallery.ts` |
+| Pictures in the sideways strips | put a `.webp` in `src/assets`, then list it in `src/data/gallery.ts` |
 | Text of a page | the matching file in `src/pages` |
 
 ## Where the course outline lives
 
 | Outline | Page |
 |---|---|
-| Business management | `/about`, `/team`, `/business-model` |
+| Business management | `/about` (business model included), `/team` |
 | Product and service uniqueness | `/services` |
 | Marketing | `/marketing` |
 | Achievements | `/achievements`, `/team` |
 | Finance | `/finance` |
 | Problems, future plans, conclusion | `/journey` |
-| References and appendix | `/gallery` |
+| References | `/journey#sources` |
+| Appendix | posters on `/marketing`, analytics on `/achievements`, photos on `/services`, records on `/finance` |
 
 ## Not on the site yet
 

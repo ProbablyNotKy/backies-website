@@ -7,7 +7,7 @@ import { team, posterOf } from '../data/team';
   <div class="side">
     <svg viewBox="38 0 336 194" role="group" aria-label="The BACKiES logo. Each letter is a founder.">
       {team.map((m, i) => (
-        <a href={`/team/${m.slug}`} data-i={i} aria-label={`${m.letter.toUpperCase()} for ${m.name}, ${m.role}`}>
+        <a href={`/team#${m.slug}`} data-i={i} aria-label={`${m.letter.toUpperCase()} for ${m.name}, ${m.role}`}>
           <path fill-rule="evenodd" pointer-events="bounding-box" d={letters[m.letter]} />
         </a>
       ))}
@@ -18,7 +18,7 @@ import { team, posterOf } from '../data/team';
   </div>
   <div class="cards" aria-live="polite">
     {team.map((m, i) => (
-      <a href={`/team/${m.slug}`} class:list={['card', { on: i === 0 }]}>
+      <a href={`/team#${m.slug}`} class:list={['card', { on: i === 0 }]}>
         <Image src={posterOf(m.slug)} alt={`${m.name}'s shoebox poster`} widths={[400, 800]} sizes="(max-width: 860px) 86vw, 460px" />
         <span><b>{m.name}</b>{m.role}</span>
       </a>

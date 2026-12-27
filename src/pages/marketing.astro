@@ -2,9 +2,10 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Pic from '../components/Pic.astro';
+import Reel from '../components/Reel.astro';
 import Wall from '../components/Wall.astro';
 import { links } from '../data/site';
-import { img } from '../data/gallery';
+import { img, of } from '../data/gallery';
 import { platforms } from '../data/social';
 
 const campaign = [
@@ -45,6 +46,11 @@ const kinds = [
     <ol class="reel" tabindex="0" aria-label="Campaign timeline">
       {campaign.map(([src, when, t, d]) => <li><Pic src={src} caption={t} sizes="300px" /><span>{when}</span><h3>{t}</h3><p>{d}</p></li>)}
     </ol>
+  </section>
+
+  <section class="band stars" id="posters">
+    <div class="wrap intro"><h2>Every poster we made</h2><p class="lead">All designed by us. Tap one to see it up close.</p></div>
+    <Reel shots={of('posters')} label="Posters" />
   </section>
 
   <section class="band pale" id="promotions">

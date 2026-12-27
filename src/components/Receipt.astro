@@ -8,7 +8,7 @@ const { title, rows, total } = Astro.props;
   <dl>{rows.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}<div class="t"><dt>{total[0]}</dt><dd>{total[1]}</dd></div></dl>
 </div>
 <style>
-  .rc { background: #fff; padding: clamp(24px, 3vw, 38px) clamp(20px, 3vw, 36px) 48px; filter: drop-shadow(0 14px 18px #173d7a2e); --z: 14px;
+  .rc { background: var(--paper, #fff); padding: clamp(24px, 3vw, 38px) clamp(20px, 3vw, 36px) 48px; filter: drop-shadow(0 14px 18px #173d7a2e); --z: 14px;
     mask: conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(var(--z) * 2) 100%; }
   h3 { font-size: 1.6rem; margin-bottom: 14px; }
   dl { margin: 0; font-size: 1.12rem; }
