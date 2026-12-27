@@ -41,7 +41,7 @@ export const needed: Needed[] = [
   { id: 'testimonials', page: '/achievements', who: 'Ashton', title: 'What customers said', send: 'Real comments, word for word. Ask if we may use their first name.', shape: 'quote', frames: ['Customer 1', 'Customer 2', 'Customer 3'], cover: true },
   { id: 'ratings', page: '/achievements', who: 'Ashton', title: 'Ratings and what they tell us', send: 'How many people answered, the average score for price, speed and quality, and one thing we changed because of it.' },
 
-  { id: 'payments', page: '/finance', who: 'Caleb', title: 'Proof of payment and bank transactions', send: 'One clear picture for each frame.', shape: 'receipt', frames: ['DuitNow QR payment', 'Bank transfer', 'Bank statement', 'Receipts for supplies'], cover: true },
+  { id: 'payments', page: '/finance', who: 'Caleb', title: 'Bank transactions and supply receipts', send: 'One clear picture for each frame.', shape: 'receipt', frames: ['Bank statement', 'Receipts for supplies'], cover: true },
   { id: 'records', page: '/finance', who: 'Caleb', title: 'Updated portal record tables', send: 'New exports of the two portal record tables. Their sales are different from the final financial report.', cover: true },
   { id: 'elbner-portal', page: '/finance', who: 'Elbner', title: 'Elbner\'s portal dashboard', send: 'A screenshot of the sales page, like the other six members sent.', cover: true },
 

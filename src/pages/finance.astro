@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Needed from '../components/Needed.astro';
-import { showUnfinished } from '../data/needed';
+import Pic from '../components/Pic.astro';
 import Face from '../components/Face.astro';
 import Receipt from '../components/Receipt.astro';
 import Reel from '../components/Reel.astro';
@@ -9,6 +9,11 @@ import { of } from '../data/gallery';
 import { salesByJob, team } from '../data/team';
 import { capital, closingCash, costs, expenses, expoCosts, income, monthlyCosts, netProfit, revenue, rm } from '../data/finance';
 
+const receipts: { title: string; text: string; shots: [string, string][] }[] = [
+  { title: "Kezia's QR", text: 'For the photo booth on expo day, 8 December 2026.', shots: [['kezia-2', 'RM5.00, 10:40 am'], ['kezia-1', 'RM8.00, 11:37 am'], ['kezia-3', 'RM18.00, 2:04 pm']] },
+  { title: "Ashton's QR", text: 'For coffee and every other service on expo day.', shots: [['ashton-5', 'RM4.50, 9:38 am'], ['ashton-2', 'RM4.50, 9:46 am'], ['ashton-1', 'RM6.00, 10:34 am'], ['ashton-4', 'RM4.50, 10:36 am'], ['ashton-3', 'RM4.00, 11:23 am'], ['ashton-6', 'RM5.00, 12:34 pm']] },
+  { title: 'Before the expo', text: "Service payments in November, also to Ashton's QR.", shots: [['service-1', 'RM15.00, 13 Nov'], ['service-3', 'RM8.00, 22 Nov'], ['service-4', 'RM23.00, 23 Nov'], ['service-5', 'RM10.00, 28 Nov'], ['service-6', 'RM15.00, 29 Nov'], ['service-7', 'RM15.00, 30 Nov']] },
+];
 const f = (n: number) => n.toLocaleString('en-MY', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const lines = (rows: typeof monthlyCosts) => rows.map((r) => [r.qty > 1 ? `${r.item} × ${r.qty}` : r.item, (r.unit * r.qty).toFixed(2)]);
 let bal = 0;
@@ -124,14 +129,29 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
     <Reel shots={of('finance')} label="Sales and finance records" />
     <div class="wrap"><Needed id="records" slim /><Needed id="elbner-portal" slim /></div>
   </section>
-  {showUnfinished && <section class="band" id="payments">
+  <section class="band" id="payments">
     <div class="wrap">
-      <div class="intro"><h2>Proof of payment</h2><p class="lead">Customers pay by cash, DuitNow QR or bank transfer.</p></div>
+      <div class="intro"><h2>Proof of payment</h2><p class="lead">On expo day we used two QR codes, so it was easier to track the sales.</p></div>
+      {receipts.map((r) => (
+        <div class="paid">
+          <div><h3>{r.title}</h3><p>{r.text}</p></div>
+          <div class="slips-in">{r.shots.map(([file, caption]) => <Pic src={`receipts/${file}`} caption={caption} alt={`Payment receipt, ${caption}`} group="receipts" sizes="(max-width: 860px) 30vw, 170px" />)}</div>
+        </div>
+      ))}
+      <p class="hint">This is a sample of the receipts we collected, not all of them. We covered names, account numbers and reference numbers for privacy. Tap one to see it up close.</p>
       <Needed id="payments" />
     </div>
-  </section>}
+  </section>
 </Base>
 <style>
+  .paid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 52px); padding: 26px 0; border-top: 1px solid var(--line); }
+  .paid h3 { margin: 0 0 6px; }
+  .paid p { margin: 0; }
+  .slips-in { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 14px; }
+  .slips-in :global(figure) { margin: 0; }
+  .slips-in :global(.shot) { display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); }
+  .slips-in :global(.shot img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+  @media (max-width: 860px) { .paid { grid-template-columns: minmax(0, 1fr); } .slips-in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
   .sheet { background: #fff; padding: clamp(18px, 3vw, 40px); box-shadow: 0 22px 40px -28px #0a1d3d; }
   .key { display: flex; gap: 24px; margin: 0 0 14px; }
   .key span::before { content: ''; display: inline-block; width: 16px; height: 16px; background: var(--navy); margin-right: 9px; vertical-align: -2px; }
