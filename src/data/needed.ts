@@ -27,8 +27,6 @@ export const needed: Needed[] = [
   { id: 'service-demo', page: '/services', who: 'Bradley', title: 'A clip of us at work', send: 'A 10 to 20 second video of one service being done. Send it as a file from Google Drive, because WhatsApp makes videos blurry.' },
   { id: 'service-reviews', page: '/services', who: 'Bradley', title: 'Feedback on each service', send: 'One real comment per service, with the date.', shape: 'quote', frames: ['Laptop cleaning', 'Printing', 'Slides and posters', 'Photo and video'], cover: true },
 
-  { id: 'permit', page: '/about', who: 'Kezia', title: 'Business licence or permit', send: 'A photo of the permit or the expo booth approval. If we never needed one, say so and why.' },
-
   { id: 'portfolio-kezia', page: '/team', who: 'Kezia', title: 'Kezia\'s portfolio', send: 'A view-only link.' },
   { id: 'portfolio-bradley', page: '/team', who: 'Bradley', title: 'Bradley\'s portfolio', send: 'A view-only link. The old one lets anyone edit it.' },
   { id: 'portfolio-caleb', page: '/team', who: 'Caleb', title: 'Caleb\'s portfolio', send: 'A view-only link. The old one lets anyone edit it.' },

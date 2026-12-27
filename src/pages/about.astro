@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Needed from '../components/Needed.astro';
+import Pic from '../components/Pic.astro';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
 import { img } from '../data/gallery';
@@ -72,7 +72,22 @@ const risks = [
         <p>The blue i does two jobs. It stands for Information Technology, and for "I am going to help you". It also locks the name into We.Do.IT, so the circle that backs each other backs you too.</p>
       </div>
     </div>
-    <div class="wrap"><Needed id="permit" slim /></div>
+  </section>
+
+  <section class="band pale" id="licence">
+    <div class="wrap duo mid">
+      <Pic src="photos/licence" caption="Our business licence. Student numbers and the signature are covered." sizes="(max-width: 860px) 92vw, 600px" />
+      <div>
+        <h2>Yes, we're licensed.</h2>
+        <p class="lead">Do.IT is a partnership licensed by UMS to offer IT services in Kota Kinabalu.</p>
+        <dl class="lic">
+          <div><dt>Issued by</dt><dd>Centre for Career Development and Entrepreneurship (CEDeC), UMS</dd></div>
+          <div><dt>Licence number</dt><dd>BK/CEDEC/26/1/APK/168</dd></div>
+          <div><dt>Valid until</dt><dd>21 February 2027</dd></div>
+          <div><dt>Fee</dt><dd>Free for one semester</dd></div>
+        </dl>
+      </div>
+    </div>
   </section>
 
   <section class="band" id="model">
@@ -91,6 +106,11 @@ const risks = [
   </section>
 </Base>
 <style>
+  .lic { margin: 0; }
+  .lic div { display: grid; grid-template-columns: 150px 1fr; gap: 4px 20px; padding: 12px 0; border-top: 2px dotted var(--blue); }
+  .lic dt { font-weight: 680; color: var(--blue); }
+  .lic dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
+  @media (max-width: 520px) { .lic div { grid-template-columns: minmax(0, 1fr); } }
   .round { border-radius: 5px; width: 100%; }
   .vals { margin: 0; }
   .vals div { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px 48px; align-items: center; padding: 22px 0; border-top: 2px dotted var(--blue); }

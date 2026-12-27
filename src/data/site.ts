@@ -29,6 +29,6 @@ export const nav = [
 
 export const footer = [
   { title: 'Services', items: [['Laptop cleaning', '/services#laptop'], ['Printing', '/services#printing'], ['Slides and posters', '/services#design'], ['Photo and video', '/services#media'], ['Order and prices', '/order'], ['APK Expo menu', '/services#expo']] },
-  { title: 'Company', items: [['About us', '/about'], ['The team', '/team'], ['Organisation chart', '/team#structure'], ['Business model', '/about#model'], ['What we learned', '/journey'], ["What's next", '/journey#next']] },
+  { title: 'Company', items: [['About us', '/about'], ['The team', '/team'], ['Organisation chart', '/team#structure'], ['Business licence', '/about#licence'], ['Business model', '/about#model'], ['What we learned', '/journey'], ["What's next", '/journey#next']] },
   { title: 'Performance', items: [['Marketing', '/marketing'], ['Achievements', '/achievements'], ['Finance', '/finance'], ['Posters', '/marketing#posters'], ['Records', '/finance#records'], ['Sources and credits', '/journey#sources']] },
 ];
