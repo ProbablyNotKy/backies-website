@@ -5,13 +5,13 @@ import Pic from '../components/Pic.astro';
 import Reel from '../components/Reel.astro';
 import Bars from '../components/Bars.astro';
 import { of } from '../data/gallery';
-import { team, salesTarget } from '../data/team';
+import { team, salesByJob, salesTarget } from '../data/team';
 import { instagramInteractions, instagramStats, instagramViews, platforms, posts, tiktokWeeks } from '../data/social';
 import { costs, income, netProfit, revenue, rm } from '../data/finance';
 const topTikToks = posts.filter((p) => p.views).sort((a, b) => b.views! - a.views!).slice(0, 6).map((p) => ({ label: p.title.replace(', one picture across three posts', ''), value: p.views!, show: String(p.views), href: p.tt, tip: `${p.title}: ${p.views} views` }));
 const objectives: [string, string, string, string, boolean][] = [
   ['Sell RM200 each', 'At least RM200 in sales for each member.', 'Everyone landed between RM202.72 and RM220.71.', 'Reached, 7 out of 7', true],
-  ['Sell RM1,400 together', 'Seven members at RM200 each.', `${rm(revenue)} in total, about 5% over.`, 'Reached', true],
+  ['Sell RM1,400 together', 'Seven members at RM200 each.', `${rm(revenue)} in total, RM77 over.`, 'Reached', true],
   ['Keep it affordable', 'Prices a student can pay.', 'Prints from RM0.15, slides from RM5, laptop cleaning from RM15. Customer ratings are still to come.', 'Partly shown', false],
   ['Make it convenient', 'One contact, with pickup and delivery.', 'One order page, free pickup at the UMS library and RM3 delivery. The number of deliveries is still to come.', 'Partly shown', false],
 ];
@@ -21,7 +21,7 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   <section class="band">
     <div class="wrap">
       <Bars label="Sales by member against the RM200 target" goal={salesTarget} goalLabel="The gold line marks the RM200 target. Hover over a bar to see profit."
-        rows={ranked.map((m) => ({ label: m.name, value: m.sales, show: rm(m.sales), href: `/team#${m.slug}`, tip: `${m.name}: sales ${rm(m.sales)}, costs ${rm(m.expenses)}, profit ${rm(m.profit)}` }))} />
+        rows={ranked.map((m) => ({ label: m.name, value: m.sales, show: rm(m.sales), href: `/team#${m.slug}`, tip: `${m.name}: ${rm(m.sales - m.expo)} from jobs, ${rm(m.expo)} from the expo, costs ${rm(m.expenses)}, profit ${rm(m.profit)}` }))} />
     </div>
   </section>
   <section class="band pale">
@@ -34,6 +34,10 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
       <div class="duo under">
         <div><strong>{rm(income.core - costs.monthly)} profit</strong><p>After supplies and petrol, 83% of what the services earned was ours to keep.</p></div>
         <div><strong>{rm(income.expo - costs.expo)} profit</strong><p>After coffee, cups, props and photo paper, the booth kept 72% of its sales, in one day.</p></div>
+      </div>
+      <div class="duo sold-most">
+        <div><h3>Laptop cleaning sold the most</h3><p>It brought in {rm(salesByJob[0].total)}, or 45% of our service sales. Printing earned RM90, but the ink and paper cost RM65, so next time we should print more or price it higher.</p></div>
+        <Bars label="Service sales by type" rows={salesByJob.map((j) => ({ label: j.name, value: j.total, show: rm(j.total), tip: `${j.name}: ${Math.round((j.total / income.core) * 100)}% of service sales` }))} />
       </div>
     </div>
   </section>
@@ -119,6 +123,8 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   </section>
 </Base>
 <style>
+  .sold-most { margin-top: clamp(36px, 5vw, 64px); align-items: center; }
+  .sold-most h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 10px; }
   .plan > div { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 210px; gap: 10px clamp(18px, 3vw, 44px); align-items: center; padding: 26px 0; border-top: 2px dotted var(--blue); }
   .plan h3 { font-size: clamp(1.5rem, 2.3vw, 2rem); }
   .plan b { color: var(--blue); }

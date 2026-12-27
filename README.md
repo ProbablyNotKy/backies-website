@@ -7,7 +7,7 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 | What | Where |
 |---|---|
 | Menu, footer and social links | `src/data/site.ts` |
-| Members, roles, sales, e-portfolio links | `src/data/team.ts` |
+| Members, roles, sales by type, e-portfolio links | `src/data/team.ts` |
 | Inside of each shoebox | `src/assets/boxes` (the box cut straight out of the member's poster in `src/assets/team`) |
 | Prices | `src/data/services.ts` (and `src/components/Calculator.astro` for the order page) |
 | Costs, capital, income (totals work themselves out) | `src/data/finance.ts` |

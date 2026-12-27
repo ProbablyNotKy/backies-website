@@ -44,9 +44,9 @@ export const needed: Needed[] = [
   { id: 'testimonials', page: '/achievements', who: 'Ashton', title: 'What customers said', send: 'Real comments, word for word. Ask if we may use their first name.', shape: 'quote', frames: ['Customer 1', 'Customer 2', 'Customer 3'], cover: true },
   { id: 'ratings', page: '/achievements', who: 'Ashton', title: 'Ratings and what they tell us', send: 'How many people answered, the average score for price, speed and quality, and one thing we changed because of it.' },
 
-  { id: 'capital', page: '/finance', who: 'Caleb', title: 'Two numbers to settle', send: 'Was the starting capital RM350 or RM400? Were total sales RM1,477.00 or RM1,483.49? This page uses the first of each.' },
   { id: 'split', page: '/finance', who: 'Caleb', title: 'How the profit was shared', send: 'The amount each of the seven members received, or the plan if it has not been shared yet.' },
   { id: 'payments', page: '/finance', who: 'Caleb', title: 'Proof of payment and bank transactions', send: 'One clear picture for each frame.', shape: 'receipt', frames: ['DuitNow QR payment', 'Bank transfer', 'Bank statement', 'Receipts for supplies'], cover: true },
+  { id: 'records', page: '/finance', who: 'Caleb', title: 'Updated portal screenshots', send: 'New exports of the two portal record tables and Kezia\'s dashboard. Their sales are different from the final financial report.', cover: true },
   { id: 'elbner-portal', page: '/finance', who: 'Elbner', title: 'Elbner\'s portal dashboard', send: 'A screenshot of the sales page, like the other six members sent.', cover: true },
 
   { id: 'outcomes', page: '/journey', who: 'Elbner', title: 'Did the fixes work?', send: 'One line for each fix on what changed after we tried it.' },

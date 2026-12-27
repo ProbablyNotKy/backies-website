@@ -4,7 +4,7 @@ import { needed, showUnfinished } from '../data/needed';
 import Face from '../components/Face.astro';
 import OrgChart from '../components/OrgChart.astro';
 import Shoebox from '../components/Shoebox.astro';
-import { team, type Member } from '../data/team';
+import { jobNames, team, type Job, type Member } from '../data/team';
 import { rm } from '../data/finance';
 
 const by = (s: string) => team.find((m) => m.slug === s) as Member;
@@ -79,7 +79,8 @@ const relay = [
             <p class="full">{m.full}</p>
             <ul>{m.duties.map((d) => <li>{d}</li>)}</ul>
             <p class="sold"><strong>{rm(m.sales)}</strong>in sales, past the RM200 target</p>
-            <p class="split">{rm(m.profit)} of that was profit, after {rm(m.expenses)} of shared costs. Sales include an equal share of the expo.</p>
+            <p class="split">{(Object.entries(m.jobs) as [Job, number][]).map(([j, v], i) => `${i ? jobNames[j].toLowerCase() : jobNames[j]} RM${v}`).join(', ')}, plus {rm(m.expo)} from the expo.</p>
+            <p class="split">{rm(m.profit)} of that was profit, after {rm(m.expenses)} of shared costs.</p>
             <div class="lesson"><h3>A lesson from the job</h3><p>{m.problem}</p><p><b>Now:</b> {m.solution.charAt(0).toLowerCase() + m.solution.slice(1)}</p></div>
             <p class="split more">{m.name}'s part of this website: {m.sections.map((x, i) => <>{i > 0 && ', '}<a href={x.href}>{x.label}</a></>)}</p>
             {m.portfolio && <div class="acts"><a class="btn" href={m.portfolio} target="_blank" rel="noopener">Open {m.name}'s e-portfolio</a></div>}

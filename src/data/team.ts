@@ -1,3 +1,6 @@
+export type Job = 'laptop' | 'design' | 'media' | 'printing' | 'delivery';
+export const jobNames: Record<Job, string> = { laptop: 'Laptop cleaning', design: 'Slides and posters', media: 'Photo and video', printing: 'Printing', delivery: 'Delivery' };
+
 export type Member = {
   slug: string;
   name: string;
@@ -5,6 +8,10 @@ export type Member = {
   letter: 'B' | 'A' | 'C' | 'K' | 'i' | 'E' | 'S';
   role: string;
   duties: string[];
+  /** Their own service sales by type (RM), from the group's financial report. */
+  jobs: Partial<Record<Job, number>>;
+  /** Their share of the RM509 expo sales. */
+  expo: number;
   sales: number;
   expenses: number;
   profit: number;
@@ -20,6 +27,7 @@ export const team: Member[] = [
     slug: 'bradley', name: 'Bradley', full: 'Bradley Benedict Touni', letter: 'B',
     role: 'Executive Secretary',
     duties: ['Keeps meeting minutes and action items', 'Files order logs in one shared folder'],
+    jobs: { laptop: 40, printing: 50, design: 40 }, expo: 72.72,
     sales: 202.72, expenses: 43.76, profit: 158.96,
     problem: 'Meeting minutes, order logs and action items went missing.',
     solution: 'Use standard templates and write a short note after every meeting, all kept in one shared folder.',
@@ -32,6 +40,7 @@ export const team: Member[] = [
     slug: 'ashton', name: 'Ashton', full: 'Ashton Au Jin Wei', letter: 'A',
     role: 'Assistant Manager',
     duties: ['Tracks tasks and steps in when the Manager is tied up', 'Answers customers on WhatsApp'],
+    jobs: { laptop: 90, media: 45 }, expo: 72.72,
     sales: 207.72, expenses: 43.76, profit: 163.96,
     problem: 'Nobody was overseeing the work when the Manager was tied up with coursework.',
     solution: 'Track every task, and step in through meetings to keep the work moving.',
@@ -42,6 +51,7 @@ export const team: Member[] = [
     slug: 'caleb', name: 'Caleb', full: 'Caleb Christinillus', letter: 'C',
     role: 'Finance and Accounting',
     duties: ['Records every sale, receipt and expense', 'Prepares the financial statements'],
+    jobs: { laptop: 90, design: 15, printing: 40 }, expo: 72.71,
     sales: 217.71, expenses: 43.76, profit: 173.95,
     problem: 'Jobs were at risk of being underpriced because consumables and petrol were not tracked.',
     solution: 'Log every transaction and receipt straight away, then reconcile the records every week.',
@@ -51,7 +61,8 @@ export const team: Member[] = [
     slug: 'kezia', name: 'Kezia', full: 'Kezia Amenda Kelly Bajarai', letter: 'K',
     role: 'Manager',
     duties: ['Leads the group and assigns work', 'Follows each order from request to delivery'],
-    sales: 212.21, expenses: 43.76, profit: 168.45,
+    jobs: { laptop: 100, design: 40 }, expo: 72.72,
+    sales: 212.72, expenses: 43.76, profit: 168.96,
     problem: 'Communication was scattered across chats, so handoffs between members were missed.',
     solution: 'Keep orders, deadlines and progress together in one shared workspace.',
     sections: [
@@ -63,6 +74,7 @@ export const team: Member[] = [
     slug: 'ian', name: 'Ian', full: 'Ian Kyle Clarence Gusti', letter: 'i',
     role: 'Logistics and Operations',
     duties: ['Prepares equipment and stock', 'Arranges pickup and delivery'],
+    jobs: { laptop: 120, delivery: 12 }, expo: 72.71,
     sales: 204.71, expenses: 43.75, profit: 160.96,
     problem: 'A camera could fail at the expo, or ink, paper and cleaning stock could run low.',
     solution: 'Check equipment before each event, carry spares and a power bank, keep an offline fallback, and set reorder levels.',
@@ -72,7 +84,8 @@ export const team: Member[] = [
     slug: 'elbner', name: 'Elbner', full: 'Elbner Mark Maluda', letter: 'E',
     role: 'Customer Service and Relations',
     duties: ['Answers customers and collects their briefs', 'Follows up after a job is done'],
-    sales: 217.71, expenses: 43.76, profit: 173.95,
+    jobs: { media: 48, design: 90 }, expo: 72.71,
+    sales: 210.71, expenses: 43.76, profit: 166.95,
     problem: 'Customers sent incomplete briefs or added details at the last minute, which meant doing work twice.',
     solution: 'Use a set of common questions and reply templates to collect the full brief before starting.',
     sections: [
@@ -84,6 +97,7 @@ export const team: Member[] = [
     slug: 'shanice', name: 'Shanice', full: 'Shanice Christianus', letter: 'S',
     role: 'Media and Publicity',
     duties: ['Designs posters and videos', 'Runs our Instagram and TikTok'],
+    jobs: { design: 120, media: 28 }, expo: 72.71,
     sales: 220.71, expenses: 43.74, profit: 176.97,
     problem: 'Instructions for posters were unclear, so designs had to be redone.',
     solution: 'Agree on one fixed set of instructions before starting a design.',
@@ -96,3 +110,8 @@ export const salesTarget = 200;
 
 const posters = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.webp', { eager: true });
 export const posterOf = (slug: string) => posters[`../assets/team/${slug}.webp`].default;
+
+/** Service sales by type, added up from every member. Biggest first. */
+export const salesByJob = (Object.keys(jobNames) as Job[])
+  .map((job) => ({ job, name: jobNames[job], total: team.reduce((t, m) => t + (m.jobs[job] ?? 0), 0) }))
+  .sort((a, b) => b.total - a.total);
