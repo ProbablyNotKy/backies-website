@@ -126,8 +126,16 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
   </section>
   <section class="band pale" id="records">
     <div class="wrap intro"><h2>The records behind it</h2><p class="lead">Go-eCommerce portal dashboards and our own sheets. Scroll sideways, and tap one to read it.</p></div>
+    <div class="wrap portal">
+      <Pic src="screens/portal-team" caption="The team's Go-eCommerce dashboard. The monthly side shows December only." group="finance" sizes="(max-width: 860px) 92vw, 700px" />
+      <div>
+        <h3>The portal agrees with our books</h3>
+        <dl><div><dt>Sales</dt><dd>{rm(revenue)}</dd></div><div><dt>Expenses</dt><dd>{rm(expenses)}</dd></div><div><dt>Profit</dt><dd>{rm(netProfit)}</dd></div></dl>
+        <p>The 28 transactions we logged add up to the same totals: {rm(income.core)} from our services and {rm(income.expo)} from the expo.</p>
+      </div>
+    </div>
     <Reel shots={of('finance')} label="Sales and finance records" />
-    <div class="wrap"><Needed id="records" slim /><Needed id="elbner-portal" slim /></div>
+    <div class="wrap"><Needed id="elbner-portal" slim /></div>
   </section>
   <section class="band" id="payments">
     <div class="wrap">
@@ -143,6 +151,14 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
   </section>
 </Base>
 <style>
+  .portal { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(26px, 4.4vw, 64px); align-items: center; margin-bottom: clamp(40px, 5vw, 68px); }
+  .portal :global(figure) { margin: 0; }
+  .portal h3 { font-size: clamp(1.6rem, 2.8vw, 2.4rem); }
+  .portal dl { margin: 20px 0; }
+  .portal dl div { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; padding: 12px 0; border-top: 2px solid var(--sky); }
+  .portal dt { font-weight: 650; }
+  .portal dd { margin: 0; color: var(--navy); font-weight: 780; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-stretch: 112%; }
+  @media (max-width: 860px) { .portal { grid-template-columns: minmax(0, 1fr); } }
   .paid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 52px); padding: 26px 0; border-top: 1px solid var(--line); }
   .paid h3 { margin: 0 0 6px; }
   .paid p { margin: 0; }

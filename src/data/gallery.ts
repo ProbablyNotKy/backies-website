@@ -26,7 +26,7 @@ export const shots: Shot[] = [
     ['photobooth-shot', 'A test shot against the newspaper backdrop'], ['prep-newspaper', 'Making the newspaper backdrop'], ['supplies-shopping', 'Buying supplies for the expo'],
   ]),
   ...p('finance', 'screens', [
-    ['portal-records-1', 'Go-eCommerce portal records'], ['portal-records-2', 'Go-eCommerce portal records'],
+    ['portal-records-1', 'Every transaction in the portal, page 1'], ['portal-records-2', 'Every transaction in the portal, page 2'],
     ['portal-ashton', 'Ashton, portal dashboard'], ['portal-bradley', 'Bradley, portal dashboard'], ['portal-caleb', 'Caleb, portal dashboard'],
     ['portal-ian', 'Ian, portal dashboard'], ['portal-kezia', 'Kezia, portal dashboard'], ['portal-shanice', 'Shanice, portal dashboard'],
     ['price-table', 'Product and service price table'], ['sheet-2', 'Expense records'], ['sheet-3', 'Balance sheet'],
