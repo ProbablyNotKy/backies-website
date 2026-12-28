@@ -19,6 +19,8 @@ export type Member = {
   profit: number;
   problem: string;
   solution: string;
+  /** What changed after the fix, from the group's own notes. */
+  worked: string;
   sections: { label: string; href: string }[];
   portfolio?: string;
 };
@@ -33,6 +35,7 @@ export const team: Member[] = [
     sales: 202.72, monthly: 23.43, expenses: 43.76, profit: 158.96,
     problem: 'Meeting minutes, order logs and action items went missing.',
     solution: 'Use standard templates and write a short note after every meeting, all kept in one shared folder.',
+    worked: 'Quick notes after each meeting and order logs in a shared folder meant nobody had to scroll through old messages to remember what we agreed on.',
     sections: [
       { label: 'Services', href: '/services' },
       { label: 'Conclusion', href: '/journey#conclusion' },
@@ -47,6 +50,7 @@ export const team: Member[] = [
     sales: 207.72, monthly: 23.43, expenses: 43.76, profit: 163.96,
     problem: 'Nobody was overseeing the work when the Manager was tied up with coursework.',
     solution: 'Track every task, and step in through meetings to keep the work moving.',
+    worked: 'Tracking tasks and setting short check-ins kept the work moving, even when other responsibilities piled up on the Manager.',
     sections: [{ label: 'Achievements', href: '/achievements' }],
     portfolio: 'https://sea-turtle-8rzd1w.my.canva.site/',
   },
@@ -58,6 +62,7 @@ export const team: Member[] = [
     sales: 217.71, monthly: 23.43, expenses: 43.76, profit: 173.95,
     problem: 'Jobs were at risk of being underpriced because consumables and petrol were not tracked.',
     solution: 'Log every transaction and receipt straight away, then reconcile the records every week.',
+    worked: 'Logging receipts straight away, including ink, thermal paste and petrol, and checking them weekly kept our real costs visible.',
     sections: [{ label: 'Finance', href: '/finance' }],
     portfolio: 'https://kinabalu-ums.my.canva.site/portfolio-caleb',
   },
@@ -69,6 +74,7 @@ export const team: Member[] = [
     sales: 212.72, monthly: 23.43, expenses: 43.76, profit: 168.96,
     problem: 'Communication was scattered across chats, so handoffs between members were missed.',
     solution: 'Keep orders, deadlines and progress together in one shared workspace.',
+    worked: 'One shared workspace for orders, deadlines and progress cut down on missed handoffs and on chasing updates across chats.',
     sections: [
       { label: 'About', href: '/about' },
       { label: 'Promotions', href: '/marketing#promotions' },
@@ -83,6 +89,7 @@ export const team: Member[] = [
     sales: 204.71, monthly: 23.42, expenses: 43.75, profit: 160.96,
     problem: 'A camera could fail at the expo, or ink, paper and cleaning stock could run low.',
     solution: 'Check equipment before each event, carry spares and a power bank, keep an offline fallback, and set reorder levels.',
+    worked: 'Checking equipment beforehand and packing spares, a power bank and restocks made expo day run smoothly.',
     sections: [{ label: "What's next", href: '/journey#next' }],
     portfolio: 'https://giraffe-ltpnmg.my.canva.site/',
   },
@@ -94,6 +101,7 @@ export const team: Member[] = [
     sales: 210.71, monthly: 23.42, expenses: 43.75, profit: 166.96,
     problem: 'Customers sent incomplete briefs or added details at the last minute, which meant doing work twice.',
     solution: 'Use a set of common questions and reply templates to collect the full brief before starting.',
+    worked: 'Asking the same questions upfront got us full briefs before we started, with less back-and-forth and less last-minute rework.',
     sections: [
       { label: 'Problems and fixes', href: '/journey' },
     ],
@@ -107,6 +115,7 @@ export const team: Member[] = [
     sales: 220.71, monthly: 23.42, expenses: 43.74, profit: 176.97,
     problem: 'Instructions for posters were unclear, so designs had to be redone.',
     solution: 'Agree on one fixed set of instructions before starting a design.',
+    worked: 'Locking in one fixed poster brief before designing stopped unnecessary redos and got promos out faster.',
     sections: [{ label: 'Social media', href: '/marketing#social' }],
     portfolio: 'https://canva.link/vsghtccximvyncu',
   },

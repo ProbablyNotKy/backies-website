@@ -26,5 +26,4 @@ export const needed: Needed[] = [
   { id: 'ratings', page: '/achievements', who: 'Ashton', title: 'Ratings', send: 'The form results behind the 4.8 out of 5 from 32 answers, so the score has proof beside it.' },
   { id: 'records', page: '/finance', who: 'Caleb', title: 'Updated portal record tables', send: 'New exports of the two portal record tables. Their sales are different from the final financial report.', cover: true },
   { id: 'elbner-portal', page: '/finance', who: 'Elbner', title: 'Elbner\'s portal dashboard', send: 'A screenshot of the sales page, like the other six members sent.', cover: true },
-  { id: 'outcomes', page: '/journey', who: 'Elbner', title: 'Did the fixes work?', send: 'One line for each fix on what changed after we tried it.' },
 ];

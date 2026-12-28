@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Needed from '../components/Needed.astro';
 import Face from '../components/Face.astro';
 import { byRole } from '../data/team';
 import { expenses, revenue, rm } from '../data/finance';
@@ -28,9 +27,8 @@ const refs = [
   <section class="band">
     <div class="wrap">
       {byRole.map((m) => (
-        <div class="pair"><a href={`/team#${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.role}</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p></div></div>
+        <div class="pair"><a href={`/team#${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.role}</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p><b class="did">What changed</b><p>{m.worked}</p></div></div>
       ))}
-      <Needed id="outcomes" slim />
     </div>
   </section>
   <section class="band stars">
@@ -68,6 +66,7 @@ const refs = [
   .pair + .pair { border-top: 1px solid var(--line); }
   .pair h3 { font-size: clamp(1.35rem, 2.1vw, 1.8rem); }
   .pair b { display: block; color: var(--blue); margin-bottom: 6px; }
+  .fix .did { margin-top: 18px; color: var(--maroon); }
   .fix { background: var(--pale); padding: 22px 26px; border-left: 7px solid var(--cyan); }
   .fix p { margin: 0; font-size: 1.15rem; line-height: 1.45; }
   .plans { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(24px, 4vw, 56px); }
