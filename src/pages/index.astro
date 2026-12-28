@@ -66,6 +66,11 @@ import { img, of } from '../data/gallery';
     <Reel shots={of('photos').slice(0, 8)} label="Photos from expo day" />
   </section>
 
+  <section class="band reelroom" id="full-film">
+    <div class="wrap intro"><h2>Slice of Life, the full film</h2></div>
+    <div class="cinema"><Film name="slice" label="Slice of Life, the full film" ratio="16 / 9" sound /></div>
+  </section>
+
   <section class="band proof">
     <div class="wrap">
       <p>We spent RM306, sold RM1,477, and every one of us beat our sales target.</p>
@@ -88,6 +93,8 @@ import { img, of } from '../data/gallery';
   .trailer :global(.ctl) { padding-inline: clamp(18px, 3.5vw, 48px); }
 
   .reelroom { background: #000; color: #fff; }
+  .cinema { max-width: 1240px; margin-inline: auto; }
+  .cinema :global(.film) { background: #000; }
   .reelroom :global(h2) { color: #fff; }
 
   .steps { background: var(--pale); }

@@ -1,0 +1,20 @@
+---
+import Carousel from './Carousel.astro';
+import { quotes } from '../data/quotes';
+/** Customer comments, one large card each. `only` picks which ones to show. */
+interface Props { only?: string[] }
+const { only } = Astro.props;
+const list = only ? quotes.filter((q) => only.includes(q.id)) : quotes;
+---
+<Carousel label="Customer comments" w="min(88%, 700px)" inset>
+  {list.map((q, i) => <li class:list={['quote', ['a', 'b', 'c', 'd'][i % 4]]}><blockquote><p>"{q.text}"</p><footer>{q.who}{q.said && ` In their words: "${q.said}"`}</footer></blockquote></li>)}
+</Carousel>
+<style>
+  .quote { display: flex; }
+  blockquote { margin: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 310px; padding: clamp(24px, 3.4vw, 46px); background: var(--maroon); color: #fff; }
+  .b blockquote { background: var(--navy); }
+  .c blockquote { background: var(--gold); color: var(--maroon); }
+  .d blockquote { background: var(--blue); }
+  p { font-size: clamp(1.65rem, 3vw, 2.6rem); font-weight: 760; font-stretch: 114%; letter-spacing: -0.02em; line-height: 1.14; margin: 0 0 26px; }
+  footer { line-height: 1.45; }
+</style>

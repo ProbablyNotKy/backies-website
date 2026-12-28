@@ -32,16 +32,16 @@ const risks = [
   ['The internet drops at the booth', 'We bring a hotspot, write orders on paper and take cash.'],
 ];
 ---
-<Base title="About" heading="We're just 7 besties who had an idea and ran with it." lead="We study computing at UMS, and we thought getting tech help should be easier." pics={["photos/prep-newspaper", "team/ian", "photos/team-booth-sign"]}>
+<Base title="About" heading="We're just 7 besties who had an idea and ran with it." lead="We study computing at UMS, and we thought getting tech help should be easier." big pics={["photos/team-booth-wheel", "prep/test-3", "photos/expo-dalgona"]}>
   <section class="band">
-    <div class="wrap duo mid">
+    <div class="wrap duo mid mess">
       <div>
         <h2>It started with a mess.</h2>
         <p class="lead">Laptop acting up? One person for that. Need prints? Another. A poster by Friday? Good luck.</p>
         <p>We're from the Faculty of Computing and Informatics, and we saw how messy it was to hunt down a different person for every small tech job. So we put laptop cleaning, printing, design and editing in one place and called the service Do.IT.</p>
         <p>We want to be the first place UMS students and staff turn to for affordable, reliable tech help.</p>
       </div>
-      <Image class="round" src={img('photos/photobooth-shot')} alt="Three of the team posing in front of the newspaper backdrop" widths={[560, 1000]} sizes="(max-width: 860px) 90vw, 580px" />
+      <Image class="round" src={img('photos/expo-photobooth')} alt="Three people laughing in our newspaper photo booth" widths={[640, 1276]} sizes="(max-width: 860px) 92vw, 740px" />
     </div>
   </section>
 
@@ -112,6 +112,7 @@ const risks = [
   .lic dd { margin: 0; min-width: 0; overflow-wrap: anywhere; }
   @media (max-width: 520px) { .lic div { grid-template-columns: minmax(0, 1fr); } }
   .round { border-radius: 5px; width: 100%; }
+  @media (min-width: 861px) { .mess { grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr); } }
   .vals { margin: 0; }
   .vals div { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px 48px; align-items: center; padding: 22px 0; border-top: 2px dotted var(--blue); }
   .vals dt { font-size: clamp(2.5rem, 7.4vw, 6rem); font-weight: 800; font-stretch: 120%; letter-spacing: -0.05em; line-height: 1; color: var(--maroon); }

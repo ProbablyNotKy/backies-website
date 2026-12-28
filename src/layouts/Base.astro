@@ -15,10 +15,12 @@ interface Props {
   lead?: string;
   /** Up to three pictures to fan out beside the headline. */
   pics?: string[];
+  /** Shows `pics` as a large collage, first one biggest, instead of three small prints. */
+  big?: boolean;
   /** Leave out the closing call to order. */
   plain?: boolean;
 }
-const { title, description, heading, lead, pics, plain } = Astro.props;
+const { title, description, heading, lead, pics, big, plain } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 ---
 <!doctype html>
@@ -49,10 +51,10 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <main id="main">
       {heading && (
         <div class="head">
-          <div class:list={['wrap', { fan: pics }]}>
+          <div class:list={['wrap', { fan: pics, big }]}>
             <div><h1>{heading}</h1>{pics && <p class="lead">{lead}</p>}</div>
             {pics
-              ? <div class="cards3" aria-hidden="true">{pics.map((p) => <Image src={img(p)} alt="" width={420} loading="eager" />)}</div>
+              ? <div class={big ? 'collage' : 'cards3'} aria-hidden="true">{pics.map((p, i) => <Image src={img(p)} alt="" width={big && !i ? Math.min(img(p).width, 1080) : big ? 720 : 420} loading="eager" />)}</div>
               : <p class="lead">{lead}</p>}
           </div>
         </div>

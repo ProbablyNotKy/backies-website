@@ -1,10 +1,11 @@
 ---
 /** What went out each week of the campaign. A week with no pictures had no posts. */
 import { Image } from 'astro:assets';
+import Carousel from './Carousel.astro';
 import { img } from '../data/gallery';
 import { weeks } from '../data/social';
 ---
-<ol class="weeks">
+<Carousel label="The eight weeks" w="clamp(240px, 25vw, 310px)">
   {weeks.map((w) => (
     <li class:list={{ gap: !w.pics.length }}>
       <div class="pics">{w.pics.map((p) => <Image src={img(p)} alt="" width={260} />)}{!w.pics.length && <span>No posts</span>}</div>
@@ -13,10 +14,8 @@ import { weeks } from '../data/social';
       <p>{w.did}</p>
     </li>
   ))}
-</ol>
+</Carousel>
 <style>
-  .weeks { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 40px clamp(16px, 2.2vw, 30px); }
-  li { margin: 0; }
   .pics { height: clamp(190px, 20vw, 250px); display: flex; background: var(--blue); padding: 14px; gap: 10px; justify-content: center; align-items: center; margin-bottom: 14px; overflow: hidden; }
   .pics :global(img) { min-width: 0; flex: 0 1 auto; height: 100%; width: auto; object-fit: cover; box-shadow: 0 12px 20px -12px #000; }
   .pics :global(img:only-child) { max-width: 82%; }
@@ -25,5 +24,4 @@ import { weeks } from '../data/social';
   h3 { font-size: 1.6rem; }
   b { color: var(--blue); font-weight: 650; }
   p { margin: 6px 0 0; }
-  @media (max-width: 860px) { .weeks { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 30px 14px; } .pics { padding: 9px; gap: 6px; } }
 </style>

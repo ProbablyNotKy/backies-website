@@ -80,6 +80,10 @@ h3 { font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; }
 .cards3 img:nth-child(1) { rotate: -7deg; margin-right: -9%; translate: 0 10px; }
 .cards3 img:nth-child(2) { z-index: 1; }
 .cards3 img:nth-child(3) { rotate: 7deg; margin-left: -9%; translate: 0 10px; }
+.head .big { grid-template-columns: 1fr 1.35fr; }
+.collage { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+.collage img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border: 8px solid #fff; box-shadow: 0 20px 36px -16px #0a1d3d; }
+.collage img:first-child { grid-column: 1 / -1; aspect-ratio: 16 / 10; object-position: 50% 70%; }
 .head::after { content: ''; display: block; height: 14px; background: var(--stripes); }
 
 /* A photo or video on white paper, slightly crooked, like the posters */

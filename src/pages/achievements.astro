@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
-import Pic from '../components/Pic.astro';
 import Reel from '../components/Reel.astro';
+import Quotes from '../components/Quotes.astro';
 import Bars from '../components/Bars.astro';
 import { of } from '../data/gallery';
 import { team, salesByJob, salesTarget } from '../data/team';
@@ -18,7 +18,7 @@ const objectives: [string, string, string, string, boolean][] = [
 ];
 const ranked = [...team].sort((a, b) => b.sales - a.sales);
 ---
-<Base title="Achievements" heading="Seven targets. Seven hits." lead="We each aimed for at least RM200 in sales. Nobody missed." pics={["posters/thank-you-1", "photos/team-booth-wheel", "posters/thank-you-2"]}>
+<Base title="Achievements" heading="Seven targets. Seven hits." lead="We each aimed for at least RM200 in sales. Nobody missed." pics={["customers/c04", "photos/team-booth-wheel", "customers/c17"]}>
   <section class="band">
     <div class="wrap">
       <Bars label="Sales by member against the RM200 target" goal={salesTarget} goalLabel="The gold line marks the RM200 target. Hover over a bar to see profit."
@@ -115,25 +115,15 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   <section class="band" id="feedback">
     <div class="wrap">
       <div class="intro"><h2>What our customers say</h2><p class="lead">In their own words, straight from our chats.</p></div>
-      <div class="said">
-        <blockquote><p>"Next time I have a poster task, I'll hire you again."</p><footer>A poster customer. In their words: "Nanti kalau ada task poster lagi saya hire service dari kamu la ya."</footer></blockquote>
-        <blockquote><p>"Crazyyyy. It's OK now? No more lag?"</p><footer>A laptop customer. In their words: "Ok juga? no lag2 sdh?"</footer></blockquote>
-        <blockquote class="wide"><p>"Very fast service, follows instructions, very friendly. 10/10 would recommend."</p><footer>A video editing customer.</footer></blockquote>
-      </div>
+      <Quotes />
       <p class="more"><a href="/marketing#messages">Read the chats</a></p>
-      <div class="row three"><Pic src="posters/thank-you-1" caption="Thanks for stopping by" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="posters/thank-you-2" caption="Coffee run, sorted" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Our kind of customer" sizes="(max-width: 860px) 45vw, 400px" /></div>
     </div>
+    <div class="wrap intro" id="customers"><h2>The faces behind the orders</h2><p class="lead">Customers who stopped by booth D20 on expo day.</p></div>
+    <Reel shots={of('customers')} label="Customers at our booth" tall bare />
   </section>
 </Base>
 <style>
-  .said { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(18px, 3vw, 40px); }
-  .said blockquote { margin: 0; background: var(--maroon); color: #fff; padding: clamp(24px, 3.6vw, 48px); display: flex; flex-direction: column; justify-content: space-between; }
-  .said blockquote + blockquote { background: var(--navy); }
-  .said blockquote + blockquote.wide { grid-column: 1 / -1; background: var(--gold); color: var(--maroon); }
-  .said p { font-size: clamp(1.7rem, 3.2vw, 2.8rem); font-weight: 760; font-stretch: 114%; letter-spacing: -0.02em; line-height: 1.14; margin: 0 0 26px; }
-  .said footer { line-height: 1.45; }
-  .more { margin: 20px 0 40px; font-weight: 650; }
-  @media (max-width: 860px) { .said { grid-template-columns: minmax(0, 1fr); } }
+  .more { margin: 20px 0 clamp(48px, 6vw, 80px); font-weight: 650; }
   .sold-most { margin-top: clamp(36px, 5vw, 64px); align-items: center; }
   .sold-most h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 10px; }
   .plan > div { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 210px; gap: 10px clamp(18px, 3vw, 44px); align-items: center; padding: 26px 0; border-top: 2px dotted var(--blue); }
@@ -173,6 +163,5 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   .goals > div { padding: 22px 0; border-top: 1px solid var(--line); }
   .goals > div:first-child { border: 0; padding-top: 4px; }
   .goals p { margin: 6px 0 0; }
-  .row :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
   @media (max-width: 860px) { .stats { grid-template-columns: 1fr 1fr; } .rates { grid-template-columns: 1fr; }  .split div { padding: 18px 12px; } .split strong { font-size: 1.1rem; } }
 </style>

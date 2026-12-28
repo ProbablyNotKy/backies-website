@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
-import Needed from '../components/Needed.astro';
+import Carousel from '../components/Carousel.astro';
 import PrizeWheel from '../components/PrizeWheel.astro';
 import Weeks from '../components/Weeks.astro';
 import Pic from '../components/Pic.astro';
@@ -52,25 +52,25 @@ const kinds = [
   </section>
 
   <section class="band story">
-    <div class="wrap intro"><h2>The campaign, post by post</h2><p class="lead">Scroll sideways to see how it unfolded, from hello to thank you.</p></div>
-    <ol class="reel" tabindex="0" aria-label="Campaign timeline">
+    <div class="wrap intro"><h2>The campaign, post by post</h2><p class="lead">Swipe through to see how it unfolded, from hello to thank you.</p></div>
+    <div class="reel"><Carousel label="Campaign timeline" w="clamp(230px, 23vw, 292px)">
       {campaign.map(([src, when, t, d]) => <li><Pic src={src} caption={t} sizes="300px" /><span>{when}</span><h3>{t}</h3><p>{d}</p></li>)}
-    </ol>
+    </Carousel></div>
   </section>
 
   <section class="band pale" id="schedule">
     <div class="wrap">
       <div class="intro"><h2>Eight weeks, week by week</h2><p class="lead">Teach people who we are, show the prices, then build up to the expo. It all went out on Instagram, with the expo posts on TikTok too.</p></div>
-      <Weeks />
     </div>
+    <Weeks />
   </section>
 
   <section class="band" id="messages">
     <div class="wrap">
       <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us. These are real chats, with names covered.</p></div>
-      <div class="talk">
-        {chats.map(([src, t, d]) => <div><Pic src={`chats/${src}`} caption={t} sizes="(max-width: 860px) 75vw, 300px" /><p>{d}</p></div>)}
-      </div>
+      <div class="talk"><Carousel label="Customer chats" w="min(76vw, 320px)" gap="30px" inset>
+        {chats.map(([src, t, d]) => <li><Pic src={`chats/${src}`} caption={t} sizes="320px" /><p>{d}</p></li>)}
+      </Carousel></div>
     </div>
   </section>
 
@@ -97,7 +97,10 @@ const kinds = [
       <div class="rule"><h3>Expo day discounts</h3><strong>RM12</strong><p>Spend at least this much, spin the wheel, and get what it lands on. Only on 8 December 2026.</p></div>
       <ul>{discounts.map(([n, what]) => <li><b>{n}</b><span>{what}</span></li>)}</ul>
     </div>
-    <div class="wrap"><Needed id="campus" /></div>
+    <div class="wrap duo mid met" id="campus">
+      <div><h2>And in person, around campus</h2><p class="lead">Posts only go so far, so we promoted Do.IT in person too.</p></div>
+      <Pic src="photos/campus-chat" caption="Meeting people in person" sizes="(max-width: 860px) 92vw, 520px" />
+    </div>
   </section>
 
   <section class="band" id="social">
@@ -125,13 +128,13 @@ const kinds = [
   </section>
 </Base>
 <style>
-  .talk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
   .talk :global(figure) { margin: 0; }
   .talk :global(.shot) { display: block; width: 100%; height: 420px; overflow: hidden; background: #0d0f12; border-radius: 22px; border: 8px solid #26141a; }
   .talk :global(.shot img) { width: 100%; height: 100%; object-fit: contain; }
   .talk :global(figcaption) { color: var(--maroon); font-weight: 760; font-size: 1.3rem; font-stretch: 110%; line-height: 1.2; margin-top: 16px; }
   .talk p { margin: 6px 0 0; }
-  @media (max-width: 860px) { .talk { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 16px; } .talk > div { flex: 0 0 76%; scroll-snap-align: start; } }
+  .met { margin-top: clamp(56px, 7vw, 96px); }
+  .met :global(img) { max-height: 620px; object-fit: cover; object-position: 50% 30%; }
   .deal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); background: #fff; box-shadow: 0 22px 40px -28px #0a1d3d; }
   .rule { background: var(--maroon); color: #fff; padding: clamp(22px, 3vw, 38px); }
   .rule h3 { color: #fff; }
@@ -142,8 +145,6 @@ const kinds = [
   .deal li b { display: block; font-size: clamp(1.4rem, 2.4vw, 2rem); font-weight: 780; font-stretch: 116%; letter-spacing: -0.02em; color: var(--blue); line-height: 1.15; }
   @media (max-width: 860px) { .deal { grid-template-columns: minmax(0, 1fr); } .deal ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
   .story { overflow: hidden; }
-  .reel { list-style: none; margin: 0; max-width: none; display: flex; gap: 26px; overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-inline: max(3.5vw, calc((100vw - 1240px) / 2)); padding: 0 max(clamp(18px, 3.5vw, 48px), calc((100vw - 1240px) / 2)) 22px; scrollbar-color: var(--blue) var(--pale); }
-  .reel li { flex: 0 0 clamp(230px, 23vw, 292px); margin: 0; scroll-snap-align: start; }
   .reel :global(figcaption) { display: none; }
   .reel :global(img) { aspect-ratio: 4 / 5; object-fit: cover; }
   .reel span { display: block; color: var(--soft); margin-top: 16px; }

@@ -40,7 +40,6 @@ export const team: Member[] = [
       { label: 'Services', href: '/services' },
       { label: 'Conclusion', href: '/journey#conclusion' },
     ],
-    portfolio: 'https://ibex-q24wrv.my.canva.site/',
   },
   {
     slug: 'ashton', name: 'Ashton', full: 'Ashton Au Jin Wei', letter: 'A',
@@ -52,7 +51,6 @@ export const team: Member[] = [
     solution: 'Track every task, and step in through meetings to keep the work moving.',
     worked: 'Tracking tasks and setting short check-ins kept the work moving, even when other responsibilities piled up on the Manager.',
     sections: [{ label: 'Achievements', href: '/achievements' }],
-    portfolio: 'https://sea-turtle-8rzd1w.my.canva.site/',
   },
   {
     slug: 'caleb', name: 'Caleb', full: 'Caleb Christinillus', letter: 'C',
@@ -64,7 +62,6 @@ export const team: Member[] = [
     solution: 'Log every transaction and receipt straight away, then reconcile the records every week.',
     worked: 'Logging receipts straight away, including ink, thermal paste and petrol, and checking them weekly kept our real costs visible.',
     sections: [{ label: 'Finance', href: '/finance' }],
-    portfolio: 'https://kinabalu-ums.my.canva.site/portfolio-caleb',
   },
   {
     slug: 'kezia', name: 'Kezia', full: 'Kezia Amenda Kelly Bajarai', letter: 'K',
@@ -91,7 +88,6 @@ export const team: Member[] = [
     solution: 'Check equipment before each event, carry spares and a power bank, keep an offline fallback, and set reorder levels.',
     worked: 'Checking equipment beforehand and packing spares, a power bank and restocks made expo day run smoothly.',
     sections: [{ label: "What's next", href: '/journey#next' }],
-    portfolio: 'https://giraffe-ltpnmg.my.canva.site/',
   },
   {
     slug: 'elbner', name: 'Elbner', full: 'Elbner Mark Maluda', letter: 'E',

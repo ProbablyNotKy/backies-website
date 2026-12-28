@@ -1,0 +1,77 @@
+---
+/**
+ * Slides in a row. Swipe, scroll, use the arrow keys or press the two buttons. Put one <li> per slide inside.
+ * `w` is the width of a slide (leave it out to let each slide keep its own width). `inset` keeps it inside its column.
+ */
+interface Props { label: string; w?: string; inset?: boolean; gap?: string }
+const { label, w = 'auto', inset, gap = '22px' } = Astro.props;
+---
+<div class:list={['car', { inset }]} data-car role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--gap': gap }}>
+  <ul tabindex="0" aria-label={label}><slot /></ul>
+  <div class="ctl">
+    <span class="bar" aria-hidden="true"><i></i></span>
+    <span class="n" aria-live="polite"></span>
+    <button type="button" data-step="-1" aria-label={`Previous: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
+    <button type="button" data-step="1" aria-label={`Next: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
+  </div>
+</div>
+<style>
+  .car { --edge: max(clamp(18px, 3.5vw, 48px), calc((100vw - 1240px) / 2)); min-width: 0; }
+  .inset { --edge: 0px; }
+  ul { list-style: none; margin: 0; max-width: none; display: flex; gap: var(--gap); overflow-x: auto; padding: 6px var(--edge) 10px; scroll-snap-type: x mandatory; scroll-padding-inline: var(--edge); scrollbar-width: none; }
+  ul::-webkit-scrollbar { display: none; }
+  ul > :global(li) { flex: 0 0 var(--w); min-width: 0; margin: 0; scroll-snap-align: start; }
+  .ctl { display: flex; align-items: center; gap: 10px; padding: 14px var(--edge) 0; }
+  .bar { flex: 1; height: 4px; background: color-mix(in srgb, currentColor 22%, transparent); }
+  .bar i { display: block; height: 100%; width: var(--part, 20%); margin-left: var(--from, 0%); background: currentColor; }
+  .n { min-width: 78px; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; margin-right: 8px; }
+  button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--maroon); color: #fff; cursor: pointer; }
+  button:hover { background: var(--navy); }
+  button:disabled { opacity: 0.35; cursor: default; background: var(--maroon); }
+  :global(.navy) button, :global(.reelroom) button { background: var(--gold); color: var(--maroon); }
+  svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .all .ctl { display: none; }
+</style>
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  document.querySelectorAll<HTMLElement>('[data-car]').forEach((car) => {
+    const row = car.querySelector('ul')!;
+    const slides = [...row.children] as HTMLElement[];
+    const [back, next] = car.querySelectorAll<HTMLButtonElement>('[data-step]');
+    const count = car.querySelector('.n')!;
+    const pad = () => parseFloat(getComputedStyle(row).paddingLeft);
+    const at = (i: number) => slides[i].offsetLeft - slides[0].offsetLeft;
+    const max = () => row.scrollWidth - row.clientWidth;
+    /** The slides that are fully in view, as [first, last]. */
+    const seen = () => {
+      const from = row.scrollLeft - 4;
+      const to = row.scrollLeft + row.clientWidth - 2 * pad() + 4;
+      const first = Math.max(0, slides.findIndex((_, i) => at(i) >= from));
+      const last = slides.findLastIndex((s, i) => at(i) + s.offsetWidth <= to);
+      return [first, Math.max(first, max() - row.scrollLeft < 4 ? slides.length - 1 : last)];
+    };
+    const draw = () => {
+      const [a, b] = seen();
+      car.classList.toggle('all', max() < 4);
+      count.textContent = a === b ? `${a + 1} of ${slides.length}` : `${a + 1} to ${b + 1} of ${slides.length}`;
+      back.disabled = row.scrollLeft < 4;
+      next.disabled = max() - row.scrollLeft < 4;
+      car.style.setProperty('--part', `${(row.clientWidth / row.scrollWidth) * 100}%`);
+      car.style.setProperty('--from', `${(row.scrollLeft / row.scrollWidth) * 100}%`);
+    };
+    const go = (left: number) => row.scrollTo({ left, behavior: calm ? 'instant' : 'smooth' });
+    next.addEventListener('click', () => { const [, b] = seen(); go(at(Math.min(slides.length - 1, b + 1))); });
+    back.addEventListener('click', () => {
+      const [a] = seen();
+      const room = row.clientWidth - 2 * pad();
+      let i = Math.max(0, a - 1);
+      while (i > 0 && at(a) - at(i - 1) <= room) i--;
+      go(at(i));
+    });
+    let tick = 0;
+    row.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(draw); }, { passive: true });
+    new ResizeObserver(draw).observe(row);
+    row.querySelectorAll('img').forEach((i) => i.complete || i.addEventListener('load', draw, { once: true }));
+    draw();
+  });
+</script>

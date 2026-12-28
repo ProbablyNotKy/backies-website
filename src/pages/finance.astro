@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import Needed from '../components/Needed.astro';
+import Carousel from '../components/Carousel.astro';
 import Pic from '../components/Pic.astro';
 import Face from '../components/Face.astro';
 import Receipt from '../components/Receipt.astro';
@@ -125,7 +125,7 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
     </div>
   </section>
   <section class="band pale" id="records">
-    <div class="wrap intro"><h2>The records behind it</h2><p class="lead">Go-eCommerce portal dashboards and our own sheets. Scroll sideways, and tap one to read it.</p></div>
+    <div class="wrap intro"><h2>The records behind it</h2><p class="lead">Go-eCommerce portal dashboards and our own sheets. Tap one to read it.</p></div>
     <div class="wrap portal">
       <Pic src="screens/portal-team" caption="The team's Go-eCommerce dashboard. The monthly side shows December only." group="finance" sizes="(max-width: 860px) 92vw, 700px" />
       <div>
@@ -135,7 +135,6 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
       </div>
     </div>
     <Reel shots={of('finance')} label="Sales and finance records" />
-    <div class="wrap"><Needed id="elbner-portal" slim /></div>
   </section>
   <section class="band" id="payments">
     <div class="wrap">
@@ -143,7 +142,7 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
       {receipts.map((r) => (
         <div class="paid">
           <div><h3>{r.title}</h3><p>{r.text}</p></div>
-          <div class="slips-in">{r.shots.map(([file, caption]) => <Pic src={`receipts/${file}`} caption={caption} alt={`Payment receipt, ${caption}`} group="receipts" sizes="(max-width: 860px) 30vw, 170px" />)}</div>
+          <div class="slips-in"><Carousel label={`Receipts, ${r.title}`} w="clamp(150px, 15vw, 190px)" gap="14px" inset>{r.shots.map(([file, caption]) => <li><Pic src={`receipts/${file}`} caption={caption} alt={`Payment receipt, ${caption}`} group="receipts" sizes="190px" /></li>)}</Carousel></div>
         </div>
       ))}
       <p class="hint">This is a sample of the receipts we collected, not all of them. We covered names, account numbers and reference numbers for privacy. Tap one to see it up close.</p>
@@ -162,11 +161,11 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
   .paid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 52px); padding: 26px 0; border-top: 1px solid var(--line); }
   .paid h3 { margin: 0 0 6px; }
   .paid p { margin: 0; }
-  .slips-in { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px 14px; }
+  .slips-in { min-width: 0; }
   .slips-in :global(figure) { margin: 0; }
   .slips-in :global(.shot) { display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); }
   .slips-in :global(.shot img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
-  @media (max-width: 860px) { .paid { grid-template-columns: minmax(0, 1fr); } .slips-in { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+  @media (max-width: 860px) { .paid { grid-template-columns: minmax(0, 1fr); } }
   .sheet { background: #fff; padding: clamp(18px, 3vw, 40px); box-shadow: 0 22px 40px -28px #0a1d3d; }
   .key { display: flex; gap: 24px; margin: 0 0 14px; }
   .key span::before { content: ''; display: inline-block; width: 16px; height: 16px; background: var(--navy); margin-right: 9px; vertical-align: -2px; }
