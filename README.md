@@ -7,7 +7,7 @@ Business report website for BACKiES (Do.IT), Section 13, Group 9, UW00302, Unive
 | What | Where |
 |---|---|
 | Menu, footer and social links | `src/data/site.ts` |
-| Members, roles, sales by type, e-portfolio links | `src/data/team.ts` (Kezia's, Ashton's, Caleb's and Shanice's are PDF copies in `public/files` without the personal information page) |
+| Members, roles, sales by type, e-portfolio links | `src/data/team.ts` (Kezia's, Ashton's, Caleb's, Elbner's and Shanice's are PDF copies in `public/files` without the personal information page) |
 | Inside of each shoebox | `src/assets/boxes` (the box cut straight out of the member's poster in `src/assets/team`) |
 | Prices | `src/data/services.ts` (and `src/components/Calculator.astro` for the order page) |
 | Costs, capital, income (totals work themselves out) | `src/data/finance.ts` |

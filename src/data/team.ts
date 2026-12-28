@@ -102,7 +102,7 @@ export const team: Member[] = [
     problem: 'Customers sent incomplete briefs or added details at the last minute, which meant doing work twice.',
     solution: 'Use a set of common questions and reply templates to collect the full brief before starting.',
     worked: 'Asking the same questions upfront got us full briefs before we started, with less back-and-forth and less last-minute rework.',
-    portfolio: 'https://kinabalu-ums.my.canva.site/eportfolioelbner',
+    portfolio: '/files/elbner-portfolio.pdf',
     sections: [
       { label: 'Problems and fixes', href: '/journey' },
     ],
