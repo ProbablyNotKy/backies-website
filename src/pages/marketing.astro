@@ -72,7 +72,7 @@ const kinds = [
     <div class="wrap">
       <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us. These are real chats, with names and faces covered.</p></div>
       <div class="talk"><Carousel label="Customer chats" pace={6000} w="min(76vw, 320px)" gap="30px" inset>
-        {chats.map(([src, t, d]) => <li><Pic src={`chats/${src}`} caption={t} sizes="320px" /><p>{d}</p></li>)}
+        {chats.map(([src, t, d]) => <li><Pic src={`chats/${src}`} caption={t} sizes="320px" eager /><p>{d}</p></li>)}
       </Carousel></div>
     </div>
   </section>
