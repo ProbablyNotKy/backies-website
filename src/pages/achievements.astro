@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import Reel from '../components/Reel.astro';
+import Stage from '../components/Stage.astro';
 import Quotes from '../components/Quotes.astro';
 import Bars from '../components/Bars.astro';
 import { of } from '../data/gallery';
@@ -118,7 +119,7 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
       <Quotes />
     </div>
     <div class="wrap intro" id="customers"><h2>The faces behind the orders</h2><p class="lead">Customers who stopped by booth D20 on expo day.</p></div>
-    <Reel shots={of('customers')} label="Customers at our booth" tall bare />
+    <Stage shots={of('customers')} label="Customers at our booth" ratio="3 / 4" w="clamp(220px, 30vw, 400px)" bare />
   </section>
 </Base>
 <style>

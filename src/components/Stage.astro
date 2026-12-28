@@ -1,0 +1,218 @@
+---
+import { Image, getImage } from 'astro:assets';
+import { img, type Shot } from '../data/gallery';
+/**
+ * A 3D carousel of pictures. Drag it, use the arrow keys or the buttons, or tap a picture at the side to bring it round.
+ * Tap the middle one to enlarge it. It turns by itself while it is on screen.
+ *   flow: the middle picture faces you and the rest fold away behind it
+ *   ring: every picture stands on a turning circle
+ *   wall: a curved wall of pictures around you
+ */
+interface Props { shots: Shot[]; label: string; look?: 'flow' | 'ring' | 'wall'; ratio?: string; w?: string; bare?: boolean }
+const { shots, label, look = 'flow', ratio = '4 / 3', w = 'clamp(250px, 46vw, 620px)', bare } = Astro.props;
+const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src), full: (await getImage({ src: img(s.src), format: 'webp' })).src })));
+---
+<div class:list={['stage', look]} data-stage={look} role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--ratio': ratio }}>
+  <div class="view" tabindex="0" aria-label={`${label}. Use the left and right arrow keys.`}>
+    <ul class="scene">
+      {items.map((s) => (
+        <li>
+          <button class="shot" type="button" data-full={s.full} data-caption={s.caption} aria-label={`Enlarge: ${s.caption}`}>
+            <Image src={s.pic} alt={s.caption} width={Math.min(s.pic.width, 900)} loading="lazy" draggable="false" />
+          </button>
+        </li>
+      ))}
+    </ul>
+  </div>
+  <div class="deck">
+    <button class="knob" type="button" data-step="-1" aria-label={`Previous: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
+    <p>{!bare && <b data-cap>{items[0].caption}</b>}<span data-n>1 of {items.length}</span></p>
+    <button class="knob" type="button" data-step="1" aria-label={`Next: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
+    <button class="knob hold" type="button" data-hold aria-label={`Pause: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" /><path class="go" d="M8 5v14l11-7z" /></svg></button>
+  </div>
+</div>
+<style>
+  .stage { --under: 90px; overflow: hidden; }
+  .view { perspective: 1300px; perspective-origin: 50% 42%; padding: 34px 0 var(--under); cursor: grab; touch-action: pan-y; user-select: none; }
+  .view.held { cursor: grabbing; }
+  .view:focus-visible { outline: 4px solid var(--gold); outline-offset: -6px; }
+  .scene { list-style: none; position: relative; margin: 0 auto; padding: 0; width: var(--w); max-width: none; aspect-ratio: var(--ratio); transform-style: preserve-3d; pointer-events: none; }
+  li { pointer-events: auto; position: absolute; inset: 0; margin: 0; transform-style: preserve-3d; will-change: transform; }
+  /* Before the script runs, only the first picture shows. */
+  li:not(:first-child) { visibility: hidden; }
+  .shot { position: relative; display: block; width: 100%; height: 100%; overflow: visible; background: none; cursor: inherit; box-shadow: none; }
+  .shot :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 5px; -webkit-user-drag: none; }
+  .shot::after { content: ''; position: absolute; inset: 0; border-radius: 5px; background: #0a1730; opacity: var(--dim, 0); pointer-events: none; }
+  .front .shot { cursor: zoom-in; }
+  /* A soft pool of shadow on the floor */
+  .shot::before { content: ''; position: absolute; left: 4%; right: 4%; top: 100%; height: 46px; background: radial-gradient(closest-side, #06122b88, transparent); transform: translateY(-4px); pointer-events: none; }
+  .wall { --under: 40px; }
+  .deck { position: relative; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 18px 0; }
+  .deck p { margin: 0; width: min(300px, 44vw); text-align: center; line-height: 1.3; min-height: 2.6em; display: grid; align-content: center; }
+  .deck b { font-size: 1.15rem; font-weight: 720; font-stretch: 108%; }
+  .deck span { font-variant-numeric: tabular-nums; }
+  @media (max-width: 860px) { .stage { --under: 60px; } .view { perspective: 900px; } .deck { gap: 10px; } }
+</style>
+<script>
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
+
+  document.querySelectorAll<HTMLElement>('[data-stage]').forEach((stage) => {
+    const look = stage.dataset.stage!;
+    const view = stage.querySelector<HTMLElement>('.view')!;
+    const scene = stage.querySelector<HTMLElement>('.scene')!;
+    const cards = [...scene.children] as HTMLElement[];
+    const buttons = cards.map((c) => c.querySelector('button')!);
+    const cap = stage.querySelector('[data-cap]');
+    const num = stage.querySelector('[data-n]')!;
+    const hold = stage.querySelector<HTMLButtonElement>('[data-hold]')!;
+    const n = cards.length;
+
+    let pos = 0; // where the carousel is now, in cards; it never wraps, only the cards do
+    let aim = 0; // where it is heading
+    let open = calm ? 1 : 0; // 0 = all cards stacked, 1 = spread out
+    let tiltX = 0, tiltY = 0, leanX = 0, leanY = 0;
+    let shown = -1;
+    let stopped = calm;
+    let visible = false;
+    let over = false;
+    let waitUntil = 0;
+    let last = 0;
+    let frame = 0;
+    let wide = scene.offsetWidth;
+
+    const wrap = (v: number) => ((v % n) + n * 1.5) % n - n / 2;
+    /** How far to drag, in pixels, to move by one card. */
+    const stride = () => wide * (look === 'ring' ? 0.8 : look === 'wall' ? 1 : 0.55);
+
+    const place = () => {
+      const radius = look === 'ring' ? Math.max((wide * 1.22) / (2 * Math.tan(Math.PI / n)), Math.min(view.clientWidth * 0.27, 420)) : wide * 3.1;
+      cards.forEach((card, i) => {
+        const d = wrap(i - pos) * open;
+        const far = Math.abs(d);
+        const side = Math.sign(d);
+        let t = '';
+        let dim = 0;
+        let hide = false;
+        if (look === 'ring') {
+          const a = (d / n) * Math.PI * 2;
+          t = `rotateY(${a}rad) translateZ(${radius}px)`;
+          dim = (1 - Math.cos(a)) * 0.32;
+        } else if (look === 'wall') {
+          const a = (d * wide * 1.06) / radius;
+          t = `translate3d(${Math.sin(a) * radius}px, 0, ${(1 - Math.cos(a)) * radius * 0.9}px) rotateY(${-a}rad) scale(${1 + 0.1 * Math.max(0, 1 - far)})`;
+          dim = Math.min(far, 1) * 0.22;
+          hide = Math.abs(a) > 1.15;
+        } else {
+          const near = Math.min(far, 1);
+          const x = side * (near * 0.66 + Math.max(0, far - 1) * 0.27) * wide;
+          t = `translate3d(${x}px, 0, ${-near * wide * 0.42 - Math.max(0, far - 1) * wide * 0.16}px) rotateY(${-side * near * 56}deg)`;
+          dim = near * 0.2 + Math.max(0, far - 1) * 0.14;
+          hide = far > 4.4;
+        }
+        card.style.transform = t;
+        card.style.visibility = hide ? 'hidden' : 'visible';
+        card.style.zIndex = String(Math.round(100 - far * 10));
+        card.style.setProperty('--dim', String(Math.min(dim, 0.72)));
+      });
+      const back = look === 'ring' ? `translateZ(${-radius}px) ` : '';
+      const rest = look === 'ring' ? -7 : 0;
+      scene.style.transform = `${back}rotateX(${rest + leanX}deg) rotateY(${leanY}deg)`;
+      const now = ((Math.round(pos) % n) + n) % n;
+      if (now !== shown) {
+        shown = now;
+        cards.forEach((c, i) => { c.classList.toggle('front', i === now); buttons[i].tabIndex = i === now ? 0 : -1; });
+        num.textContent = `${now + 1} of ${n}`;
+        if (cap) {
+          cap.textContent = buttons[now].dataset.caption!;
+          if (!calm) cap.animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
+        }
+      }
+    };
+
+    let grab: { x: number; from: number; id: number; moved: boolean; speed: number; at: number; lastX: number } | null = null;
+    const busy = () => stopped || over || grab || Date.now() < waitUntil || document.querySelector('dialog[open]');
+    const tick = (time: number) => {
+      const dt = Math.min(0.05, (time - last) / 1000 || 0.016);
+      last = time;
+      if (look === 'ring' && !busy()) aim += dt * 0.32;
+      if (!grab) pos += (aim - pos) * (1 - Math.exp(-dt * 6.5));
+      open += (1 - open) * (1 - Math.exp(-dt * 3.2));
+      leanX += (tiltX - leanX) * (1 - Math.exp(-dt * 7));
+      leanY += (tiltY - leanY) * (1 - Math.exp(-dt * 7));
+      place();
+      frame = visible ? requestAnimationFrame(tick) : 0;
+    };
+    const wait = () => { waitUntil = Date.now() + 7000; };
+    const move = (by: number) => { aim = Math.round(aim) + by; wait(); if (calm) { pos = aim; place(); } };
+
+    stage.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => move(Number(b.dataset.step))));
+    view.addEventListener('keydown', (e) => {
+      if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      e.preventDefault();
+      move(e.key === 'ArrowRight' ? 1 : -1);
+    });
+    const name = stage.getAttribute('aria-label');
+    const mark = () => { hold.classList.toggle('stopped', stopped); hold.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'}: ${name}`); };
+    hold.addEventListener('click', () => { stopped = !stopped; waitUntil = 0; if (stopped) aim = Math.round(aim); mark(); });
+    if (!calm) setInterval(() => { if (look !== 'ring' && visible && !document.hidden && !busy()) aim = Math.round(aim) + 1; }, 2800);
+
+    // Dragging
+    let dragged = false;
+    view.addEventListener('pointerdown', (e) => {
+      if (e.button) return;
+      dragged = false;
+      grab = { x: e.clientX, from: pos, id: e.pointerId, moved: false, speed: 0, at: e.timeStamp, lastX: e.clientX };
+    });
+    view.addEventListener('pointermove', (e) => {
+      if (e.pointerType === 'mouse') {
+        const r = view.getBoundingClientRect();
+        tiltY = calm ? 0 : ((e.clientX - r.left) / r.width - 0.5) * (look === 'wall' ? 5 : 13);
+        tiltX = calm ? 0 : -((e.clientY - r.top) / r.height - 0.5) * 8;
+      }
+      if (!grab) return;
+      const dx = e.clientX - grab.x;
+      if (!grab.moved && Math.abs(dx) < 6) return;
+      if (!grab.moved) { grab.moved = true; dragged = true; view.setPointerCapture(grab.id); view.classList.add('held'); }
+      const gap = Math.max(1, e.timeStamp - grab.at);
+      grab.speed = grab.speed * 0.6 + ((e.clientX - grab.lastX) / gap) * 0.4;
+      grab.at = e.timeStamp;
+      grab.lastX = e.clientX;
+      pos = grab.from - dx / stride();
+      if (calm) place();
+    });
+    const drop = (e: PointerEvent) => {
+      if (!grab) return;
+      if (grab.moved) {
+        const fling = e.timeStamp - grab.at < 90 ? clamp((grab.speed * 260) / stride(), -4, 4) : 0;
+        aim = Math.round(pos - fling);
+        if (calm) { pos = aim; place(); }
+        wait();
+      }
+      grab = null;
+      view.classList.remove('held');
+    };
+    view.addEventListener('pointerup', drop);
+    view.addEventListener('pointercancel', drop);
+    view.addEventListener('pointerenter', (e) => { over = e.pointerType === 'mouse'; });
+    view.addEventListener('pointerleave', () => { over = false; tiltX = 0; tiltY = 0; });
+    // A picture at the side comes to the middle first. Only the middle one opens.
+    view.addEventListener('click', (e) => {
+      if (dragged) { e.stopPropagation(); return; }
+      const i = cards.findIndex((c) => c.contains(e.target as Node));
+      if (i < 0 || i === shown) return;
+      e.stopPropagation();
+      aim = Math.round(pos) + Math.round(wrap(i - Math.round(pos)));
+      wait();
+      if (calm) { pos = aim; place(); }
+    });
+
+    new ResizeObserver(() => { wide = scene.offsetWidth; place(); }).observe(scene);
+    new IntersectionObserver(([e]) => {
+      visible = e.isIntersecting;
+      if (visible && !frame && !calm) { last = 0; frame = requestAnimationFrame(tick); }
+    }, { threshold: 0.12 }).observe(view);
+    mark();
+    place();
+  });
+</script>

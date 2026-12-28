@@ -2,19 +2,20 @@
 /**
  * Slides in a row. Swipe, scroll, use the arrow keys or press the two buttons. Put one <li> per slide inside.
  * It moves by itself every `pace` milliseconds while it is on screen, and waits while someone is using it.
+ * `deep` makes slides swing in and out in 3D at the edges, in browsers that support it.
  * `w` is the width of a slide (leave it out to let each slide keep its own width). `inset` keeps it inside its column.
  */
-interface Props { label: string; w?: string; inset?: boolean; gap?: string; pace?: number }
-const { label, w = 'auto', inset, gap = '22px', pace = 3500 } = Astro.props;
+interface Props { label: string; deep?: boolean; w?: string; inset?: boolean; gap?: string; pace?: number }
+const { label, deep, w = 'auto', inset, gap = '22px', pace = 3500 } = Astro.props;
 ---
-<div class:list={['car', { inset }]} data-car data-pace={pace} role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--gap': gap }}>
+<div class:list={['car', { inset, deep }]} data-car data-pace={pace} role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--gap': gap }}>
   <ul tabindex="0" aria-label={label}><slot /></ul>
   <div class="ctl">
     <span class="bar" aria-hidden="true"><i></i></span>
     <span class="n"></span>
-    <button class="hold" type="button" data-hold aria-label={`Pause: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" /><path class="go" d="M8 5v14l11-7z" /></svg></button>
-    <button type="button" data-step="-1" aria-label={`Previous: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
-    <button type="button" data-step="1" aria-label={`Next: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
+    <button class="knob hold" type="button" data-hold aria-label={`Pause: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" /><path class="go" d="M8 5v14l11-7z" /></svg></button>
+    <button class="knob" type="button" data-step="-1" aria-label={`Previous: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
+    <button class="knob" type="button" data-step="1" aria-label={`Next: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
   </div>
 </div>
 <style>
@@ -27,20 +28,26 @@ const { label, w = 'auto', inset, gap = '22px', pace = 3500 } = Astro.props;
   .bar { flex: 1; height: 4px; background: color-mix(in srgb, currentColor 22%, transparent); }
   .bar i { display: block; height: 100%; width: var(--part, 20%); margin-left: var(--from, 0%); background: currentColor; }
   .n { min-width: 78px; text-align: right; font-weight: 650; font-variant-numeric: tabular-nums; margin-right: 8px; }
-  button { display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--maroon); color: #fff; cursor: pointer; }
-  button:hover { background: var(--navy); }
-  button:disabled { opacity: 0.35; cursor: default; background: var(--maroon); }
-  :global(.navy) button, :global(.reelroom) button { background: var(--gold); color: var(--maroon); }
-  svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
-  .go, .stopped .pause { display: none; }
-  .stopped .go { display: inline; }
   .all .ctl { display: none; }
+  .deep ul { overflow-y: clip; }
 </style>
 <script>
   const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
   document.querySelectorAll<HTMLElement>('[data-car]').forEach((car) => {
     const row = car.querySelector('ul')!;
     const slides = [...row.children] as HTMLElement[];
+    // Swing slides in and out at the edges. The build tool breaks the CSS version of this, so it lives here.
+    if (car.classList.contains('deep') && !calm && 'ViewTimeline' in window) {
+      const away = (turn: number) => ({ transform: `perspective(900px) translateZ(-180px) rotateY(${turn}deg)`, opacity: 0.35 });
+      const flat = { transform: 'perspective(900px) translateZ(0) rotateY(0deg)', opacity: 1 };
+      slides.forEach((slide) => {
+        const timeline = new (window as any).ViewTimeline({ subject: slide, axis: 'inline' });
+        const run = (frames: Keyframe[], part: string, fill: FillMode) =>
+          slide.firstElementChild!.animate(frames, { timeline, fill, rangeStart: `${part} 0%`, rangeEnd: `${part} 100%` } as KeyframeAnimationOptions);
+        run([away(-55), flat], 'entry', 'backwards');
+        run([flat, away(55)], 'exit', 'forwards');
+      });
+    }
     const [back, next] = car.querySelectorAll<HTMLButtonElement>('[data-step]');
     const count = car.querySelector('.n')!;
     const pad = () => parseFloat(getComputedStyle(row).paddingLeft);
@@ -78,7 +85,7 @@ const { label, w = 'auto', inset, gap = '22px', pace = 3500 } = Astro.props;
     let waitUntil = 0;
     const hold = car.querySelector<HTMLButtonElement>('[data-hold]')!;
     const name = car.getAttribute('aria-label');
-    const mark = () => { car.classList.toggle('stopped', stopped); hold.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'}: ${name}`); };
+    const mark = () => { hold.classList.toggle('stopped', stopped); hold.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'}: ${name}`); };
     hold.addEventListener('click', () => { stopped = !stopped; waitUntil = 0; mark(); });
     const wait = () => { waitUntil = Date.now() + 8000; };
     row.addEventListener('pointerdown', wait);

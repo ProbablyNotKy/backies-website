@@ -6,7 +6,7 @@ import Carousel from '../components/Carousel.astro';
 import Compare from '../components/Compare.astro';
 import Pic from '../components/Pic.astro';
 import Film from '../components/Film.astro';
-import Reel from '../components/Reel.astro';
+import Stage from '../components/Stage.astro';
 import Prices from '../components/Prices.astro';
 import { addOns, coreServices, drinks, gadget, photobooth } from '../data/services';
 import { img, of } from '../data/gallery';
@@ -56,7 +56,7 @@ const strip = img('photos/photobooth-shot');
     <div class="wrap">
       <div class="intro"><h2>Jobs we've finished</h2><p class="lead">Real work for real people around campus.</p></div>
     </div>
-    <div class="done"><Carousel label="Jobs we've finished" pace={6000}>
+    <div class="done"><Carousel label="Jobs we've finished" deep pace={6000}>
       <li><Compare before="jobs/photo-before" after="jobs/photo-after" label="A stage photo we edited" /><p><b>Photo editing</b> Drag the handle to see it before and after.</p></li>
       <li class="sq"><Compare before="jobs/fan-before" after="jobs/fan-after" label="The fan inside a laptop we cleaned" /><p><b>Inside the laptop</b> Drag across the fan to wipe the dust off.</p></li>
       <li class="wide lap"><div><Image src={img('jobs/laptop-before')} alt="A laptop covered in dust before cleaning" width={600} /><Image src={img('jobs/laptop-after')} alt="The same laptop, clean" width={600} /></div><p><b>Laptop cleaning</b> The same laptop, before and after.</p></li>
@@ -112,7 +112,7 @@ const strip = img('photos/photobooth-shot');
       </div>
     </div>
     <div class="wrap out"><h3>Straight out of the booth</h3><p class="lead">Real strips from expo day, in the frames our customers picked.</p></div>
-    <Reel shots={of('strips')} label="Photo strips from the booth" tall bare />
+    <Stage shots={of('strips')} label="Photo strips from the booth" look="ring" ratio="487 / 1474" w="clamp(122px, 14vw, 180px)" bare />
     <div class="wrap prep">
       <div class="say"><h3>Getting ready</h3><p class="lead">Cups by the stack, a floor full of newspaper, one big lamp and a lot of test shots.</p></div>
       <Pic src="prep/floor" caption="Newspaper for the backdrop" sizes="(max-width: 860px) 60vw, 440px" />
@@ -120,7 +120,7 @@ const strip = img('photos/photobooth-shot');
       <Pic src="prep/light" caption="Trying out the light" sizes="(max-width: 860px) 45vw, 300px" />
       <div class="tests" role="img" aria-label="Four test shots against the newspaper backdrop, laid out as a photo strip">{[1, 3, 2, 4].map((n) => <Image src={img(`prep/test-${n}`)} alt="" width={420} />)}<span>Test strip</span></div>
     </div>
-    <Reel shots={of('photos')} label="Photos from the expo" />
+    <Stage shots={of('photos')} label="Photos from the expo" />
   </section>
 </Base>
 <style>

@@ -2,7 +2,6 @@
 import Base from '../layouts/Base.astro';
 import Film from '../components/Film.astro';
 import Pic from '../components/Pic.astro';
-import Needed from '../components/Needed.astro';
 import Face from '../components/Face.astro';
 import OrgChart from '../components/OrgChart.astro';
 import Shoebox from '../components/Shoebox.astro';
@@ -66,7 +65,6 @@ const relay = [
           return m.portfolio && <li><Face slug={m.slug} /><div><b>{m.name}</b><p>{m.role}</p><a class="btn" href={m.portfolio} target="_blank" rel="noopener">Open portfolio</a></div></li>;
         })}
       </ul>
-      <Needed id="portfolios" slim />
     </div>
   </section>
 

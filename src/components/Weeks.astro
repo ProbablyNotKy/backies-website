@@ -5,7 +5,7 @@ import Carousel from './Carousel.astro';
 import { img } from '../data/gallery';
 import { weeks } from '../data/social';
 ---
-<Carousel label="The eight weeks" w="clamp(240px, 25vw, 310px)" pace={5000}>
+<Carousel label="The eight weeks" deep w="clamp(240px, 25vw, 310px)" pace={5000}>
   {weeks.map((w) => (
     <li class:list={{ gap: !w.pics.length }}>
       <div class="pics">{w.pics.map((p) => <Image src={img(p)} alt="" width={260} />)}{!w.pics.length && <span>No posts</span>}</div>

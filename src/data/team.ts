@@ -51,6 +51,7 @@ export const team: Member[] = [
     problem: 'Nobody was overseeing the work when the Manager was tied up with coursework.',
     solution: 'Track every task, and step in through meetings to keep the work moving.',
     worked: 'Tracking tasks and setting short check-ins kept the work moving, even when other responsibilities piled up on the Manager.',
+    portfolio: '/files/ashton-portfolio.pdf',
     sections: [{ label: 'Achievements', href: '/achievements' }],
   },
   {
@@ -62,6 +63,7 @@ export const team: Member[] = [
     problem: 'Jobs were at risk of being underpriced because consumables and petrol were not tracked.',
     solution: 'Log every transaction and receipt straight away, then reconcile the records every week.',
     worked: 'Logging receipts straight away, including ink, thermal paste and petrol, and checking them weekly kept our real costs visible.',
+    portfolio: '/files/caleb-portfolio.pdf',
     sections: [{ label: 'Finance', href: '/finance' }],
   },
   {
@@ -88,6 +90,7 @@ export const team: Member[] = [
     problem: 'A camera could fail at the expo, or ink, paper and cleaning stock could run low.',
     solution: 'Check equipment before each event, carry spares and a power bank, keep an offline fallback, and set reorder levels.',
     worked: 'Checking equipment beforehand and packing spares, a power bank and restocks made expo day run smoothly.',
+    portfolio: 'https://giraffe-ltpnmg.my.canva.site/',
     sections: [{ label: "What's next", href: '/journey#next' }],
   },
   {
@@ -99,6 +102,7 @@ export const team: Member[] = [
     problem: 'Customers sent incomplete briefs or added details at the last minute, which meant doing work twice.',
     solution: 'Use a set of common questions and reply templates to collect the full brief before starting.',
     worked: 'Asking the same questions upfront got us full briefs before we started, with less back-and-forth and less last-minute rework.',
+    portfolio: 'https://kinabalu-ums.my.canva.site/eportfolioelbner',
     sections: [
       { label: 'Problems and fixes', href: '/journey' },
     ],
@@ -112,6 +116,7 @@ export const team: Member[] = [
     problem: 'Instructions for posters were unclear, so designs had to be redone.',
     solution: 'Agree on one fixed set of instructions before starting a design.',
     worked: 'Locking in one fixed poster brief before designing stopped unnecessary redos and got promos out faster.',
+    portfolio: '/files/shanice-portfolio.pdf',
     sections: [{ label: 'Social media', href: '/marketing#social' }],
   },
 ];

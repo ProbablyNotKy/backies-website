@@ -5,7 +5,7 @@ import Carousel from '../components/Carousel.astro';
 import PrizeWheel from '../components/PrizeWheel.astro';
 import Weeks from '../components/Weeks.astro';
 import Pic from '../components/Pic.astro';
-import Reel from '../components/Reel.astro';
+import Stage from '../components/Stage.astro';
 import Wall from '../components/Wall.astro';
 import { links } from '../data/site';
 import { img, of } from '../data/gallery';
@@ -56,7 +56,7 @@ const kinds = [
 
   <section class="band story">
     <div class="wrap intro"><h2>The campaign, post by post</h2><p class="lead">Swipe through to see how it unfolded, from hello to thank you.</p></div>
-    <div class="reel"><Carousel label="Campaign timeline" pace={5000} w="clamp(230px, 23vw, 292px)">
+    <div class="reel"><Carousel label="Campaign timeline" deep pace={5000} w="clamp(230px, 23vw, 292px)">
       {campaign.map(([src, when, t, d]) => <li><Pic src={src} caption={t} sizes="300px" /><span>{when}</span><h3>{t}</h3><p>{d}</p></li>)}
     </Carousel></div>
   </section>
@@ -79,7 +79,7 @@ const kinds = [
 
   <section class="band stars" id="posters">
     <div class="wrap intro"><h2>Every poster we made</h2><p class="lead">All designed by us. Tap one to see it up close.</p></div>
-    <Reel shots={of('posters')} label="Posters" />
+    <Stage shots={of('posters')} label="Posters" look="wall" ratio="4 / 5" w="clamp(190px, 24vw, 310px)" />
   </section>
 
   <section class="band pale" id="promotions">

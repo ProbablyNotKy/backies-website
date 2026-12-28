@@ -90,6 +90,16 @@ h3 { font-size: 1.5rem; letter-spacing: -0.01em; line-height: 1.2; }
 .paper { background: #fff; padding: 12px; box-shadow: 0 26px 50px -24px #0a1d3d; rotate: -1.6deg; }
 .paper.r { rotate: 1.6deg; white-space: normal; text-align: left; }
 
+/* Round buttons for the carousels */
+.knob { flex: none; display: grid; place-items: center; width: 52px; height: 52px; border: 0; border-radius: 50%; background: var(--maroon); color: #fff; cursor: pointer; transition: scale 0.15s; }
+.knob:hover { background: var(--navy); }
+.knob:active { scale: 0.9; }
+.knob:disabled { opacity: 0.35; cursor: default; background: var(--maroon); }
+.navy .knob { background: var(--gold); color: var(--maroon); }
+.knob svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.knob .go, .knob.stopped .pause { display: none; }
+.knob.stopped .go { display: inline; }
+
 /* Tables */
 .scroll { overflow-x: auto; margin: 0 0 1.6rem; }
 table { width: 100%; border-collapse: collapse; line-height: 1.4; }
