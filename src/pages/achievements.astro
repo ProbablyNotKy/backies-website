@@ -118,6 +118,7 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
       <div class="said">
         <blockquote><p>"Next time I have a poster task, I'll hire you again."</p><footer>A poster customer. In their words: "Nanti kalau ada task poster lagi saya hire service dari kamu la ya."</footer></blockquote>
         <blockquote><p>"Crazyyyy. It's OK now? No more lag?"</p><footer>A laptop customer. In their words: "Ok juga? no lag2 sdh?"</footer></blockquote>
+        <blockquote class="wide"><p>"Very fast service, follows instructions, very friendly. 10/10 would recommend."</p><footer>A video editing customer.</footer></blockquote>
       </div>
       <p class="more"><a href="/marketing#messages">Read the chats</a></p>
       <div class="row three"><Pic src="posters/thank-you-1" caption="Thanks for stopping by" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="posters/thank-you-2" caption="Coffee run, sorted" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Our kind of customer" sizes="(max-width: 860px) 45vw, 400px" /></div>
@@ -128,6 +129,7 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   .said { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(18px, 3vw, 40px); }
   .said blockquote { margin: 0; background: var(--maroon); color: #fff; padding: clamp(24px, 3.6vw, 48px); display: flex; flex-direction: column; justify-content: space-between; }
   .said blockquote + blockquote { background: var(--navy); }
+  .said blockquote + blockquote.wide { grid-column: 1 / -1; background: var(--gold); color: var(--maroon); }
   .said p { font-size: clamp(1.7rem, 3.2vw, 2.8rem); font-weight: 760; font-stretch: 114%; letter-spacing: -0.02em; line-height: 1.14; margin: 0 0 26px; }
   .said footer { line-height: 1.45; }
   .more { margin: 20px 0 40px; font-weight: 650; }
