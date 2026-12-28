@@ -1,20 +1,26 @@
 ---
 import Carousel from './Carousel.astro';
+import Pic from './Pic.astro';
 import { quotes } from '../data/quotes';
-/** Customer comments, one large card each. `only` picks which ones to show. */
+/** Customer comments, each next to the chat it came from. `only` picks which ones to show. */
 interface Props { only?: string[] }
 const { only } = Astro.props;
 const list = only ? quotes.filter((q) => only.includes(q.id)) : quotes;
 ---
-<Carousel label="Customer comments" w="min(88%, 700px)" inset>
-  {list.map((q, i) => <li class:list={['quote', ['a', 'b', 'c', 'd'][i % 4]]}><blockquote><p>"{q.text}"</p><footer>{q.who}{q.said && ` In their words: "${q.said}"`}</footer></blockquote></li>)}
+<Carousel label="Customer comments" w="min(94%, 1000px)" inset>
+  {list.map((q, i) => <li class:list={['quote', ['a', 'b', 'c', 'd'][i % 4]]}><Pic src={`chats/${q.chat}`} caption={`The chat with ${q.who.toLowerCase().replace(/\.$/, '')}`} sizes="(max-width: 860px) 86vw, 480px" /><blockquote><p>"{q.text}"</p><footer>{q.who}{q.said && ` In their words: "${q.said}"`}</footer></blockquote></li>)}
 </Carousel>
 <style>
-  .quote { display: flex; }
-  blockquote { margin: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between; min-height: 310px; padding: clamp(24px, 3.4vw, 46px); background: var(--maroon); color: #fff; }
+  .quote { display: grid; grid-template-columns: 1.05fr 1fr; background: #0b1014; }
+  .quote :global(figure) { margin: 0; }
+  .quote :global(figcaption) { display: none; }
+  .quote :global(.shot) { display: grid; place-items: center; width: 100%; height: clamp(400px, 40vw, 540px); background: none; border-radius: 0; }
+  .quote :global(.shot img) { width: 100%; height: 100%; object-fit: contain; }
+  blockquote { margin: 0; display: flex; flex-direction: column; justify-content: space-between; padding: clamp(24px, 3.2vw, 44px); background: var(--maroon); color: #fff; }
   .b blockquote { background: var(--navy); }
   .c blockquote { background: var(--gold); color: var(--maroon); }
   .d blockquote { background: var(--blue); }
-  p { font-size: clamp(1.65rem, 3vw, 2.6rem); font-weight: 760; font-stretch: 114%; letter-spacing: -0.02em; line-height: 1.14; margin: 0 0 26px; }
+  p { font-size: clamp(1.6rem, 2.7vw, 2.35rem); font-weight: 760; font-stretch: 114%; letter-spacing: -0.02em; line-height: 1.14; margin: 0 0 26px; }
   footer { line-height: 1.45; }
+  @media (max-width: 860px) { .quote { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto 1fr; } .quote :global(.shot) { height: 350px; } }
 </style>

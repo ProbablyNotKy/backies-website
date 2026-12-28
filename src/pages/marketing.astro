@@ -25,6 +25,9 @@ const chats = [
   ['price', 'Agreeing on a price', 'We spell out every charge first. RM5 base, RM3 for the short deadline and RM2 for research made RM10. "Boleh," they said. Deal.'],
   ['poster', 'Seeing the result', 'The finished poster goes back to the customer. "Wahhhhh. Makaseh."'],
   ['thanks', 'Coming back for more', '"Next time I have a poster task, I\'ll hire you again."'],
+  ['printing', 'Prints, dropped off', '"Very fast delivery, cheap, and follows instructions."'],
+  ['photo', 'Sending the edited photo', '"Wooowww. I likee itttt." Then: "Very cheap prices for services."'],
+  ['video', 'Handing over a video', '"Very fast service, follows instructions, very friendly."'],
   ['laptop', 'Bringing a laptop back', '"Crazyyyy. It\'s OK now? No more lag?"'],
 ];
 const discounts = [['10% off', 'any drink'], ['10% off', 'photoshoot'], ['10% off', 'laptop cleaning'], ['10% off', 'any service'], ['5% off', 'your next purchase'], ['Free', 'extra photostrip']];
@@ -67,7 +70,7 @@ const kinds = [
 
   <section class="band" id="messages">
     <div class="wrap">
-      <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us. These are real chats, with names covered.</p></div>
+      <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us. These are real chats, with names and faces covered.</p></div>
       <div class="talk"><Carousel label="Customer chats" w="min(76vw, 320px)" gap="30px" inset>
         {chats.map(([src, t, d]) => <li><Pic src={`chats/${src}`} caption={t} sizes="320px" /><p>{d}</p></li>)}
       </Carousel></div>

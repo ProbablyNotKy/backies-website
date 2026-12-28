@@ -114,16 +114,15 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   </section>
   <section class="band" id="feedback">
     <div class="wrap">
-      <div class="intro"><h2>What our customers say</h2><p class="lead">In their own words, straight from our chats.</p></div>
+      <div class="intro"><h2>What our customers say</h2><p class="lead">The real chats, with names and faces covered. Tap one to read it up close.</p></div>
       <Quotes />
-      <p class="more"><a href="/marketing#messages">Read the chats</a></p>
     </div>
     <div class="wrap intro" id="customers"><h2>The faces behind the orders</h2><p class="lead">Customers who stopped by booth D20 on expo day.</p></div>
     <Reel shots={of('customers')} label="Customers at our booth" tall bare />
   </section>
 </Base>
 <style>
-  .more { margin: 20px 0 clamp(48px, 6vw, 80px); font-weight: 650; }
+  #customers { margin-top: clamp(56px, 7vw, 96px); }
   .sold-most { margin-top: clamp(36px, 5vw, 64px); align-items: center; }
   .sold-most h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 10px; }
   .plan > div { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 210px; gap: 10px clamp(18px, 3vw, 44px); align-items: center; padding: 26px 0; border-top: 2px dotted var(--blue); }
