@@ -105,7 +105,6 @@ export const team: Member[] = [
     sections: [
       { label: 'Problems and fixes', href: '/journey' },
     ],
-    portfolio: 'https://canva.link/mh5kj5zhfiwq5k4',
   },
   {
     slug: 'shanice', name: 'Shanice', full: 'Shanice Christianus', letter: 'S',
@@ -117,7 +116,6 @@ export const team: Member[] = [
     solution: 'Agree on one fixed set of instructions before starting a design.',
     worked: 'Locking in one fixed poster brief before designing stopped unnecessary redos and got promos out faster.',
     sections: [{ label: 'Social media', href: '/marketing#social' }],
-    portfolio: 'https://canva.link/vsghtccximvyncu',
   },
 ];
 
