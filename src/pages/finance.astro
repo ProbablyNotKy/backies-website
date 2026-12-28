@@ -1,10 +1,9 @@
 ---
+import Stage from '../components/Stage.astro';
 import Base from '../layouts/Base.astro';
-import Carousel from '../components/Carousel.astro';
 import Pic from '../components/Pic.astro';
 import Face from '../components/Face.astro';
 import Receipt from '../components/Receipt.astro';
-import Reel from '../components/Reel.astro';
 import { of } from '../data/gallery';
 import { salesByJob, team } from '../data/team';
 import { capital, closingCash, costs, expenses, expoCosts, income, monthlyCosts, netProfit, revenue, rm } from '../data/finance';
@@ -134,7 +133,7 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
         <p>The 28 transactions we logged add up to the same totals: {rm(income.core)} from our services and {rm(income.expo)} from the expo.</p>
       </div>
     </div>
-    <Reel shots={of('finance')} label="Sales and finance records" />
+    <Stage shots={of('finance')} label="Sales and finance records" read ratio="9 / 7" w="clamp(280px, 54vw, 740px)" />
   </section>
   <section class="band" id="payments">
     <div class="wrap">
@@ -142,7 +141,7 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
       {receipts.map((r) => (
         <div class="paid">
           <div><h3>{r.title}</h3><p>{r.text}</p></div>
-          <div class="slips-in"><Carousel label={`Receipts, ${r.title}`} w="clamp(150px, 15vw, 190px)" gap="14px" inset>{r.shots.map(([file, caption]) => <li><Pic src={`receipts/${file}`} caption={caption} alt={`Payment receipt, ${caption}`} group="receipts" sizes="190px" /></li>)}</Carousel></div>
+          <div class="slips-in"><Stage shots={r.shots.map(([file, caption]) => ({ src: `receipts/${file}`, group: 'receipts', caption }))} label={`Receipts, ${r.title}`} read pace={5000} ratio="3 / 4" w="clamp(210px, 23vw, 300px)" /></div>
         </div>
       ))}
       <p class="hint">This is a sample of the receipts we collected, not all of them. We covered names, account numbers and reference numbers for privacy. Tap one to see it up close.</p>
@@ -158,13 +157,10 @@ const parts = [['Profit', netProfit], ['Supplies and petrol', costs.monthly], ['
   .portal dt { font-weight: 650; }
   .portal dd { margin: 0; color: var(--navy); font-weight: 780; font-size: clamp(1.6rem, 2.6vw, 2.2rem); font-stretch: 112%; }
   @media (max-width: 860px) { .portal { grid-template-columns: minmax(0, 1fr); } }
-  .paid { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 16px clamp(24px, 4vw, 52px); padding: 26px 0; border-top: 1px solid var(--line); }
+  .paid { display: grid; grid-template-columns: 220px minmax(0, 1fr); align-items: center; gap: 16px clamp(24px, 4vw, 52px); padding: 26px 0; border-top: 1px solid var(--line); }
   .paid h3 { margin: 0 0 6px; }
   .paid p { margin: 0; }
   .slips-in { min-width: 0; }
-  .slips-in :global(figure) { margin: 0; }
-  .slips-in :global(.shot) { display: block; width: 100%; aspect-ratio: 3 / 4; overflow: hidden; border: 1px solid var(--line); }
-  .slips-in :global(.shot img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
   @media (max-width: 860px) { .paid { grid-template-columns: minmax(0, 1fr); } }
   .sheet { background: #fff; padding: clamp(18px, 3vw, 40px); box-shadow: 0 22px 40px -28px #0a1d3d; }
   .key { display: flex; gap: 24px; margin: 0 0 14px; }

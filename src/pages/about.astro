@@ -1,6 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
+import Stage from '../components/Stage.astro';
 import Pic from '../components/Pic.astro';
 import Logo from '../components/Logo.astro';
 import { site } from '../data/site';
@@ -59,8 +60,8 @@ const risks = [
   <section class="band">
     <div class="wrap">
       <h2>Three months, start to finish</h2>
-      <ol class="path">{phases.map(([w, t, pic, d]) => <li><Image src={img(pic)} alt="" widths={[320, 560]} sizes="(max-width: 860px) 80vw, 290px" /><span>{w}</span><h3>{t}</h3><p>{d}</p></li>)}</ol>
     </div>
+    <div class="path"><Stage label="Three months, start to finish" card pace={5000} w="clamp(250px, 29vw, 380px)">{phases.map(([w, t, pic, d]) => <li><Image src={img(pic)} alt="" width={700} /><span>{w}</span><h3>{t}</h3><p>{d}</p></li>)}</Stage></div>
   </section>
 
   <section class="band mark">
@@ -117,9 +118,6 @@ const risks = [
   .vals div { display: grid; grid-template-columns: 1.35fr 1fr; gap: 8px 48px; align-items: center; padding: 22px 0; border-top: 2px dotted var(--blue); }
   .vals dt { font-size: clamp(2.5rem, 7.4vw, 6rem); font-weight: 800; font-stretch: 120%; letter-spacing: -0.05em; line-height: 1; color: var(--maroon); }
   .vals dd { margin: 0; font-size: clamp(1.15rem, 1.6vw, 1.35rem); line-height: 1.45; }
-  .path { list-style: none; padding: 0; margin: 0; max-width: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(18px, 2.4vw, 32px); }
-  .path li { margin: 0; }
-  .path li:nth-child(even) { margin-top: 44px; }
   .path img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 18px; }
   .path span { color: var(--blue); font-weight: 650; }
   .path h3 { font-size: 1.7rem; margin: 4px 0 8px; }
@@ -149,6 +147,5 @@ const risks = [
     .canvas { grid-template-columns: 1fr; grid-template-areas: 'vp' 'cs' 'cr' 'ch' 'ka' 'kr' 'kp' 'co' 'rs'; }
     .stick { position: static; }
     .vals div { grid-template-columns: 1fr; }
-    .path { grid-template-columns: 1fr 1fr; }
   }
 </style>

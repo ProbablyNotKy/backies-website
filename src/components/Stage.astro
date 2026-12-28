@@ -2,23 +2,27 @@
 import { Image, getImage } from 'astro:assets';
 import { img, type Shot } from '../data/gallery';
 /**
- * A 3D carousel of pictures. Drag it, use the arrow keys or the buttons, or tap a picture at the side to bring it round.
+ * A 3D carousel. Give it `shots`, or put one <li> per card inside for cards with their own text. Drag it, use the arrow keys or the buttons, or tap a picture at the side to bring it round.
  * Tap the middle one to enlarge it. It turns by itself while it is on screen.
  *   flow: the middle picture faces you and the rest fold away behind it
  *   ring: every picture stands on a turning circle
  *   wall: a curved wall of pictures around you
+ * `read` is for things people have to read: whole pictures on white, no tilting, and more time on each.
+ * A slotted <li> can set its own width with --own-w.
+ * `card` puts each <li> on a white card. `pace` is the time on each card in milliseconds.
  */
-interface Props { shots: Shot[]; label: string; look?: 'flow' | 'ring' | 'wall'; ratio?: string; w?: string; bare?: boolean }
-const { shots, label, look = 'flow', ratio = '4 / 3', w = 'clamp(250px, 46vw, 620px)', bare } = Astro.props;
+interface Props { shots?: Shot[]; label: string; read?: boolean; card?: boolean; pace?: number; look?: 'flow' | 'ring' | 'wall'; ratio?: string; w?: string; bare?: boolean }
+const { shots = [], label, read, card, pace = read ? 6500 : 2800, look = 'flow', ratio = '4 / 3', w = 'clamp(250px, 46vw, 620px)', bare } = Astro.props;
 const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src), full: (await getImage({ src: img(s.src), format: 'webp' })).src })));
 ---
-<div class:list={['stage', look]} data-stage={look} role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--ratio': ratio }}>
+<div class:list={['stage', look, { read, card, own: !shots.length }]} data-stage={look} data-pace={pace} data-read={read} role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--ratio': ratio }}>
   <div class="view" tabindex="0" aria-label={`${label}. Use the left and right arrow keys.`}>
     <ul class="scene">
+      <slot />
       {items.map((s) => (
         <li>
           <button class="shot" type="button" data-full={s.full} data-caption={s.caption} aria-label={`Enlarge: ${s.caption}`}>
-            <Image src={s.pic} alt={s.caption} width={Math.min(s.pic.width, 900)} loading="lazy" draggable="false" />
+            <Image src={s.pic} alt={s.caption} width={Math.min(s.pic.width, read ? 1300 : 900)} loading="lazy" draggable="false" />
           </button>
         </li>
       ))}
@@ -26,7 +30,7 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
   </div>
   <div class="deck">
     <button class="knob" type="button" data-step="-1" aria-label={`Previous: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
-    <p>{!bare && <b data-cap>{items[0].caption}</b>}<span data-n>1 of {items.length}</span></p>
+    <p>{!bare && items[0] && <b data-cap>{items[0].caption}</b>}<span data-n></span></p>
     <button class="knob" type="button" data-step="1" aria-label={`Next: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
     <button class="knob hold" type="button" data-hold aria-label={`Pause: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" /><path class="go" d="M8 5v14l11-7z" /></svg></button>
   </div>
@@ -37,15 +41,21 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
   .view.held { cursor: grabbing; }
   .view:focus-visible { outline: 4px solid var(--gold); outline-offset: -6px; }
   .scene { list-style: none; position: relative; margin: 0 auto; padding: 0; width: var(--w); max-width: none; aspect-ratio: var(--ratio); transform-style: preserve-3d; pointer-events: none; }
-  li { pointer-events: auto; position: absolute; inset: 0; margin: 0; transform-style: preserve-3d; will-change: transform; }
-  /* Before the script runs, only the first picture shows. */
-  li:not(:first-child) { visibility: hidden; }
-  .shot { position: relative; display: block; width: 100%; height: 100%; overflow: visible; background: none; cursor: inherit; box-shadow: none; }
+  .scene > :global(li) { pointer-events: auto; position: absolute; inset: 0; margin: 0; transform-style: preserve-3d; will-change: transform; }
+  .own .scene { display: grid; grid-template-columns: 100%; aspect-ratio: auto; }
+  .own .scene > :global(li) { position: relative; inset: auto; grid-area: 1 / 1; justify-self: center; width: var(--own-w, var(--w)); }
+  .card .scene > :global(li) { background: #fff; color: var(--ink); padding: 14px 14px 20px; outline: 1px solid #173d7a24; }
+  /* Before the script runs, only the first card shows. */
+  .scene > :global(li:not(:first-child)) { visibility: hidden; }
+  /* Only the front card takes clicks. The rest come round when you tap them. */
+  .scene > :global(li:not(.front) *) { pointer-events: none; }
+  /* A soft pool of shadow on the floor, and the shade on cards further back */
+  .scene > :global(li)::before { content: ''; position: absolute; left: 4%; right: 4%; top: 100%; height: 46px; background: radial-gradient(closest-side, #06122b88, transparent); transform: translateY(-4px); pointer-events: none; }
+  .scene > :global(li)::after { content: ''; position: absolute; inset: 0; border-radius: 5px; background: #0a1730; opacity: var(--dim, 0); pointer-events: none; }
+  .shot { position: relative; display: block; width: 100%; height: 100%; overflow: visible; background: none; cursor: inherit; }
   .shot :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; border-radius: 5px; -webkit-user-drag: none; }
-  .shot::after { content: ''; position: absolute; inset: 0; border-radius: 5px; background: #0a1730; opacity: var(--dim, 0); pointer-events: none; }
-  .front .shot { cursor: zoom-in; }
-  /* A soft pool of shadow on the floor */
-  .shot::before { content: ''; position: absolute; left: 4%; right: 4%; top: 100%; height: 46px; background: radial-gradient(closest-side, #06122b88, transparent); transform: translateY(-4px); pointer-events: none; }
+  .read .shot :global(img) { object-fit: contain; background: var(--paper, #fff); outline: 1px solid #173d7a24; }
+  .scene > :global(.front .shot) { cursor: zoom-in; }
   .wall { --under: 40px; }
   .deck { position: relative; display: flex; align-items: center; justify-content: center; gap: 18px; padding: 4px 18px 0; }
   .deck p { margin: 0; width: min(300px, 44vw); text-align: center; line-height: 1.3; min-height: 2.6em; display: grid; align-content: center; }
@@ -62,7 +72,9 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
     const view = stage.querySelector<HTMLElement>('.view')!;
     const scene = stage.querySelector<HTMLElement>('.scene')!;
     const cards = [...scene.children] as HTMLElement[];
-    const buttons = cards.map((c) => c.querySelector('button')!);
+    const buttons = cards.map((c) => c.querySelector<HTMLElement>('.shot'));
+    const stops = cards.map((c) => [...c.querySelectorAll<HTMLElement>('a, button, input, video[controls]')]);
+    const read = 'read' in stage.dataset;
     const cap = stage.querySelector('[data-cap]');
     const num = stage.querySelector('[data-n]')!;
     const hold = stage.querySelector<HTMLButtonElement>('[data-hold]')!;
@@ -111,7 +123,10 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
           hide = far > 4.4;
         }
         card.style.transform = t;
-        card.style.visibility = hide ? 'hidden' : 'visible';
+        // In a short set, a card fades out at one end before it comes back in at the other.
+        const seen = look === 'ring' || n > 9 ? 1 : clamp((n / 2 - far) * 2, 0, 1);
+        card.style.opacity = seen < 1 ? String(seen) : '';
+        card.style.visibility = hide || !seen ? 'hidden' : 'visible';
         card.style.zIndex = String(Math.round(100 - far * 10));
         card.style.setProperty('--dim', String(Math.min(dim, 0.72)));
       });
@@ -121,10 +136,10 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
       const now = ((Math.round(pos) % n) + n) % n;
       if (now !== shown) {
         shown = now;
-        cards.forEach((c, i) => { c.classList.toggle('front', i === now); buttons[i].tabIndex = i === now ? 0 : -1; });
+        cards.forEach((c, i) => { c.classList.toggle('front', i === now); stops[i].forEach((el) => { el.tabIndex = i === now ? 0 : -1; }); });
         num.textContent = `${now + 1} of ${n}`;
         if (cap) {
-          cap.textContent = buttons[now].dataset.caption!;
+          cap.textContent = buttons[now]!.dataset.caption!;
           if (!calm) cap.animate([{ opacity: 0, transform: 'translateY(9px)' }, { opacity: 1, transform: 'none' }], { duration: 260, easing: 'ease-out' });
         }
       }
@@ -149,26 +164,28 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
     stage.querySelectorAll<HTMLButtonElement>('[data-step]').forEach((b) => b.addEventListener('click', () => move(Number(b.dataset.step))));
     view.addEventListener('keydown', (e) => {
       if (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight') return;
+      if (e.target instanceof HTMLInputElement) return;
       e.preventDefault();
       move(e.key === 'ArrowRight' ? 1 : -1);
     });
     const name = stage.getAttribute('aria-label');
     const mark = () => { hold.classList.toggle('stopped', stopped); hold.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'}: ${name}`); };
     hold.addEventListener('click', () => { stopped = !stopped; waitUntil = 0; if (stopped) aim = Math.round(aim); mark(); });
-    if (!calm) setInterval(() => { if (look !== 'ring' && visible && !document.hidden && !busy()) aim = Math.round(aim) + 1; }, 2800);
+    if (!calm) setInterval(() => { if (look !== 'ring' && visible && !document.hidden && !busy()) aim = Math.round(aim) + 1; }, Number(stage.dataset.pace));
 
     // Dragging
     let dragged = false;
     view.addEventListener('pointerdown', (e) => {
-      if (e.button) return;
       dragged = false;
+      if (e.button) return;
+      if (e.target instanceof HTMLInputElement) { wait(); return; }
       grab = { x: e.clientX, from: pos, id: e.pointerId, moved: false, speed: 0, at: e.timeStamp, lastX: e.clientX };
     });
     view.addEventListener('pointermove', (e) => {
       if (e.pointerType === 'mouse') {
         const r = view.getBoundingClientRect();
-        tiltY = calm ? 0 : ((e.clientX - r.left) / r.width - 0.5) * (look === 'wall' ? 5 : 13);
-        tiltX = calm ? 0 : -((e.clientY - r.top) / r.height - 0.5) * 8;
+        tiltY = calm || read ? 0 : ((e.clientX - r.left) / r.width - 0.5) * (look === 'wall' ? 5 : 13);
+        tiltX = calm || read ? 0 : -((e.clientY - r.top) / r.height - 0.5) * 8;
       }
       if (!grab) return;
       const dx = e.clientX - grab.x;
@@ -181,6 +198,8 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
       pos = grab.from - dx / stride();
       if (calm) place();
     });
+    view.addEventListener('dragstart', (e) => e.preventDefault());
+    view.addEventListener('input', wait);
     const drop = (e: PointerEvent) => {
       if (!grab) return;
       if (grab.moved) {
@@ -198,7 +217,7 @@ const items = await Promise.all(shots.map(async (s) => ({ ...s, pic: img(s.src),
     view.addEventListener('pointerleave', () => { over = false; tiltX = 0; tiltY = 0; });
     // A picture at the side comes to the middle first. Only the middle one opens.
     view.addEventListener('click', (e) => {
-      if (dragged) { e.stopPropagation(); return; }
+      if (dragged) { e.preventDefault(); e.stopPropagation(); return; }
       const i = cards.findIndex((c) => c.contains(e.target as Node));
       if (i < 0 || i === shown) return;
       e.stopPropagation();

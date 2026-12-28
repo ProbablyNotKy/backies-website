@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Quotes from '../components/Quotes.astro';
-import Carousel from '../components/Carousel.astro';
 import Compare from '../components/Compare.astro';
 import Pic from '../components/Pic.astro';
 import Film from '../components/Film.astro';
@@ -56,17 +55,15 @@ const strip = img('photos/photobooth-shot');
     <div class="wrap">
       <div class="intro"><h2>Jobs we've finished</h2><p class="lead">Real work for real people around campus.</p></div>
     </div>
-    <div class="done"><Carousel label="Jobs we've finished" deep pace={6000}>
+    <div class="done"><Stage label="Jobs we've finished" card pace={6000} w="calc(var(--h) * 1.1)">
       <li><Compare before="jobs/photo-before" after="jobs/photo-after" label="A stage photo we edited" /><p><b>Photo editing</b> Drag the handle to see it before and after.</p></li>
-      <li class="sq"><Compare before="jobs/fan-before" after="jobs/fan-after" label="The fan inside a laptop we cleaned" /><p><b>Inside the laptop</b> Drag across the fan to wipe the dust off.</p></li>
-      <li class="wide lap"><div><Image src={img('jobs/laptop-before')} alt="A laptop covered in dust before cleaning" width={600} /><Image src={img('jobs/laptop-after')} alt="The same laptop, clean" width={600} /></div><p><b>Laptop cleaning</b> The same laptop, before and after.</p></li>
+      <li><Compare before="jobs/fan-before" after="jobs/fan-after" label="The fan inside a laptop we cleaned" /><p><b>Inside the laptop</b> Drag across the fan to wipe the dust off.</p></li>
+      <li class="lap"><div><Image src={img('jobs/laptop-before')} alt="A laptop covered in dust before cleaning" width={600} /><Image src={img('jobs/laptop-after')} alt="The same laptop, clean" width={600} /></div><p><b>Laptop cleaning</b> The same laptop, before and after.</p></li>
       <li><Pic src="jobs/printing" caption="Printed and ready, details blurred" sizes="360px" /><p><b>Printing</b> Printed and ready, details blurred.</p></li>
-      <li class="wide"><Image src={img('jobs/video')} alt="The title shot of a Kundasang vlog" width={900} /><p><b>Video editing</b> A Kundasang trip vlog.</p></li>
+      <li><Image src={img('jobs/video')} alt="The title shot of a Kundasang vlog" width={900} /><p><b>Video editing</b> A Kundasang trip vlog.</p></li>
       <li><Pic src="jobs/poster" caption="A poster for an assignment" sizes="360px" /><p><b>Posters</b> A poster for an assignment.</p></li>
-    </Carousel></div>
-    <div class="wrap">
-      <div class="word"><Quotes only={['photo', 'printing', 'video']} /></div>
-    </div>
+    </Stage></div>
+    <div class="word"><Quotes only={['photo', 'printing', 'video']} /></div>
   </section>
 
   <section class="band stars" id="expo">
@@ -113,13 +110,9 @@ const strip = img('photos/photobooth-shot');
     </div>
     <div class="wrap out"><h3>Straight out of the booth</h3><p class="lead">Real strips from expo day, in the frames our customers picked.</p></div>
     <Stage shots={of('strips')} label="Photo strips from the booth" look="ring" ratio="487 / 1474" w="clamp(122px, 14vw, 180px)" bare />
-    <div class="wrap prep">
-      <div class="say"><h3>Getting ready</h3><p class="lead">Cups by the stack, a floor full of newspaper, one big lamp and a lot of test shots.</p></div>
-      <Pic src="prep/floor" caption="Newspaper for the backdrop" sizes="(max-width: 860px) 60vw, 440px" />
-      <Pic src="prep/cups" caption="Cups, sorted" sizes="(max-width: 860px) 45vw, 300px" />
-      <Pic src="prep/light" caption="Trying out the light" sizes="(max-width: 860px) 45vw, 300px" />
-      <div class="tests" role="img" aria-label="Four test shots against the newspaper backdrop, laid out as a photo strip">{[1, 3, 2, 4].map((n) => <Image src={img(`prep/test-${n}`)} alt="" width={420} />)}<span>Test strip</span></div>
-    </div>
+    <div class="wrap out"><h3>Getting ready</h3><p class="lead">Cups by the stack, a floor full of newspaper, one big lamp and a lot of test shots.</p></div>
+    <Stage shots={of('prep')} label="Getting ready for the expo" look="wall" ratio="4 / 5" w="clamp(210px, 25vw, 330px)" />
+    <div class="wrap out"><h3>On the day</h3></div>
     <Stage shots={of('photos')} label="Photos from the expo" />
   </section>
 </Base>
@@ -150,10 +143,7 @@ const strip = img('photos/photobooth-shot');
   .us video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
   .us span { display: block; color: var(--maroon); font-weight: 700; padding: 9px 4px 11px; line-height: 1.2; }
 
-  .done { --h: clamp(360px, 36vw, 480px); }
-  .done li { width: calc(var(--h) * 0.72); max-width: 84vw; }
-  .done .sq { width: calc(var(--h) * 1.1); }
-  .done .wide { width: calc(var(--h) * 1.5); }
+  .done { --h: clamp(330px, 34vw, 460px); }
   .done li > :global(:is(.cmp, div, img)), .done :global(.shot) { display: block; width: 100%; height: var(--h); object-fit: cover; }
   .done :global(figure) { margin: 0; }
   .done :global(figcaption) { display: none; }
@@ -168,16 +158,6 @@ const strip = img('photos/photobooth-shot');
 
   .out { margin-top: clamp(56px, 7vw, 96px); margin-bottom: 26px; }
   .out h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 10px; }
-  .prep { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: 1.5fr 1fr 1fr 190px; gap: 26px clamp(14px, 2vw, 28px); align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
-  .prep .say { grid-column: 1 / 4; }
-  .prep h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 14px; }
-  .prep :global(figure) { margin: 0; }
-  .prep :global(figcaption) { color: #fff; }
-  .prep :global(.shot) { display: block; width: 100%; height: clamp(260px, 30vw, 400px); overflow: hidden; }
-  .prep :global(.shot img) { width: 100%; height: 100%; object-fit: cover; }
-  .tests { grid-column: 4; grid-row: 1 / 3; align-self: center; background: #fff; padding: 10px 10px 12px; display: grid; gap: 7px; rotate: 3deg; box-shadow: 0 22px 40px -14px #06122b; }
-  .tests img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .tests span { color: var(--maroon); font-weight: 700; text-align: center; line-height: 1.3; }
 
   .cafe { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
   .board { background: #fff; border-top: 16px solid; border-image: var(--stripes) 14; padding: clamp(24px, 4vw, 52px); box-shadow: 0 26px 50px -24px #0a1d3d; }
@@ -206,11 +186,7 @@ const strip = img('photos/photobooth-shot');
     .done { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; }
     .done .ba, .done .fan, .lap, .vid { grid-column: 1 / 3; grid-row: auto; }
     .lap img { aspect-ratio: 5 / 4; }
-    .prep { grid-template-columns: 1fr 1fr; align-items: start; }
-    .prep .say, .prep > :global(figure:nth-of-type(1)) { grid-column: 1 / 3; }
-    .prep :global(.shot) { height: 240px; }
-    .tests { grid-column: 1 / 3; grid-row: auto; width: min(100%, 210px); justify-self: center; margin-top: 12px; }
-    .us { width: 46%; padding: 6px 6px 0; }
+            .us { width: 46%; padding: 6px 6px 0; }
     .us span { padding: 6px 3px 8px; font-size: 1rem; }
     .svc, .cafe, .made { grid-template-columns: minmax(0, 1fr); }
     .svc .pic { min-height: 0; aspect-ratio: 4 / 3; order: 0 !important; }

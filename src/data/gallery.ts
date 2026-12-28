@@ -26,6 +26,9 @@ export const shots: Shot[] = [
     ['photobooth-shot', 'A test shot against the newspaper backdrop'], ['prep-newspaper', 'Making the newspaper backdrop'], ['supplies-shopping', 'Buying supplies for the expo'],
   ]),
   ...p('customers', 'customers', Array.from({ length: 18 }, (_, i): [string, string] => [`c${String(i + 1).padStart(2, '0')}`, 'Customers at our expo booth'])),
+  ...p('prep', 'prep', [
+    ['floor', 'Newspaper for the backdrop'], ['test-1', 'Test shot'], ['cups', 'Cups, sorted'], ['test-3', 'Test shot'], ['light', 'Trying out the light'], ['test-2', 'Test shot'], ['test-4', 'Test shot'],
+  ]),
   { src: 'photos/customer-coffee', group: 'customers', caption: 'Customers at our expo booth' },
   ...p('strips', 'strips', Array.from({ length: 8 }, (_, i): [string, string] => [`s${i + 1}`, 'A photo strip from our expo booth'])),
   ...p('finance', 'screens', [

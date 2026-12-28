@@ -1,5 +1,5 @@
 ---
-import Carousel from './Carousel.astro';
+import Stage from './Stage.astro';
 import Pic from './Pic.astro';
 import { quotes } from '../data/quotes';
 /** Customer comments, each next to the chat it came from. `only` picks which ones to show. */
@@ -7,9 +7,9 @@ interface Props { only?: string[] }
 const { only } = Astro.props;
 const list = only ? quotes.filter((q) => only.includes(q.id)) : quotes;
 ---
-<Carousel label="Customer comments" w="min(94%, 1000px)" pace={7000} inset>
+<Stage label="Customer comments" read w="min(84vw, 960px)">
   {list.map((q, i) => <li class:list={['quote', ['a', 'b', 'c', 'd'][i % 4]]}><Pic src={`chats/${q.chat}`} caption={`The chat with ${q.who.toLowerCase().replace(/\.$/, '')}`} sizes="(max-width: 860px) 86vw, 480px" eager /><blockquote><p>"{q.text}"</p><footer>{q.who}{q.said && ` In their words: "${q.said}"`}</footer></blockquote></li>)}
-</Carousel>
+</Stage>
 <style>
   .quote { display: grid; grid-template-columns: 1.05fr 1fr; background: #0b1014; }
   .quote :global(figure) { margin: 0; }

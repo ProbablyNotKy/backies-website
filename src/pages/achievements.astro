@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Reel from '../components/Reel.astro';
 import Stage from '../components/Stage.astro';
 import Quotes from '../components/Quotes.astro';
 import Bars from '../components/Bars.astro';
@@ -84,7 +83,7 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
 
   <section class="band pale" id="dashboards">
     <div class="wrap intro"><h2>Straight from the dashboards</h2><p class="lead">The Instagram and TikTok analytics these numbers come from. Tap one to read it.</p></div>
-    <Reel shots={of('social')} label="Instagram and TikTok analytics" tall />
+    <Stage shots={of('social')} label="Instagram and TikTok analytics" read ratio="3 / 5" w="clamp(240px, 30vw, 400px)" />
   </section>
 
   <section class="band" id="objectives">
@@ -116,13 +115,14 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   <section class="band" id="feedback">
     <div class="wrap">
       <div class="intro"><h2>What our customers say</h2><p class="lead">The real chats, with names and faces covered. Tap one to read it up close.</p></div>
-      <Quotes />
     </div>
+    <Quotes />
     <div class="wrap intro" id="customers"><h2>The faces behind the orders</h2><p class="lead">Customers who stopped by booth D20 on expo day.</p></div>
     <Stage shots={of('customers')} label="Customers at our booth" ratio="3 / 4" w="clamp(220px, 30vw, 400px)" bare />
   </section>
 </Base>
 <style>
+  #dashboards { --paper: #0d0f12; }
   #customers { margin-top: clamp(56px, 7vw, 96px); }
   .sold-most { margin-top: clamp(36px, 5vw, 64px); align-items: center; }
   .sold-most h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 10px; }
