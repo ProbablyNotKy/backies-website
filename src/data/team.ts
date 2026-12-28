@@ -37,6 +37,7 @@ export const team: Member[] = [
       { label: 'Services', href: '/services' },
       { label: 'Conclusion', href: '/journey#conclusion' },
     ],
+    portfolio: 'https://ibex-q24wrv.my.canva.site/',
   },
   {
     slug: 'ashton', name: 'Ashton', full: 'Ashton Au Jin Wei', letter: 'A',
@@ -47,7 +48,7 @@ export const team: Member[] = [
     problem: 'Nobody was overseeing the work when the Manager was tied up with coursework.',
     solution: 'Track every task, and step in through meetings to keep the work moving.',
     sections: [{ label: 'Achievements', href: '/achievements' }],
-    portfolio: 'https://canva.link/1r69hs5zrbmnnjo',
+    portfolio: 'https://sea-turtle-8rzd1w.my.canva.site/',
   },
   {
     slug: 'caleb', name: 'Caleb', full: 'Caleb Christinillus', letter: 'C',
@@ -58,6 +59,7 @@ export const team: Member[] = [
     problem: 'Jobs were at risk of being underpriced because consumables and petrol were not tracked.',
     solution: 'Log every transaction and receipt straight away, then reconcile the records every week.',
     sections: [{ label: 'Finance', href: '/finance' }],
+    portfolio: 'https://kinabalu-ums.my.canva.site/portfolio-caleb',
   },
   {
     slug: 'kezia', name: 'Kezia', full: 'Kezia Amenda Kelly Bajarai', letter: 'K',
@@ -71,6 +73,7 @@ export const team: Member[] = [
       { label: 'About', href: '/about' },
       { label: 'Promotions', href: '/marketing#promotions' },
     ],
+    portfolio: '/files/kezia-portfolio.pdf',
   },
   {
     slug: 'ian', name: 'Ian', full: 'Ian Kyle Clarence Gusti', letter: 'i',
@@ -81,6 +84,7 @@ export const team: Member[] = [
     problem: 'A camera could fail at the expo, or ink, paper and cleaning stock could run low.',
     solution: 'Check equipment before each event, carry spares and a power bank, keep an offline fallback, and set reorder levels.',
     sections: [{ label: "What's next", href: '/journey#next' }],
+    portfolio: 'https://giraffe-ltpnmg.my.canva.site/',
   },
   {
     slug: 'elbner', name: 'Elbner', full: 'Elbner Mark Maluda', letter: 'E',

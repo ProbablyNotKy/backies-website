@@ -1,0 +1,33 @@
+---
+import { Image } from 'astro:assets';
+import { img } from '../data/gallery';
+/** Two versions of the same picture. Drag the handle, or use the arrow keys, to compare them. */
+interface Props { before: string; after: string; label: string }
+const { before, after, label } = Astro.props;
+---
+<div class="cmp" data-cmp>
+  <Image src={img(after)} alt={`${label}, after`} width={864} />
+  <div class="old"><Image src={img(before)} alt={`${label}, before`} width={864} /></div>
+  <span class="tag l">Before</span><span class="tag r">After</span>
+  <i aria-hidden="true"></i>
+  <input type="range" min="0" max="100" value="50" aria-label={`${label}: drag to compare before and after`} />
+</div>
+<style>
+  .cmp { --x: 50%; position: relative; overflow: hidden; background: #000; }
+  .cmp :global(img) { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .old { position: absolute; inset: 0; clip-path: inset(0 calc(100% - var(--x)) 0 0); }
+  .tag { position: absolute; bottom: 16px; background: #fff; color: var(--maroon); font-weight: 720; line-height: 1; padding: 9px 12px; }
+  .l { left: 16px; } .r { right: 16px; }
+  i { position: absolute; inset-block: 0; left: var(--x); width: 4px; translate: -50% 0; background: var(--gold); pointer-events: none; }
+  i::after { content: ''; position: absolute; top: 50%; left: 50%; width: 46px; height: 46px; translate: -50% -50%; border-radius: 50%; background: var(--gold); border: 4px solid #fff; box-shadow: 0 6px 18px #0008; }
+  input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; touch-action: pan-y; }
+  .cmp:focus-within { outline: 4px solid var(--gold); outline-offset: 3px; }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-cmp]').forEach((c) => {
+    const r = c.querySelector('input')!;
+    const set = () => c.style.setProperty('--x', `${r.value}%`);
+    r.addEventListener('input', set);
+    set();
+  });
+</script>

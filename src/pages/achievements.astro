@@ -12,8 +12,11 @@ const topTikToks = posts.filter((p) => p.views).sort((a, b) => b.views! - a.view
 const objectives: [string, string, string, string, boolean][] = [
   ['Sell RM200 each', 'At least RM200 in sales for each member.', 'Everyone landed between RM202.72 and RM220.71.', 'Reached, 7 out of 7', true],
   ['Sell RM1,400 together', 'Seven members at RM200 each.', `${rm(revenue)} in total, RM77 over.`, 'Reached', true],
-  ['Keep it affordable', 'Prices a student can pay.', 'Prints from RM0.15, slides from RM5, laptop cleaning from RM15. Customer ratings are still to come.', 'Partly shown', false],
-  ['Make it convenient', 'One contact, with pickup and delivery.', 'One order page, free pickup at the UMS library and RM3 delivery. The number of deliveries is still to come.', 'Partly shown', false],
+  ['Keep it affordable', 'Prices a student can pay.', 'Prints from RM0.15, slides from RM5, laptop cleaning from RM15.', 'Reached', true],
+  ['Deliver within 24 hours', 'Every finished job to your door on campus, for RM3 or less.', 'All of them arrived on time, by our own count.', 'Reached', true],
+  ['Take 70 orders', '30 in November and 40 in December.', '75 orders across our services and the expo, by our own count.', 'Reached', true],
+  ['Grow our following', '500 followers on Instagram and 200 on TikTok.', '493 on Instagram and 242 on TikTok by 20 December.', 'TikTok reached, Instagram 7 short', false],
+  ['Keep customers happy', 'A rating above 4.5 out of 5.', 'The scores are being put together.', 'Still to come', false],
 ];
 const ranked = [...team].sort((a, b) => b.sales - a.sales);
 ---
@@ -75,9 +78,8 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
       <div class="intro"><h2>Average engagement rate</h2><p class="lead">Total engagement ÷ followers ÷ number of posts × 100.</p></div>
       <div class="rates">
         <div><h3>Instagram</h3><strong>{platforms[0].rate}</strong><p>590 interactions ÷ 493 followers ÷ 40 posts × 100</p></div>
-        <div><h3>TikTok</h3><strong>4.2%</strong><p>162 likes ÷ 242 followers ÷ 16 posts × 100. An estimate: it counts likes only, and the posts we could see.</p></div>
+        <div><h3>TikTok</h3><strong>{platforms[1].rate}</strong><p>192 interactions ÷ 242 followers ÷ 27 posts × 100. That's 174 likes, 4 comments, 12 shares and 2 saves.</p></div>
       </div>
-      <Needed id="tiktok" slim />
       </div>
   </section>
 
@@ -99,12 +101,11 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
           </div>
         ))}
       </div>
-      <Needed id="targets" slim />
     </div>
   </section>
   <section class="band navy" id="evaluation">
     <div class="wrap">
-      <div class="intro"><h2>The honest version</h2><p class="lead">We hit the sales goals, but it was close, and the two softer goals are only half proven.</p></div>
+      <div class="intro"><h2>The honest version</h2><p class="lead">We hit the sales goals, but it was close, and Instagram stopped seven followers short.</p></div>
       <div class="trio">
         <div><h3>What worked</h3><p>Every member passed RM200, and we kept {rm(netProfit)}, or 79% of sales. One expo day brought in a third of the money.</p></div>
         <div><h3>What fell short</h3><p>About RM72.71 of everyone's total came from the expo. Without it, nobody would have reached RM200. We also never paid ourselves for our time.</p></div>
@@ -115,14 +116,25 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
   </section>
   <section class="band" id="feedback">
     <div class="wrap">
-      <div class="intro"><h2>What our customers say</h2><p class="lead">After the expo, they got thank-you posts of their own. Next, their words.</p></div>
+      <div class="intro"><h2>What our customers say</h2><p class="lead">In their own words, straight from our chats.</p></div>
+      <div class="said">
+        <blockquote><p>"Next time I have a poster task, I'll hire you again."</p><footer>A poster customer. In their words: "Nanti kalau ada task poster lagi saya hire service dari kamu la ya."</footer></blockquote>
+        <blockquote><p>"Crazyyyy. It's OK now? No more lag?"</p><footer>A laptop customer. In their words: "Ok juga? no lag2 sdh?"</footer></blockquote>
+      </div>
+      <p class="more"><a href="/marketing#messages">Read the chats</a></p>
       <div class="row three"><Pic src="posters/thank-you-1" caption="Thanks for stopping by" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="posters/thank-you-2" caption="Coffee run, sorted" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Our kind of customer" sizes="(max-width: 860px) 45vw, 400px" /></div>
-      <Needed id="testimonials" />
       <Needed id="ratings" slim />
     </div>
   </section>
 </Base>
 <style>
+  .said { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(18px, 3vw, 40px); }
+  .said blockquote { margin: 0; background: var(--maroon); color: #fff; padding: clamp(24px, 3.6vw, 48px); display: flex; flex-direction: column; justify-content: space-between; }
+  .said blockquote + blockquote { background: var(--navy); }
+  .said p { font-size: clamp(1.7rem, 3.2vw, 2.8rem); font-weight: 760; font-stretch: 114%; letter-spacing: -0.02em; line-height: 1.14; margin: 0 0 26px; }
+  .said footer { line-height: 1.45; }
+  .more { margin: 20px 0 40px; font-weight: 650; }
+  @media (max-width: 860px) { .said { grid-template-columns: minmax(0, 1fr); } }
   .sold-most { margin-top: clamp(36px, 5vw, 64px); align-items: center; }
   .sold-most h3 { font-size: clamp(1.6rem, 2.6vw, 2.2rem); margin-bottom: 10px; }
   .plan > div { display: grid; grid-template-columns: 1.1fr 1fr 1.4fr 210px; gap: 10px clamp(18px, 3vw, 44px); align-items: center; padding: 26px 0; border-top: 2px dotted var(--blue); }

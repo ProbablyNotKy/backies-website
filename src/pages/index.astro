@@ -3,6 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Film from '../components/Film.astro';
 import Reel from '../components/Reel.astro';
+import SliceOfLife from '../components/SliceOfLife.astro';
 import Letters from '../components/Letters.astro';
 import { coreServices } from '../data/services';
 import { img, of } from '../data/gallery';
@@ -49,6 +50,8 @@ import { img, of } from '../data/gallery';
     </div>
   </section>
 
+  <section class="band reelroom" id="slice-of-life"><div class="wrap"><SliceOfLife /></div></section>
+
   <section class="expo">
     <Image src={img('photos/team-booth')} alt="The BACKiES team behind their booth at the APK Expo" widths={[700, 1080]} sizes="(max-width: 860px) 100vw, 55vw" />
     <div class="txt">
@@ -83,6 +86,9 @@ import { img, of } from '../data/gallery';
 
   .trailer :global(video) { max-height: calc(100svh - 76px - 52px); }
   .trailer :global(.ctl) { padding-inline: clamp(18px, 3.5vw, 48px); }
+
+  .reelroom { background: #000; color: #fff; }
+  .reelroom :global(h2) { color: #fff; }
 
   .steps { background: var(--pale); }
   .how { margin-top: 34px; }

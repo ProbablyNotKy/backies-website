@@ -10,7 +10,7 @@ export const shots: Shot[] = [
     ['teaser-zoom-in', 'Teaser: Zoom in a little'], ['save-the-date', 'Expo teaser: Save the date'], ['two-moods', 'Meme post before the expo'],
     ['three-days', 'Expo countdown, three days to go'], ['d-day', 'Expo day'], ['booth-map', 'Where to find booth D20'],
     ['drinks-menu', 'Expo drinks menu'], ['photobooth', 'Self photoshoot booth'], ['photobooth-prices', 'Photo booth price list'],
-    ['expo-gadget-cleaning', 'Expo gadget cleaning'],
+    ['expo-gadget-cleaning', 'Expo gadget cleaning'], ['thank-you-week12', 'Our last thank-you post'],
   ]),
   ...p('social', 'screens', [
     ['ig-profile', 'Instagram profile'], ['ig-dashboard', 'Instagram summary, 90 days'], ['ig-performance', 'Instagram views by content type'],

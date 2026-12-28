@@ -1,0 +1,44 @@
+---
+import Film from './Film.astro';
+/** The "Slice Of Life" film, with one button per job. A button jumps to the second where that job starts. */
+const chapters: [string, number, string][] = [
+  ['Printing', 3.9, 'printing'],
+  ['Photo editing', 8.4, 'media'],
+  ['Laptop cleaning', 10.85, 'laptop'],
+  ['Slides', 13.1, 'design'],
+  ['Posters', 15.3, 'design'],
+  ['Video editing', 17.65, 'media'],
+];
+const end = 20;
+---
+<div class="slice" data-slice data-end={end}>
+  <div class="intro"><h2>What doing it looks like</h2><p class="lead">Our own film about an ordinary day at Do.IT. Tap a job to jump to it.</p></div>
+  <Film name="slice" label="Slice of Life, a film of our team printing, editing photos, opening up a laptop, making slides and posters, and cutting a video" ratio="16 / 9" sound />
+  <ol>
+    {chapters.map(([name, at, id]) => <li><button type="button" data-at={at}>{name}</button><a href={`/services#${id}`} aria-label={`${name}, see the service`}>See prices</a></li>)}
+  </ol>
+</div>
+<style>
+  .slice { max-width: 1120px; margin-inline: auto; }
+  .slice :global(.film) { background: #000; }
+  ol { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  li { margin: 0; padding: 0 14px 0 0; }
+  button { display: block; width: 100%; text-align: left; background: none; border: 0; border-top: 5px solid #ffffff3d; color: #fff; font: 700 clamp(1.05rem, 1.5vw, 1.3rem)/1.2 var(--font); font-stretch: 110%; padding: 16px 0 6px; cursor: pointer; }
+  button:hover { color: var(--gold); }
+  .on button { border-color: var(--gold); color: var(--gold); }
+  a { color: #fff; }
+  @media (max-width: 860px) { ol { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 0; } }
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-slice]').forEach((box) => {
+    const v = box.querySelector('video')!;
+    const jobs = [...box.querySelectorAll<HTMLButtonElement>('[data-at]')];
+    const starts = jobs.map((b) => Number(b.dataset.at));
+    const end = Number(box.dataset.end);
+    jobs.forEach((b, i) => b.addEventListener('click', () => { v.currentTime = starts[i] + 0.05; v.play().catch(() => {}); }));
+    v.addEventListener('timeupdate', () => {
+      const now = v.currentTime < end ? starts.findLastIndex((s) => v.currentTime >= s) : -1;
+      jobs.forEach((b, i) => b.parentElement!.classList.toggle('on', i === now));
+    });
+  });
+</script>

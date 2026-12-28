@@ -2,7 +2,8 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Needed from '../components/Needed.astro';
-import { showUnfinished } from '../data/needed';
+import Compare from '../components/Compare.astro';
+import Pic from '../components/Pic.astro';
 import Film from '../components/Film.astro';
 import Reel from '../components/Reel.astro';
 import Prices from '../components/Prices.astro';
@@ -40,7 +41,7 @@ const strip = img('photos/photobooth-shot');
 
   {coreServices.map((s, i) => (
     <section class:list={['svc', { flip: i % 2 }]} id={s.id}>
-      <div class="pic"><Image src={img(`stock/${s.id}`)} alt="" widths={[640, 1133]} sizes="(max-width: 860px) 100vw, 50vw" loading={i ? 'lazy' : 'eager'} /></div>
+      <div class="pic"><Image src={img(`stock/${s.id}`)} alt="" widths={[640, 1133]} sizes="(max-width: 860px) 100vw, 50vw" loading={i ? 'lazy' : 'eager'} /><div class="us"><video src={`/video/do-${s.id}.mp4`} poster={`/video/do-${s.id}.webp`} muted loop playsinline preload="none" data-loop aria-label={`Our team at work: ${s.name.toLowerCase()}`}></video><span>That's us, doing it</span></div></div>
       <div class="txt">
         <h2>{s.head}</h2>
         <p>{s.text}</p>
@@ -50,14 +51,20 @@ const strip = img('photos/photobooth-shot');
     </section>
   ))}
 
-  {showUnfinished && <section class="band" id="finished">
+  <section class="band" id="finished">
     <div class="wrap">
       <div class="intro"><h2>Jobs we've finished</h2><p class="lead">Real work for real people around campus.</p></div>
-      <Needed id="job-photos" />
-      <Needed id="service-reviews" />
-      <Needed id="service-demo" slim />
+      <div class="done">
+        <figure class="ba"><Compare before="jobs/photo-before" after="jobs/photo-after" label="A stage photo we edited" /><figcaption><b>Photo editing</b> Drag the handle to see it before and after.</figcaption></figure>
+        <figure class="fan"><Compare before="jobs/fan-before" after="jobs/fan-after" label="The fan inside a laptop we cleaned" /><figcaption><b>Inside the laptop</b> Drag across the fan to wipe the dust off.</figcaption></figure>
+        <figure class="lap"><div><Image src={img('jobs/laptop-before')} alt="A laptop covered in dust before cleaning" width={600} /><Image src={img('jobs/laptop-after')} alt="The same laptop, clean" width={600} /></div><figcaption><b>Laptop cleaning</b> The same laptop, before and after.</figcaption></figure>
+        <Pic src="jobs/printing" caption="Printed and ready, details blurred" sizes="(max-width: 860px) 45vw, 260px" />
+        <figure class="vid"><Image src={img('jobs/video')} alt="The title shot of a Kundasang vlog" width={900} /><figcaption><b>Video editing</b> A Kundasang trip vlog.</figcaption></figure>
+        <Pic src="jobs/poster" caption="A poster for an assignment" sizes="(max-width: 860px) 45vw, 260px" />
+      </div>
+      <Needed id="service-reviews" slim />
     </div>
-  </section>}
+  </section>
 
   <section class="band stars" id="expo">
     <div class="wrap">
@@ -101,6 +108,13 @@ const strip = img('photos/photobooth-shot');
         </div>
       </div>
     </div>
+    <div class="wrap prep">
+      <div class="say"><h3>Getting ready</h3><p class="lead">Cups by the stack, a floor full of newspaper, one big lamp and a lot of test shots.</p></div>
+      <Pic src="prep/floor" caption="Newspaper for the backdrop" sizes="(max-width: 860px) 60vw, 440px" />
+      <Pic src="prep/cups" caption="Cups, sorted" sizes="(max-width: 860px) 45vw, 300px" />
+      <Pic src="prep/light" caption="Trying out the light" sizes="(max-width: 860px) 45vw, 300px" />
+      <div class="tests" role="img" aria-label="Four test shots against the newspaper backdrop, laid out as a photo strip">{[1, 3, 2, 4].map((n) => <Image src={img(`prep/test-${n}`)} alt="" width={420} />)}<span>Test strip</span></div>
+    </div>
     <Reel shots={of('photos')} label="Photos from the expo" />
   </section>
 </Base>
@@ -127,6 +141,34 @@ const strip = img('photos/photobooth-shot');
   .svc h2 { margin-bottom: 16px; }
   .svc p { margin-bottom: 18px; }
 
+  .us { position: absolute; left: clamp(14px, 2.4vw, 34px); bottom: clamp(14px, 2.4vw, 34px); width: min(54%, 350px); background: #fff; padding: 9px 9px 0; rotate: -2deg; box-shadow: 0 22px 40px -14px #000a; }
+  .us video { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; }
+  .us span { display: block; color: var(--maroon); font-weight: 700; padding: 9px 4px 11px; line-height: 1.2; }
+
+  .done { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 34px clamp(18px, 2.6vw, 36px); align-items: start; }
+  .done figure { margin: 0; }
+    .done .fan { grid-column: 2 / 4; }
+  .done .fan :global(.cmp) { aspect-ratio: 4 / 3; }
+  .done .ba :global(.cmp) { aspect-ratio: 3 / 4.6; }
+  .lap, .vid { grid-column: 1 / 3; }
+  .lap div { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; }
+  .lap img { width: 100%; aspect-ratio: 9 / 10; object-fit: cover; object-position: 50% 30%; display: block; }
+  .vid img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+  .done figcaption b { color: var(--maroon); margin-right: 6px; }
+  .done :global(.shot) { display: block; width: 100%; aspect-ratio: 4 / 5; overflow: hidden; }
+  .done :global(.shot img) { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+  .prep { display: grid; grid-template-columns: 1.5fr 1fr 1fr 190px; gap: 26px clamp(14px, 2vw, 28px); align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
+  .prep .say { grid-column: 1 / 4; }
+  .prep h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 14px; }
+  .prep :global(figure) { margin: 0; }
+  .prep :global(figcaption) { color: #fff; }
+  .prep :global(.shot) { display: block; width: 100%; height: clamp(260px, 30vw, 400px); overflow: hidden; }
+  .prep :global(.shot img) { width: 100%; height: 100%; object-fit: cover; }
+  .tests { grid-column: 4; grid-row: 1 / 3; align-self: center; background: #fff; padding: 10px 10px 12px; display: grid; gap: 7px; rotate: 3deg; box-shadow: 0 22px 40px -14px #06122b; }
+  .tests img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+  .tests span { color: var(--maroon); font-weight: 700; text-align: center; line-height: 1.3; }
+
   .cafe { display: grid; grid-template-columns: 5fr 6fr; gap: clamp(28px, 5vw, 72px); align-items: center; }
   .board { background: #fff; border-top: 16px solid; border-image: var(--stripes) 14; padding: clamp(24px, 4vw, 52px); box-shadow: 0 26px 50px -24px #0a1d3d; }
   .board h3 { font-size: 1.25rem; color: var(--blue); margin-bottom: 4px; }
@@ -151,6 +193,15 @@ const strip = img('photos/photobooth-shot');
   .tablet { background: #0a1429; padding: 16px; border-radius: 22px; }
   .tablet :global(.film) { border-radius: 9px; background: #0a1429; }
   @media (max-width: 860px) {
+    .done { grid-template-columns: 1fr 1fr; grid-auto-flow: dense; }
+    .done .ba, .done .fan, .lap, .vid { grid-column: 1 / 3; grid-row: auto; }
+    .lap img { aspect-ratio: 5 / 4; }
+    .prep { grid-template-columns: 1fr 1fr; align-items: start; }
+    .prep .say, .prep > :global(figure:nth-of-type(1)) { grid-column: 1 / 3; }
+    .prep :global(.shot) { height: 240px; }
+    .tests { grid-column: 1 / 3; grid-row: auto; width: min(100%, 210px); justify-self: center; margin-top: 12px; }
+    .us { width: 46%; padding: 6px 6px 0; }
+    .us span { padding: 6px 3px 8px; font-size: 1rem; }
     .svc, .cafe, .made { grid-template-columns: minmax(0, 1fr); }
     .svc .pic { min-height: 0; aspect-ratio: 4 / 3; order: 0 !important; }
     .svc .txt { padding: 34px 18px 58px; }
@@ -163,3 +214,13 @@ const strip = img('photos/photobooth-shot');
     .tablet { padding: 9px; border-radius: 14px; }
   }
 </style>
+<script>
+  // The small clips play only while they are on screen, and not at all for people who prefer less motion.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const seen = new IntersectionObserver((list) => list.forEach((e) => {
+      const v = e.target as HTMLVideoElement;
+      if (e.isIntersecting) v.play().catch(() => {}); else v.pause();
+    }), { threshold: 0.3 });
+    document.querySelectorAll('[data-loop]').forEach((v) => seen.observe(v));
+  }
+</script>

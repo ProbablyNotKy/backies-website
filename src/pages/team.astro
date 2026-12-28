@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import { needed, showUnfinished } from '../data/needed';
+import Pic from '../components/Pic.astro';
 import Face from '../components/Face.astro';
 import OrgChart from '../components/OrgChart.astro';
 import Shoebox from '../components/Shoebox.astro';
@@ -51,6 +51,7 @@ const relay = [
           <li><a href={`#${s}`}><Face slug={s} /><b>{by(s).name}</b></a><div><h3>{t}</h3><p>{d}</p></div></li>
         ))}
       </ol>
+      <div class="call"><Pic src="prep/meeting" caption="One of our planning calls, all seven of us on it" sizes="(max-width: 860px) 92vw, 760px" /></div>
       <div class="acts"><a class="btn" href="/achievements">See what we achieved</a></div>
     </div>
   </section>
@@ -60,10 +61,7 @@ const relay = [
       <div class="intro"><h2>Seven portfolios</h2><p class="lead">What each of us did, learned and made during the practicum.</p></div>
       <ul class="folio">
         {team.map((m) => {
-          const missing = needed.find((n) => n.id === `portfolio-${m.slug}`);
-          return m.portfolio
-            ? <li><Face slug={m.slug} /><div><b>{m.name}</b><p>{m.role}</p><a class="btn" href={m.portfolio} target="_blank" rel="noopener">Open portfolio</a></div></li>
-            : showUnfinished && missing && <li class="todo" id={`need-${missing.id}`}><Face slug={m.slug} /><div><b>{m.name}</b><p>{m.role}</p><p><strong>Not finished.</strong> {missing.send}</p></div></li>;
+          return m.portfolio && <li><Face slug={m.slug} /><div><b>{m.name}</b><p>{m.role}</p><a class="btn" href={m.portfolio} target="_blank" rel="noopener">Open portfolio</a></div></li>;
         })}
       </ul>
     </div>
@@ -93,6 +91,7 @@ const relay = [
   </dialog>
 </Base>
 <style>
+  .call { max-width: 760px; margin-top: 40px; }
   .folio { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); gap: 18px; }
   .folio li { margin: 0; display: grid; grid-template-columns: 132px 1fr; background: #fff; color: var(--ink); scroll-margin-top: 110px; }
   .folio :global(li > .face) { aspect-ratio: auto; height: 100%; min-height: 132px; min-width: 0; }
@@ -101,8 +100,6 @@ const relay = [
   .folio b { font-size: 1.5rem; font-weight: 780; font-stretch: 116%; line-height: 1.1; color: var(--maroon); }
   .folio p { margin: 2px 0 10px; line-height: 1.35; }
   .folio .btn { padding: 11px 16px; }
-  .folio .todo { background: #fff4c9; outline: 3px dashed #b57f00; outline-offset: -3px; }
-  .folio .todo p:last-child { margin: 0; }
   .table { position: relative; overflow: hidden; color: #fff; background: linear-gradient(100deg, #173d7af2 20%, #25699ab8), var(--stars); }
   .say { display: grid; grid-template-columns: 1.3fr 1fr; gap: 20px 64px; align-items: end; padding-block: clamp(36px, 5vw, 64px) clamp(60px, 7vw, 96px); }
   h1 { color: #fff; min-height: 3.12em; }

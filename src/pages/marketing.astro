@@ -2,7 +2,6 @@
 import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Needed from '../components/Needed.astro';
-import { showUnfinished } from '../data/needed';
 import PrizeWheel from '../components/PrizeWheel.astro';
 import Weeks from '../components/Weeks.astro';
 import Pic from '../components/Pic.astro';
@@ -21,6 +20,12 @@ const campaign = [
   ['posters/three-days', '5 December', 'The countdown', 'Three days, two, one, then D-Day.'],
   ['posters/booth-map', '4 to 7 December', 'How to find us', 'A map straight to booth D20.'],
   ['posters/thank-you-2', '12 December', 'And thank you', 'Customers got their own post. These became our most watched on TikTok.'],
+];
+const chats = [
+  ['price', 'Agreeing on a price', 'We spell out every charge first. RM5 base, RM3 for the short deadline and RM2 for research made RM10. "Boleh," they said. Deal.'],
+  ['poster', 'Seeing the result', 'The finished poster goes back to the customer. "Wahhhhh. Makaseh."'],
+  ['thanks', 'Coming back for more', '"Next time I have a poster task, I\'ll hire you again."'],
+  ['laptop', 'Bringing a laptop back', '"Crazyyyy. It\'s OK now? No more lag?"'],
 ];
 const discounts = [['10% off', 'any drink'], ['10% off', 'photoshoot'], ['10% off', 'laptop cleaning'], ['10% off', 'any service'], ['5% off', 'your next purchase'], ['Free', 'extra photostrip']];
 const href: Record<string, string> = { Instagram: links.instagram, TikTok: links.tiktok };
@@ -57,16 +62,17 @@ const kinds = [
     <div class="wrap">
       <div class="intro"><h2>Eight weeks, week by week</h2><p class="lead">Teach people who we are, show the prices, then build up to the expo. It all went out on Instagram, with the expo posts on TikTok too.</p></div>
       <Weeks />
-      <Needed id="schedule" slim />
     </div>
   </section>
 
-  {showUnfinished && <section class="band" id="messages">
+  <section class="band" id="messages">
     <div class="wrap">
-      <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us.</p></div>
-      <Needed id="chats" />
+      <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us. These are real chats, with names covered.</p></div>
+      <div class="talk">
+        {chats.map(([src, t, d]) => <div><Pic src={`chats/${src}`} caption={t} sizes="(max-width: 860px) 75vw, 300px" /><p>{d}</p></div>)}
+      </div>
     </div>
-  </section>}
+  </section>
 
   <section class="band stars" id="posters">
     <div class="wrap intro"><h2>Every poster we made</h2><p class="lead">All designed by us. Tap one to see it up close.</p></div>
@@ -102,7 +108,7 @@ const kinds = [
           <a href={href[p.name]}><h3>{p.name}</h3><strong>{p.followers}</strong><span>followers</span><p>{p.rate} engagement rate</p><small>{p.note}.</small></a>
         ))}
       </div>
-      <p class="hint">Engagement rate = total engagement ÷ followers ÷ posts × 100. TikTok's figure is an estimate, so it does not show that TikTok did better than Instagram.</p>
+      <p class="hint">Engagement rate = total engagement ÷ followers ÷ posts × 100. The Instagram figure covers 90 days, and the TikTok one covers all 27 posts.</p>
     </div>
   </section>
 
@@ -119,6 +125,13 @@ const kinds = [
   </section>
 </Base>
 <style>
+  .talk { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); align-items: start; }
+  .talk :global(figure) { margin: 0; }
+  .talk :global(.shot) { display: block; width: 100%; height: 420px; overflow: hidden; background: #0d0f12; border-radius: 22px; border: 8px solid #26141a; }
+  .talk :global(.shot img) { width: 100%; height: 100%; object-fit: contain; }
+  .talk :global(figcaption) { color: var(--maroon); font-weight: 760; font-size: 1.3rem; font-stretch: 110%; line-height: 1.2; margin-top: 16px; }
+  .talk p { margin: 6px 0 0; }
+  @media (max-width: 860px) { .talk { display: flex; overflow-x: auto; scroll-snap-type: x proximity; padding-bottom: 16px; } .talk > div { flex: 0 0 76%; scroll-snap-align: start; } }
   .deal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); background: #fff; box-shadow: 0 22px 40px -28px #0a1d3d; }
   .rule { background: var(--maroon); color: #fff; padding: clamp(22px, 3vw, 38px); }
   .rule h3 { color: #fff; }
