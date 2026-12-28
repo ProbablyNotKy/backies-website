@@ -1,6 +1,5 @@
 ---
 import Base from '../layouts/Base.astro';
-import Needed from '../components/Needed.astro';
 import Pic from '../components/Pic.astro';
 import Reel from '../components/Reel.astro';
 import Bars from '../components/Bars.astro';
@@ -16,7 +15,6 @@ const objectives: [string, string, string, string, boolean][] = [
   ['Deliver within 24 hours', 'Every finished job to your door on campus, for RM3 or less.', 'All of them arrived on time, by our own count.', 'Reached', true],
   ['Take 70 orders', '30 in November and 40 in December.', '75 orders across our services and the expo, by our own count.', 'Reached', true],
   ['Grow our following', '500 followers on Instagram and 200 on TikTok.', '493 on Instagram and 242 on TikTok by 20 December.', 'TikTok reached, Instagram 7 short', false],
-  ['Keep customers happy', 'A rating above 4.5 out of 5.', 'The scores are being put together.', 'Still to come', false],
 ];
 const ranked = [...team].sort((a, b) => b.sales - a.sales);
 ---
@@ -123,7 +121,6 @@ const ranked = [...team].sort((a, b) => b.sales - a.sales);
       </div>
       <p class="more"><a href="/marketing#messages">Read the chats</a></p>
       <div class="row three"><Pic src="posters/thank-you-1" caption="Thanks for stopping by" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="posters/thank-you-2" caption="Coffee run, sorted" sizes="(max-width: 860px) 45vw, 400px" /><Pic src="photos/customer-coffee" caption="Our kind of customer" sizes="(max-width: 860px) 45vw, 400px" /></div>
-      <Needed id="ratings" slim />
     </div>
   </section>
 </Base>

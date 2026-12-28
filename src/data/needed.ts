@@ -23,6 +23,5 @@ export type Needed = {
 export const needed: Needed[] = [
   { id: 'service-reviews', page: '/services', who: 'Bradley', title: 'Feedback on each service', send: 'A real comment about these two, like the ones we have for laptops and posters.', shape: 'quote', frames: ['Printing', 'Photo and video'], cover: true },
   { id: 'campus', page: '/marketing', who: 'Kezia', title: 'Campus visits', send: 'Photos, dates and places from when we promoted in person.', shape: 'photo', frames: ['Campus visit 1', 'Campus visit 2', 'Campus visit 3'] },
-  { id: 'ratings', page: '/achievements', who: 'Ashton', title: 'Ratings', send: 'The form results behind the 4.8 out of 5 from 32 answers, so the score has proof beside it.' },
   { id: 'elbner-portal', page: '/finance', who: 'Elbner', title: 'Elbner\'s portal dashboard', send: 'A screenshot of the sales page, like the other six members sent.', cover: true },
 ];
