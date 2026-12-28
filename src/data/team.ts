@@ -112,6 +112,9 @@ export const team: Member[] = [
   },
 ];
 
+/** The team by role, from the Manager down, as in the organisation chart. */
+export const byRole = ['kezia', 'ashton', 'bradley', 'caleb', 'ian', 'elbner', 'shanice'].map((s) => team.find((m) => m.slug === s)!);
+
 export const salesTarget = 200;
 
 const posters = import.meta.glob<{ default: ImageMetadata }>('../assets/team/*.webp', { eager: true });

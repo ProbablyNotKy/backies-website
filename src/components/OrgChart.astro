@@ -1,8 +1,8 @@
 ---
 import Face from './Face.astro';
-import { team } from '../data/team';
+import { byRole } from '../data/team';
 /** Manager, then Assistant Manager, then the five people who each run one part of the business. */
-const levels = [['kezia'], ['ashton'], ['bradley', 'caleb', 'ian', 'elbner', 'shanice']].map((l) => l.map((s) => team.find((m) => m.slug === s)!));
+const levels = [byRole.slice(0, 1), byRole.slice(1, 2), byRole.slice(2)];
 ---
 <div class="chart">
   {levels.map((row, i) => (

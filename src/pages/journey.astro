@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import Base from '../layouts/Base.astro';
 import Needed from '../components/Needed.astro';
 import Face from '../components/Face.astro';
-import { team } from '../data/team';
+import { byRole } from '../data/team';
 import { expenses, revenue, rm } from '../data/finance';
 import { img } from '../data/gallery';
 const plans = [
@@ -27,8 +27,8 @@ const refs = [
 <Base title="Journey" heading="What went wrong, and what we did about it." lead="Running a business with your best friends is fun. Keeping track of it all is the hard part." pics={["photos/supplies-shopping", "photos/prep-newspaper", "photos/photobooth-shot"]}>
   <section class="band">
     <div class="wrap">
-      {team.map((m) => (
-        <div class="pair"><a href={`/team#${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.name}'s hiccup</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p></div></div>
+      {byRole.map((m) => (
+        <div class="pair"><a href={`/team#${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.role}</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p></div></div>
       ))}
       <Needed id="outcomes" slim />
     </div>
