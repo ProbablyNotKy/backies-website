@@ -27,7 +27,7 @@ const refs = [
   <section class="band">
     <div class="wrap">
       {byRole.map((m) => (
-        <div class="pair"><a href={`/team#${m.slug}`} aria-label={m.name}><Face slug={m.slug} /></a><div><b>{m.role}</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p><b class="did">What changed</b><p>{m.worked}</p></div></div>
+        <div class="pair"><a class="who" href={`/team#${m.slug}`}><Face slug={m.slug} />{m.name}</a><div><b>{m.role}</b><h3>{m.problem}</h3></div><div class="fix"><b>The fix</b><p>{m.solution}</p><b class="did">What changed</b><p>{m.worked}</p></div></div>
       ))}
     </div>
   </section>
@@ -66,6 +66,9 @@ const refs = [
   .pair + .pair { border-top: 1px solid var(--line); }
   .pair h3 { font-size: clamp(1.35rem, 2.1vw, 1.8rem); }
   .pair b { display: block; color: var(--blue); margin-bottom: 6px; }
+  .who { display: block; text-align: center; text-decoration: none; color: var(--maroon); font-weight: 720; line-height: 1.2; }
+  .who :global(.face) { margin-bottom: 8px; }
+  .who:hover { text-decoration: underline; }
   .fix .did { margin-top: 18px; color: var(--maroon); }
   .fix { background: var(--pale); padding: 22px 26px; border-left: 7px solid var(--cyan); }
   .fix p { margin: 0; font-size: 1.15rem; line-height: 1.45; }
