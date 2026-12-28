@@ -27,6 +27,7 @@ export const shots: Shot[] = [
   ]),
   ...p('customers', 'customers', Array.from({ length: 18 }, (_, i): [string, string] => [`c${String(i + 1).padStart(2, '0')}`, 'Customers at our expo booth'])),
   { src: 'photos/customer-coffee', group: 'customers', caption: 'Customers at our expo booth' },
+  ...p('strips', 'strips', Array.from({ length: 8 }, (_, i): [string, string] => [`s${i + 1}`, 'A photo strip from our expo booth'])),
   ...p('finance', 'screens', [
     ['portal-records-1', 'Every transaction in the portal, page 1'], ['portal-records-2', 'Every transaction in the portal, page 2'],
     ['portal-ashton', 'Ashton, portal dashboard'], ['portal-bradley', 'Bradley, portal dashboard'], ['portal-caleb', 'Caleb, portal dashboard'],

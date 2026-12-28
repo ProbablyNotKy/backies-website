@@ -21,5 +21,5 @@ export type Needed = {
 };
 
 export const needed: Needed[] = [
-  { id: 'portfolios', page: '/team', who: 'Everyone except Kezia', title: 'The other six portfolios', send: 'The final version, ready to share on a public page.', cover: true },
+  { id: 'portfolios', page: '/team', who: 'Ashton, Caleb, Elbner, Ian and Shanice', title: 'The other five portfolios', send: 'The final version, ready to share on a public page.', cover: true },
 ];

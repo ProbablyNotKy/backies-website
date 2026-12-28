@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import Film from '../components/Film.astro';
 import Pic from '../components/Pic.astro';
 import Needed from '../components/Needed.astro';
 import Face from '../components/Face.astro';
@@ -52,7 +53,7 @@ const relay = [
           <li><a href={`#${s}`}><Face slug={s} /><b>{by(s).name}</b></a><div><h3>{t}</h3><p>{d}</p></div></li>
         ))}
       </ol>
-      <div class="call"><Pic src="prep/meeting" caption="One of our planning calls, all seven of us on it" sizes="(max-width: 860px) 92vw, 760px" /></div>
+      <div class="call"><div><Film name="team" label="The seven of us waving from behind our expo booth" ratio="832 / 464" sound /><p class="cap">All seven of us at the booth on expo day</p></div><Pic src="prep/meeting" caption="One of our planning calls, all seven of us on it" sizes="(max-width: 860px) 92vw, 600px" /></div>
       <div class="acts"><a class="btn" href="/achievements">See what we achieved</a></div>
     </div>
   </section>
@@ -93,7 +94,10 @@ const relay = [
   </dialog>
 </Base>
 <style>
-  .call { max-width: 760px; margin-top: 40px; }
+  .call { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(18px, 3vw, 40px); align-items: start; margin-top: 48px; }
+  .call :global(figure) { margin: 0; }
+  .call .cap { margin: 10px 0 0; line-height: 1.35; }
+  @media (max-width: 860px) { .call { grid-template-columns: minmax(0, 1fr); } }
   .folio { list-style: none; margin: 0; padding: 0; max-width: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 370px), 1fr)); gap: 18px; }
   .folio li { margin: 0; display: grid; grid-template-columns: 132px 1fr; background: #fff; color: var(--ink); scroll-margin-top: 110px; }
   .folio :global(li > .face) { aspect-ratio: auto; height: 100%; min-height: 132px; min-width: 0; }

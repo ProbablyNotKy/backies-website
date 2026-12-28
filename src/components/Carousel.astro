@@ -1,16 +1,18 @@
 ---
 /**
  * Slides in a row. Swipe, scroll, use the arrow keys or press the two buttons. Put one <li> per slide inside.
+ * It moves by itself every `pace` milliseconds while it is on screen, and waits while someone is using it.
  * `w` is the width of a slide (leave it out to let each slide keep its own width). `inset` keeps it inside its column.
  */
-interface Props { label: string; w?: string; inset?: boolean; gap?: string }
-const { label, w = 'auto', inset, gap = '22px' } = Astro.props;
+interface Props { label: string; w?: string; inset?: boolean; gap?: string; pace?: number }
+const { label, w = 'auto', inset, gap = '22px', pace = 3500 } = Astro.props;
 ---
-<div class:list={['car', { inset }]} data-car role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--gap': gap }}>
+<div class:list={['car', { inset }]} data-car data-pace={pace} role="group" aria-roledescription="carousel" aria-label={label} style={{ '--w': w, '--gap': gap }}>
   <ul tabindex="0" aria-label={label}><slot /></ul>
   <div class="ctl">
     <span class="bar" aria-hidden="true"><i></i></span>
-    <span class="n" aria-live="polite"></span>
+    <span class="n"></span>
+    <button class="hold" type="button" data-hold aria-label={`Pause: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M8 5v14M16 5v14" /><path class="go" d="M8 5v14l11-7z" /></svg></button>
     <button type="button" data-step="-1" aria-label={`Previous: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" /></svg></button>
     <button type="button" data-step="1" aria-label={`Next: ${label}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" /></svg></button>
   </div>
@@ -30,6 +32,8 @@ const { label, w = 'auto', inset, gap = '22px' } = Astro.props;
   button:disabled { opacity: 0.35; cursor: default; background: var(--maroon); }
   :global(.navy) button, :global(.reelroom) button { background: var(--gold); color: var(--maroon); }
   svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+  .go, .stopped .pause { display: none; }
+  .stopped .go { display: inline; }
   .all .ctl { display: none; }
 </style>
 <script>
@@ -68,6 +72,28 @@ const { label, w = 'auto', inset, gap = '22px' } = Astro.props;
       while (i > 0 && at(a) - at(i - 1) <= room) i--;
       go(at(i));
     });
+    // Moving by itself. Any touch, click, scroll or hover makes it wait; the pause button stops it.
+    let stopped = calm;
+    let visible = false;
+    let waitUntil = 0;
+    const hold = car.querySelector<HTMLButtonElement>('[data-hold]')!;
+    const name = car.getAttribute('aria-label');
+    const mark = () => { car.classList.toggle('stopped', stopped); hold.setAttribute('aria-label', `${stopped ? 'Play' : 'Pause'}: ${name}`); };
+    hold.addEventListener('click', () => { stopped = !stopped; waitUntil = 0; mark(); });
+    const wait = () => { waitUntil = Date.now() + 8000; };
+    row.addEventListener('pointerdown', wait);
+    row.addEventListener('wheel', wait, { passive: true });
+    row.addEventListener('touchmove', wait, { passive: true });
+    row.addEventListener('keydown', wait);
+    row.addEventListener('input', wait);
+    [back, next].forEach((b) => b.addEventListener('click', wait));
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.4 }).observe(row);
+    setInterval(() => {
+      if (stopped || !visible || document.hidden || Date.now() < waitUntil || max() < 4) return;
+      if (row.matches(':hover') || row.querySelector(':focus-visible') || document.querySelector('dialog[open]')) return;
+      go(max() - row.scrollLeft < 4 ? 0 : at(Math.min(slides.length - 1, seen()[0] + 1)));
+    }, Number(car.dataset.pace));
+    mark();
     let tick = 0;
     row.addEventListener('scroll', () => { cancelAnimationFrame(tick); tick = requestAnimationFrame(draw); }, { passive: true });
     new ResizeObserver(draw).observe(row);

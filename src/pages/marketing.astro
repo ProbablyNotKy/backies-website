@@ -56,7 +56,7 @@ const kinds = [
 
   <section class="band story">
     <div class="wrap intro"><h2>The campaign, post by post</h2><p class="lead">Swipe through to see how it unfolded, from hello to thank you.</p></div>
-    <div class="reel"><Carousel label="Campaign timeline" w="clamp(230px, 23vw, 292px)">
+    <div class="reel"><Carousel label="Campaign timeline" pace={5000} w="clamp(230px, 23vw, 292px)">
       {campaign.map(([src, when, t, d]) => <li><Pic src={src} caption={t} sizes="300px" /><span>{when}</span><h3>{t}</h3><p>{d}</p></li>)}
     </Carousel></div>
   </section>
@@ -71,7 +71,7 @@ const kinds = [
   <section class="band" id="messages">
     <div class="wrap">
       <div class="intro"><h2>Then people reached out</h2><p class="lead">Every poster ends in the same place: a message to us. These are real chats, with names and faces covered.</p></div>
-      <div class="talk"><Carousel label="Customer chats" w="min(76vw, 320px)" gap="30px" inset>
+      <div class="talk"><Carousel label="Customer chats" pace={6000} w="min(76vw, 320px)" gap="30px" inset>
         {chats.map(([src, t, d]) => <li><Pic src={`chats/${src}`} caption={t} sizes="320px" /><p>{d}</p></li>)}
       </Carousel></div>
     </div>

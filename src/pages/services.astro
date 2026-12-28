@@ -56,7 +56,7 @@ const strip = img('photos/photobooth-shot');
     <div class="wrap">
       <div class="intro"><h2>Jobs we've finished</h2><p class="lead">Real work for real people around campus.</p></div>
     </div>
-    <div class="done"><Carousel label="Jobs we've finished">
+    <div class="done"><Carousel label="Jobs we've finished" pace={6000}>
       <li><Compare before="jobs/photo-before" after="jobs/photo-after" label="A stage photo we edited" /><p><b>Photo editing</b> Drag the handle to see it before and after.</p></li>
       <li class="sq"><Compare before="jobs/fan-before" after="jobs/fan-after" label="The fan inside a laptop we cleaned" /><p><b>Inside the laptop</b> Drag across the fan to wipe the dust off.</p></li>
       <li class="wide lap"><div><Image src={img('jobs/laptop-before')} alt="A laptop covered in dust before cleaning" width={600} /><Image src={img('jobs/laptop-after')} alt="The same laptop, clean" width={600} /></div><p><b>Laptop cleaning</b> The same laptop, before and after.</p></li>
@@ -111,6 +111,8 @@ const strip = img('photos/photobooth-shot');
         </div>
       </div>
     </div>
+    <div class="wrap out"><h3>Straight out of the booth</h3><p class="lead">Real strips from expo day, in the frames our customers picked.</p></div>
+    <Reel shots={of('strips')} label="Photo strips from the booth" tall bare />
     <div class="wrap prep">
       <div class="say"><h3>Getting ready</h3><p class="lead">Cups by the stack, a floor full of newspaper, one big lamp and a lot of test shots.</p></div>
       <Pic src="prep/floor" caption="Newspaper for the backdrop" sizes="(max-width: 860px) 60vw, 440px" />
@@ -164,7 +166,9 @@ const strip = img('photos/photobooth-shot');
 
   .word { margin-top: clamp(40px, 5vw, 64px); }
 
-  .prep { display: grid; grid-template-columns: 1.5fr 1fr 1fr 190px; gap: 26px clamp(14px, 2vw, 28px); align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
+  .out { margin-top: clamp(56px, 7vw, 96px); margin-bottom: 26px; }
+  .out h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 10px; }
+  .prep { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: 1.5fr 1fr 1fr 190px; gap: 26px clamp(14px, 2vw, 28px); align-items: end; margin-bottom: clamp(48px, 6vw, 80px); }
   .prep .say { grid-column: 1 / 4; }
   .prep h3 { font-size: clamp(1.7rem, 3vw, 2.5rem); margin-bottom: 14px; }
   .prep :global(figure) { margin: 0; }

@@ -40,6 +40,7 @@ export const team: Member[] = [
       { label: 'Services', href: '/services' },
       { label: 'Conclusion', href: '/journey#conclusion' },
     ],
+    portfolio: 'https://ibex-q24wrv.my.canva.site/',
   },
   {
     slug: 'ashton', name: 'Ashton', full: 'Ashton Au Jin Wei', letter: 'A',
